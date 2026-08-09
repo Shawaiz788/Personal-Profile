@@ -94,7 +94,14 @@ const PersonalChapters = () => {
             { opacity: 0, x: isDesktop ? '30px' : 0, y: isDesktop ? 0 : '30px' },
             { opacity: 1, x: 0, y: 0, ease: 'power3.out', duration: 1.2 },
             2.8
-          );
+          )
+          // Phase 4: Smooth exit dissolution into Chapter 10
+          .to([kumratImgRef.current, kumratRingsRef.current, kumratTextRef.current], {
+            opacity: 0,
+            y: '-40px',
+            ease: 'power2.in',
+            duration: 1
+          }, 4.2);
 
         // === UNCERTAINTY: Words drift → fragment → resolve ===
         const uncertainTl = gsap.timeline({
