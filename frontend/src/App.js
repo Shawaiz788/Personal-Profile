@@ -1,88 +1,67 @@
 import React, { useState, useEffect } from 'react';
 import './App.css';
-import Home from './pages/Home';
-import About from './pages/About';
-import Projects from './pages/Projects';
-import Contact from './pages/Contact';
-import InteractiveBackground from './components/InteractiveBackground';
+import './styles/design-system.css';
+import StoryContainer from './components/StoryContainer';
 import { FiSun, FiMoon, FiDownload, FiTerminal } from 'react-icons/fi';
 
 function App() {
-  const [currentPage, setCurrentPage] = useState('home');
-  const [selectedFilter, setSelectedFilter] = useState('all');
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('portfolio_theme') || 'light';
+    return localStorage.getItem('portfolio_theme') || 'dark';
   });
+  const [navScrolled, setNavScrolled] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('portfolio_theme', theme);
   }, [theme]);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setNavScrolled(window.scrollY > 60);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const toggleTheme = () => {
     setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  const handleSelectFilter = (filterTag) => {
-    setSelectedFilter(filterTag);
-    setCurrentPage('projects');
-  };
-
-  const renderPage = () => {
-    switch (currentPage) {
-      case 'home':
-        return <Home setCurrentPage={setCurrentPage} />;
-      case 'about':
-        return <About onSelectSkill={handleSelectFilter} />;
-      case 'projects':
-        return <Projects initialFilter={selectedFilter} />;
-      case 'contact':
-        return <Contact />;
-      default:
-        return <Home setCurrentPage={setCurrentPage} />;
+  // Scroll to section by id — works with GSAP-pinned sections
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
   return (
     <div className="App">
-      <InteractiveBackground theme={theme} />
-      <nav className="navbar">
+      <nav className={`navbar${navScrolled ? ' navbar--scrolled' : ''}`}>
         <div className="nav-container">
-          <div className="logo" onClick={() => setCurrentPage('home')}>
+          <div className="logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
             <FiTerminal className="logo-icon" />
             Shawaiz Ali
           </div>
           <div className="nav-right-group">
             <ul className="nav-menu">
               <li>
-                <button
-                  className={currentPage === 'home' ? 'active' : ''}
-                  onClick={() => setCurrentPage('home')}
-                >
-                  Home
+                <button onClick={() => scrollToSection('section-hero')}>
+                  Story
                 </button>
               </li>
               <li>
-                <button
-                  className={currentPage === 'projects' ? 'active' : ''}
-                  onClick={() => setCurrentPage('projects')}
-                >
+                <button onClick={() => scrollToSection('section-projects')}>
                   Projects
                 </button>
               </li>
               <li>
-                <button
-                  className={currentPage === 'about' ? 'active' : ''}
-                  onClick={() => setCurrentPage('about')}
-                >
-                  About
+                <button onClick={() => scrollToSection('section-personal')}>
+                  Personal
                 </button>
               </li>
               <li>
-                <button
-                  className={currentPage === 'contact' ? 'active' : ''}
-                  onClick={() => setCurrentPage('contact')}
-                >
+                <button onClick={() => scrollToSection('section-contact')}>
                   Contact
                 </button>
               </li>
@@ -106,11 +85,13 @@ function App() {
           </div>
         </div>
       </nav>
-      <main className="main-content">
-        {renderPage()}
+
+      <main className="main-content--cinematic">
+        <StoryContainer theme={theme} />
       </main>
+
       <footer className="footer">
-        <p>&copy; 2026 Shawaiz Ali Rehman. Built with React & 3D Interactive Design.</p>
+        <p>© 2026 Shawaiz Ali Rehman — Mobile & Software Engineer</p>
       </footer>
     </div>
   );

@@ -1,57 +1,151 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@600;700;800&display=swap');
 
-/* Default Theme Tokens - Porcelain Slate & Royal Sapphire/Teal (Rich Light Mode) */
-:root, [data-theme="light"] {
-  --font-display: 'Outfit', sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
+/* ==========================================================================
+   DESIGN SYSTEM TOKENS — EDITORIAL & DOCUMENTARY FOUNDATION
+   ========================================================================== */
 
-  --bg-dark: #f0f4f9;          /* Rich Porcelain Slate Background */
-  --bg-card: rgba(255, 255, 255, 0.92);
+:root, [data-theme="dark"] {
+  /* ------------------------------------------------------------------------
+     Typography Families
+     ------------------------------------------------------------------------ */
+  --font-display: 'Syne', 'Outfit', -apple-system, sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-editorial: 'Playfair Display', Georgia, serif; /* Used EXCLUSIVELY for emotional storytelling accents */
+
+  /* ------------------------------------------------------------------------
+     Typography Scale & Line Heights
+     ------------------------------------------------------------------------ */
+  --font-size-hero: clamp(2.75rem, 6.5vw, 5.5rem);
+  --font-size-title-1: clamp(2.2rem, 4.5vw, 3.8rem);
+  --font-size-title-2: clamp(1.6rem, 3vw, 2.5rem);
+  --font-size-title-3: clamp(1.25rem, 2vw, 1.75rem);
+  --font-size-body: clamp(0.938rem, 1.1vw, 1.063rem);
+  --font-size-body-sm: 0.875rem;
+  --font-size-caption: 0.775rem;
+  --font-size-mono: 0.813rem;
+
+  --line-height-tight: 1.1;
+  --line-height-heading: 1.25;
+  --line-height-body: 1.65;
+  --line-height-editorial: 1.45;
+
+  /* ------------------------------------------------------------------------
+     Color System — Cinematic Dark Slate & Editorial Gold/Bronze Accents
+     ------------------------------------------------------------------------ */
+  --bg-dark: #080a0f;
+  --bg-surface: #0e121b;
+  --bg-card: rgba(16, 21, 31, 0.75);
+  --bg-card-hover: rgba(22, 29, 43, 0.88);
+  --bg-glass: rgba(14, 18, 27, 0.65);
+
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-accent: rgba(212, 163, 89, 0.35); /* Warm editorial gold */
+  --border-blueprint: rgba(56, 189, 248, 0.18); /* Schematic blue */
+
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --text-dim: #6b7280;
+  --text-inverse: #080a0f;
+
+  --accent-gold: #d4a359;
+  --accent-gold-glow: rgba(212, 163, 89, 0.15);
+  --accent-blue: #38bdf8;
+  --accent-emerald: #10b981;
+  --accent-red: #f43f5e;
+
+  --nav-bg: rgba(8, 10, 15, 0.82);
+  --badge-bg: rgba(212, 163, 89, 0.08);
+  --badge-border: rgba(212, 163, 89, 0.22);
+  --code-bg: #0b0e14;
+
+  /* ------------------------------------------------------------------------
+     Spacing Scale
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-20: 5rem;    /* 80px */
+  --space-24: 6rem;    /* 96px */
+
+  --section-padding-y: clamp(4rem, 10vw, 8rem);
+  --section-gap: clamp(3rem, 6vw, 6rem);
+
+  /* ------------------------------------------------------------------------
+     Content Widths
+     ------------------------------------------------------------------------ */
+  --max-width-narrow: 680px;
+  --max-width-editorial: 880px;
+  --max-width-wide: 1200px;
+  --max-width-full: 100%;
+
+  /* ------------------------------------------------------------------------
+     Z-Index Layers
+     ------------------------------------------------------------------------ */
+  --z-back: -10;
+  --z-grid: 1;
+  --z-content: 10;
+  --z-sticky: 100;
+  --z-nav: 1000;
+  --z-modal: 2000;
+
+  /* ------------------------------------------------------------------------
+     Animation & Motion System
+     ------------------------------------------------------------------------ */
+  --duration-fast: 0.2s;
+  --duration-base: 0.4s;
+  --duration-slow: 0.8s;
+  --duration-cinematic: 1.2s;
+
+  --ease-out-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-editorial: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-subtle: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* ------------------------------------------------------------------------
+     Responsive Breakpoints Reference (Used in media queries)
+     sm: 640px | md: 768px | lg: 1024px | xl: 1280px
+     ------------------------------------------------------------------------ */
+}
+
+/* Light Theme Tokens — Crisp Editorial Paper & Charcoal */
+[data-theme="light"] {
+  --bg-dark: #f6f6f4;
+  --bg-surface: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.9);
   --bg-card-hover: #ffffff;
-  --border-glass: rgba(59, 130, 246, 0.15);
-  --border-glass-hover: rgba(29, 78, 216, 0.35);
+  --bg-glass: rgba(246, 246, 244, 0.82);
 
-  --accent-primary: #1d4ed8;   /* Royal Sapphire Blue */
-  --accent-secondary: #059669; /* Rich Emerald */
-  --accent-cyan: #0284c7;      /* Sky Cyan */
-  --accent-indigo: #4f46e5;
-  
-  --text-main: #0f172a;
-  --text-muted: #334155;
-  --text-dim: #64748b;
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-medium: rgba(0, 0, 0, 0.16);
+  --border-accent: rgba(180, 130, 50, 0.4);
+  --border-blueprint: rgba(2, 132, 199, 0.25);
 
-  --nav-bg: rgba(255, 255, 255, 0.88);
-  --badge-bg: linear-gradient(135deg, rgba(29, 78, 216, 0.08) 0%, rgba(5, 150, 105, 0.08) 100%);
-  --badge-border: rgba(29, 78, 216, 0.22);
-  --code-bg: #0f172a;          /* Rich Navy Terminal Box */
+  --text-main: #111827;
+  --text-muted: #4b5563;
+  --text-dim: #6b7280;
+  --text-inverse: #ffffff;
+
+  --accent-gold: #b48232;
+  --accent-gold-glow: rgba(180, 130, 50, 0.12);
+  --accent-blue: #0284c7;
+  --accent-emerald: #059669;
+
+  --nav-bg: rgba(246, 246, 244, 0.85);
+  --badge-bg: rgba(180, 130, 50, 0.08);
+  --badge-border: rgba(180, 130, 50, 0.25);
+  --code-bg: #1e293b;
 }
 
-/* Dark Theme Tokens - Obsidian Slate & Electric Sapphire/Emerald */
-[data-theme="dark"] {
-  --font-display: 'Outfit', sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
-
-  --bg-dark: #0b0f19;
-  --bg-card: rgba(17, 24, 39, 0.75);
-  --bg-card-hover: rgba(30, 41, 59, 0.85);
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-glass-hover: rgba(59, 130, 246, 0.35);
-
-  --accent-primary: #3b82f6;   /* Electric Sapphire Blue */
-  --accent-secondary: #10b981; /* Emerald Teal */
-  --accent-cyan: #06b6d4;      /* Deep Cyan */
-  --accent-indigo: #6366f1;
-  
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
-
-  --nav-bg: rgba(15, 23, 42, 0.75);
-  --badge-bg: linear-gradient(135deg, rgba(59, 130, 246, 0.12) 0%, rgba(16, 185, 129, 0.12) 100%);
-  --badge-border: rgba(59, 130, 246, 0.25);
-  --code-bg: rgba(15, 23, 42, 0.8);
-}
-
+/* Global Reset & Base Styles */
 * {
   margin: 0;
   padding: 0;
@@ -59,7 +153,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto; /* GSAP ScrollTrigger controls scroll — CSS smooth-scroll conflicts with scrub */
 }
 
 body {
@@ -67,22 +161,24 @@ body {
   background-color: var(--bg-dark);
   color: var(--text-main);
   font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color var(--duration-base) var(--ease-subtle),
+              color var(--duration-base) var(--ease-subtle);
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   letter-spacing: -0.02em;
+  color: var(--text-main);
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
   height: 6px;
 }
 
@@ -91,10 +187,22 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.3);
-  border-radius: 4px;
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary);
+  background: var(--accent-gold);
+}
+
+/* ------------------------------------------------------------------------
+   PREFERS REDUCED MOTION FOUNDATION
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

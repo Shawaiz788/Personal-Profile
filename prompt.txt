@@ -1,0 +1,2107 @@
+# COMPLETE PORTFOLIO REDESIGN BRIEF
+
+## Shawaiz Ali Rehman — An Interactive Story About a Builder
+
+You are redesigning my existing personal portfolio website from the ground up.
+
+This is NOT a request for a simple visual refresh.
+
+I want you to rethink the website as an **immersive, editorial, cinematic, scroll-driven personal story** that happens to contain a developer portfolio.
+
+The visitor should not feel like they are browsing:
+
+> Home → About → Skills → Projects → Experience → Contact
+
+Instead, they should feel like they are **meeting me, hearing my story, seeing the things I built, understanding how I think, and gradually discovering why I build.**
+
+The final experience should feel like someone spent 5–10 minutes talking to me personally.
+
+The desired emotional outcome is:
+
+> “I feel like I actually understand who Shawaiz is.”
+>
+> “He's capable, but more importantly, I understand why he became this way.”
+>
+> “He's unusually determined.”
+>
+> “He genuinely likes building things.”
+>
+> “He's still figuring out exactly where he's going, but I want to see where he ends up.”
+
+Do not make the website feel like an AI-generated portfolio template.
+
+Do not make it look like a generic SaaS landing page.
+
+Do not fill every section with gradients, glowing cards, floating blobs, excessive glassmorphism, or random animations.
+
+The design should feel **intentional, mature, editorial, technical, human, and cinematic.**
+
+---
+
+# 1. THE CENTRAL IDEA
+
+The entire website should revolve around one underlying idea:
+
+## “I've always been a builder.”
+
+I was building things before I knew what software engineering was.
+
+As a child, I built working remote-controlled airplanes.
+
+When I was even younger, I built hydraulic machines using syringes, pipes, and water.
+
+I built electrolysis experiments after watching YouTube tutorials.
+
+Eventually, I discovered programming.
+
+I tried different areas of computer science.
+
+Web development.
+
+Data science.
+
+Other fields.
+
+Nothing really clicked.
+
+Then I took a university course called:
+
+**Software for Mobile Devices**
+
+I discovered Android development with Java.
+
+And something changed.
+
+I enjoyed making software actually work.
+
+I enjoyed learning how something worked and then turning that knowledge into something functional.
+
+I built a temperature calculator based on the number of chirps produced by a particular insect.
+
+I built a Spotify clone.
+
+I built a CV maker.
+
+I built an ecommerce application.
+
+Android led to React Native.
+
+React Native eventually led to an internship.
+
+And now I'm building increasingly complex systems.
+
+But the story is not:
+
+> “I always knew I wanted to become a software engineer.”
+
+It is the opposite.
+
+The story is:
+
+> **I never really knew exactly what I was looking for.**
+>
+> **I just kept building until something felt right.**
+
+Even now, I am uncertain whether mobile development is ultimately the field I will spend my entire career in.
+
+AI and the rapidly changing software industry make me question what the future looks like.
+
+But one thing hasn't changed:
+
+**I want to build.**
+
+And eventually I want to build things that genuinely make people's lives better.
+
+---
+
+# 2. THE WEBSITE SHOULD FEEL LIKE A DOCUMENTARY
+
+Do NOT structure the site like a conventional résumé.
+
+Structure it like chapters in a documentary.
+
+Suggested narrative:
+
+01 — THE BUILDER
+02 — BEFORE THE CODE
+03 — FINDING SOFTWARE
+04 — THE DREAM
+05 — WHEN THE DREAM COLLAPSED
+06 — 15 DAYS
+07 — BUILDING AGAIN
+08 — REAL SOFTWARE
+09 — I STILL DON'T KNOW
+10 — WHY I BUILD
+11 — WHAT I'M BUILDING TOWARD
+12 — LET'S TALK
+
+The chapter numbers should be visually subtle.
+
+The visitor should always have a sense of progression without feeling like they're navigating a slideshow.
+
+---
+
+# 3. HERO SECTION — DO NOT MAKE IT A NORMAL HERO
+
+Do not begin with:
+
+> Hi, I'm Shawaiz.
+
+Do not begin with a giant “Software Engineer” heading and a collection of technology badges.
+
+Instead, create a quiet, extremely confident opening.
+
+Suggested conceptual structure:
+
+Small text:
+
+**SHAWAIZ ALI REHMAN**
+Mobile & Software Engineer
+Lahore, Pakistan
+
+Then a huge statement:
+
+> **I've always liked building things.**
+
+Let this occupy most of the screen.
+
+Then as the user scrolls, transition the statement.
+
+For example:
+
+> **I just didn't know software would become one of them.**
+
+Then:
+
+> **This is how I got here.**
+
+The hero should feel like the beginning of a story.
+
+---
+
+# 4. HERO ANIMATION
+
+The hero should be highly polished but restrained.
+
+Use scroll-driven typography.
+
+As the visitor scrolls:
+
+* hero typography subtly scales
+* words move independently
+* certain words fade
+* typography transitions into the next section
+* background depth changes slightly
+* the chapter indicator updates
+* the next section slowly emerges
+
+Do NOT use cheesy entrance animations.
+
+Do NOT bounce elements.
+
+Do NOT make everything fly in from random directions.
+
+Use:
+
+* opacity
+* transform
+* scale
+* clipping
+* masking
+* subtle parallax
+* sticky positioning
+* controlled horizontal movement
+
+The movement should feel editorial.
+
+---
+
+# 5. CHAPTER 01 — THE BUILDER
+
+Introduce the childhood story.
+
+The section should communicate:
+
+> Before I knew how to code, I already liked making things.
+
+Do not dump all information into one paragraph.
+
+Break the story into visual moments.
+
+Example:
+
+### Moment 1
+
+Large typography:
+
+> **Before software, there were machines.**
+
+Then show a visual representing childhood experimentation.
+
+### Moment 2
+
+Introduce the hydraulic machines.
+
+Text:
+
+> Syringes.
+> Pipes.
+> Water.
+>
+> Somehow, I turned them into machines.
+
+### Moment 3
+
+Electrolysis.
+
+> I watched a YouTube tutorial.
+>
+> Then I tried to build it myself.
+
+### Moment 4
+
+Remote-controlled airplanes.
+
+This should become the climax of the section.
+
+> **Eventually, I built things that actually flew.**
+
+The visuals should evolve as the story progresses.
+
+---
+
+# 6. VISUAL LANGUAGE FOR CHILDHOOD
+
+This section should not look childish.
+
+It should look nostalgic and experimental.
+
+Possible visual treatment:
+
+* technical sketches
+* blueprint-like diagrams
+* hand-drawn arrows
+* subtle grid
+* physical object photography
+* schematic lines
+* small annotations
+* engineering notebook aesthetic
+
+Avoid cartoon styling.
+
+Think:
+
+**old engineering notebook × modern editorial website.**
+
+---
+
+# 7. CHAPTER 02 — BEFORE THE CODE
+
+Transition from physical building to software.
+
+Show:
+
+> **Then I discovered computers could be another workshop.**
+
+Then tell the story of university.
+
+I tried:
+
+* Web development
+* Data science
+* other areas
+
+But nothing really clicked.
+
+Don't frame these as failures.
+
+Frame them as exploration.
+
+Visually, these technologies can appear briefly and then disappear as the user scrolls.
+
+Example:
+
+```text
+WEB
+        ↓
+DATA
+        ↓
+?
+        ↓
+MOBILE
+```
+
+When MOBILE appears, slow down the animation.
+
+Make it feel like the story has found something important.
+
+---
+
+# 8. CHAPTER 03 — THE CLICK
+
+Introduce the Software for Mobile Devices course.
+
+This is a pivotal chapter.
+
+Show:
+
+> **Then I took a course called Software for Mobile Devices.**
+
+Then:
+
+**Java.**
+
+**Android.**
+
+**And suddenly, software felt different.**
+
+Do not overstate this.
+
+Make it personal.
+
+The important concept is:
+
+> I liked making something actually work.
+
+That is one of the central characteristics of my personality.
+
+Use a pinned visual section.
+
+The visitor scrolls while the visual changes:
+
+```text
+IDE
+↓
+CODE
+↓
+EMULATOR
+↓
+APP
+↓
+IT WORKS
+```
+
+---
+
+# 9. THE TEMPERATURE CALCULATOR
+
+This seemingly small project is important because it represents curiosity.
+
+The application calculated temperature based on the number of chirps made by a specific insect within a particular time interval.
+
+Use this as an example of the kind of thing I found fun.
+
+Possible text:
+
+> **My first genuinely fun mobile project wasn't a social network.**
+>
+> **It was a temperature calculator based on insect chirps.**
+
+Then reveal the concept visually.
+
+Perhaps:
+
+```text
+CHIRPS
+  ↓
+FORMULA
+  ↓
+TEMPERATURE
+```
+
+The point isn't the technical complexity.
+
+The point is:
+
+> **I enjoyed turning an idea into something that actually worked.**
+
+---
+
+# 10. SPOTIFY CLONE
+
+Then transition into the Spotify clone.
+
+This is the point where the user can visually see my capabilities expanding.
+
+Show the application through large mobile-device mockups.
+
+Do not simply show a screenshot card.
+
+Instead:
+
+* phone enters viewport
+* screen changes as user scrolls
+* UI transitions through screens
+* music player expands
+* artwork changes
+* controls animate subtly
+
+Then say:
+
+> **That was when building software started feeling less like coursework and more like building things.**
+
+---
+
+# 11. CHAPTER 04 — THE DREAM
+
+Now completely change the visual atmosphere.
+
+Slow down.
+
+Introduce the USA dream.
+
+This should be one of the most emotional sections.
+
+The story:
+
+I wanted to study in the USA.
+
+I worked extremely hard in school to get into Beaconhouse College on scholarship because without the scholarship, A-Levels would have been much harder to pursue.
+
+I got the scholarship.
+
+Then I worked extremely hard through A-Levels.
+
+I got A*s.
+
+I applied to multiple universities in the USA.
+
+I was accepted to Pace University.
+
+My cousins were already studying there.
+
+I had a visa interview date.
+
+I had planned how I would pay tuition.
+
+I was planning to work legally on campus for up to 20 hours a week.
+
+I genuinely thought this was going to happen.
+
+The visual treatment should make this feel like momentum.
+
+Each scroll step should reveal another milestone:
+
+```text
+SCHOLARSHIP
+↓
+A-LEVELS
+↓
+A*s
+↓
+USA APPLICATIONS
+↓
+ACCEPTANCE
+↓
+VISA
+↓
+THE PLAN
+```
+
+Everything is moving forward.
+
+Then stop.
+
+---
+
+# 12. CHAPTER 05 — WHEN THE DREAM COLLAPSED
+
+The animation should become almost completely still.
+
+Large text:
+
+> **Then the plan stopped being possible.**
+
+The visa was denied.
+
+Then the actual cost of the first semester became clear, including unexpected charges.
+
+The financial reality made the USA dream impossible.
+
+Make this section visually sparse.
+
+Do not use dramatic red colors or artificial sadness.
+
+The emotional weight should come from **space and silence**.
+
+Possible sequence:
+
+```text
+USA
+```
+
+fades.
+
+Then:
+
+```text
+VISA DENIED
+```
+
+appears.
+
+Then:
+
+```text
+TOO EXPENSIVE
+```
+
+Then everything disappears.
+
+---
+
+# 13. LUMS
+
+Then came another attempt.
+
+I applied to LUMS.
+
+I was rejected.
+
+This was different from the USA rejection.
+
+At this point I had already experienced disappointment.
+
+But instead of collapsing, I started seeing another possibility.
+
+I remembered:
+
+> FAST is known for producing extremely skilled computer science students.
+
+And I realized:
+
+> **Maybe this was where I was supposed to go.**
+
+Do not portray FAST as a consolation prize.
+
+It becomes a turning point.
+
+---
+
+# 14. CHAPTER 06 — 15 DAYS
+
+This should be one of the most visually intense sections of the website.
+
+I applied to FAST partly because a friend told me to use it as a backup.
+
+Then I realized I had approximately **15 days** to prepare.
+
+The entry-test syllabus was largely based around matriculation-level material.
+
+I had to catch up quickly.
+
+There was a Hashim Zia preparation playlist with roughly 150 videos.
+
+I started.
+
+I was watching **11+ videos a day**, many of them approximately an hour long.
+
+I didn't even have enough time to make normal notes.
+
+I took screenshots instead.
+
+Then:
+
+* books
+* past papers
+* practice
+* repetition
+* more practice
+
+Show this as a **countdown / progress system**.
+
+Potential visual:
+
+```text
+15 DAYS
+
+14
+13
+12
+11
+...
+5
+4
+3
+2
+1
+```
+
+As the user scrolls, the counter progresses.
+
+At the end:
+
+> **FAST**
+
+Then:
+
+> **I got in.**
+
+This should be one of the strongest transitions on the website.
+
+---
+
+# 15. GPA AS EVIDENCE, NOT A FLEX
+
+Do NOT just show:
+
+> GPA 3.89
+
+in a badge.
+
+Instead, introduce the context.
+
+Something like:
+
+> **People see the GPA.**
+>
+> **They don't see the hours behind it.**
+
+Then reveal:
+
+**3.89 / 4.00**
+
+And explain that there were periods when I studied for 18+ hours continuously because maintaining a high GPA was important for my future plans, particularly my goal of eventually pursuing a Master's abroad.
+
+Do not glorify unhealthy study habits.
+
+The point is dedication, not exhaustion.
+
+---
+
+# 16. CHAPTER 07 — BUILDING AGAIN
+
+Now transition into university and software engineering.
+
+Show a horizontal timeline:
+
+```text
+JAVA
+↓
+ANDROID
+↓
+REACT NATIVE
+↓
+WEB
+↓
+AI
+↓
+SYSTEMS
+```
+
+Explain that my interests became increasingly broad.
+
+This should lead into the portfolio projects.
+
+But do NOT suddenly switch to a conventional project grid.
+
+The projects are now **artifacts from the story.**
+
+---
+
+# 17. PROJECTS — MAKE THEM CASE STUDIES
+
+The projects should not all have identical cards.
+
+Every featured project should feel like an individual chapter.
+
+Prioritize these projects:
+
+1. KaamKarwao
+2. Native Android Music Streaming App
+3. React Native Camera Platform
+4. FireTV / VegaOS Podcast App
+5. Neem-Bert-Hakeem
+6. FriendsLy
+7. CodeAck
+8. Restaurant Reservation System
+9. Sudoku
+10. Bingo
+
+And the C++ console applications can appear later as smaller experiments.
+
+---
+
+# 18. KAAMKARWAO SHOULD BE THE MAIN PROJECT
+
+KaamKarwao should receive significantly more visual and narrative attention than the other projects.
+
+Present it as:
+
+> **The project where building started feeling real.**
+
+Show:
+
+* mobile interface
+* map
+* authentication
+* task creation
+* worker discovery
+* bidding
+* chat
+* status states
+* real-time communication
+
+Use a large interactive mobile device.
+
+As the visitor scrolls:
+
+```text
+AUTHENTICATION
+↓
+LOCATION
+↓
+TASK
+↓
+SEARCH
+↓
+BIDDING
+↓
+CHAT
+↓
+REAL-TIME SYSTEM
+```
+
+The phone screen should change accordingly.
+
+---
+
+# 19. KAAMKARWAO TECHNICAL STORY
+
+Do not just list:
+
+React Native / Expo / TanStack Query / MMKV / Leaflet.
+
+Instead explain what these technologies enabled.
+
+For example:
+
+> **The interesting part wasn't making screens.**
+>
+> **It was making all the pieces talk to each other.**
+
+Then visually show:
+
+```text
+CUSTOMER
+   ↓
+TASK
+   ↓
+BACKEND
+   ↓
+AVAILABLE WORKERS
+   ↓
+BIDS
+   ↓
+ACCEPTANCE
+   ↓
+CHAT
+```
+
+Use animated connection lines.
+
+This makes the engineering visible.
+
+---
+
+# 20. OTHER PROJECTS
+
+For each project, use a different visual interaction.
+
+### Native Android Music App
+
+Show:
+
+* Media3 / ExoPlayer
+* custom PlayerManager
+* Firebase
+* SQLite
+* audio recognition
+* offline caching
+
+Make the player interface feel tactile.
+
+### React Native Camera
+
+Use the camera preview as a large visual.
+
+Scroll changes:
+
+```text
+1x → 2x → 3x → 5x
+```
+
+Show exposure controls and torch functionality.
+
+### FireTV / VegaOS
+
+Use a television interface.
+
+Demonstrate D-pad navigation.
+
+Make focus movement visible.
+
+### Neem-Bert-Hakeem
+
+This should feel more research/technical.
+
+Show:
+
+```text
+INPUT
+↓
+NLP
+↓
+BERT
+↓
+MEDICAL QA
+↓
+RESPONSE
+```
+
+### FriendsLy
+
+Use a map/proximity visual without implying continuous GPS tracking.
+
+### CodeAck
+
+Show a coding interface with live evaluation.
+
+### Restaurant Reservation
+
+Show availability and booking flow.
+
+---
+
+# 21. PROJECT DISCOVERY SYSTEM
+
+Keep the existing search/filter functionality but redesign it.
+
+Search should be extremely fast.
+
+Filters:
+
+* Mobile
+* Android
+* React Native
+* Web
+* AI
+* Backend
+* Systems
+* C++
+* Assembly
+* Games
+
+Use a minimal editorial filter bar.
+
+Do not make filter chips giant glossy pills.
+
+---
+
+# 22. PLAYABLE PROJECTS
+
+Sudoku and Bingo should remain playable directly on the website.
+
+This is an excellent differentiator.
+
+Introduce them with:
+
+> **Some things are better explained by letting you try them.**
+
+Then provide:
+
+### PLAY SUDOKU
+
+and
+
+### PLAY BINGO
+
+The game experience should feel integrated with the portfolio, not like an unrelated iframe.
+
+For Bingo:
+
+* two-player interface
+* playable directly in browser
+* original C++ source download
+
+For Sudoku:
+
+* playable directly in browser
+* explain that the solving logic originated from low-level x86 Assembly work
+
+This is an opportunity to demonstrate that my work extends beyond conventional frontend development.
+
+---
+
+# 23. CHAPTER 08 — THE ENGINEER UNDERNEATH
+
+Now show the breadth of my technical interests.
+
+The visual should move through layers:
+
+```text
+USER INTERFACE
+        ↓
+MOBILE
+        ↓
+WEB
+        ↓
+BACKEND
+        ↓
+AI
+        ↓
+SYSTEMS
+        ↓
+MACHINE
+```
+
+Then introduce:
+
+React Native
+Android Java
+JavaScript
+TypeScript
+React
+Next.js
+Node.js
+Python
+BERT / NLP
+C++
+C
+x86 Assembly
+
+The message should be:
+
+> **I'm interested in software at different levels.**
+
+---
+
+# 24. SKILLS SECTION
+
+Do not use a giant wall of logos.
+
+Use categorized interactive typography.
+
+### MOBILE
+
+React Native
+Android
+Java
+Expo
+VisionCamera
+FireTV
+VegaOS
+
+### WEB
+
+React
+Next.js
+JavaScript
+TypeScript
+HTML
+CSS
+Tailwind
+
+### BACKEND / AI
+
+Node.js
+Express
+Python
+BERT
+NLP
+PostgreSQL
+Supabase
+Firebase
+
+### SYSTEMS
+
+C++
+C
+x86 Assembly
+Git
+GitHub
+Android SDK
+
+Hovering a technology can subtly reveal:
+
+* what I used it for
+* which project it appears in
+* a small visual cue
+
+---
+
+# 25. CHAPTER 09 — I STILL DON'T KNOW
+
+This section is extremely important.
+
+Do NOT hide uncertainty.
+
+Do not pretend I have my entire career planned.
+
+Say something honest.
+
+Conceptually:
+
+> **I still don't know exactly where this goes.**
+
+I don't know whether mobile development will be my permanent specialization.
+
+The industry is changing rapidly.
+
+AI is changing software development.
+
+That creates uncertainty.
+
+But the uncertainty should not feel depressing.
+
+Follow it with:
+
+> **What I do know is that I like building things that actually work.**
+
+Then:
+
+> **I like learning something difficult and eventually making it work.**
+
+Then:
+
+> **And I'm not finished exploring.**
+
+This makes the site human.
+
+---
+
+# 26. THE CORE PERSONALITY
+
+The website should establish that I am:
+
+* curious
+* determined
+* technically capable
+* experimental
+* persistent
+* ambitious
+* uncertain about the exact destination
+* certain that I want to build something meaningful
+
+Do not describe me as a genius.
+
+Do not overuse words like:
+
+“passionate”
+
+“innovative”
+
+“visionary”
+
+“highly motivated”
+
+unless backed by evidence.
+
+Show the characteristics through the story.
+
+---
+
+# 27. CHAPTER 10 — WHY I BUILD
+
+This should be the emotional thesis of the website.
+
+The answer is not money.
+
+I don't need an extremely rich life.
+
+I want a life where my family doesn't have to struggle to afford basic necessities and where I can give them a good, comfortable life.
+
+But it goes beyond my own family.
+
+I want to create things that make people's lives easier.
+
+I want to positively change people's situations.
+
+I want to eventually have enough freedom and capability to help people who need it.
+
+The section should gradually transition from:
+
+```text
+ME
+```
+
+to:
+
+```text
+MY FAMILY
+```
+
+to:
+
+```text
+OTHER FAMILIES
+```
+
+to:
+
+```text
+PEOPLE
+```
+
+Then:
+
+> **Maybe that's what “doing something big” means to me.**
+
+Not fame.
+
+Not becoming extraordinarily rich.
+
+Not having the most impressive résumé.
+
+**Having the ability to make things better.**
+
+---
+
+# 28. CHAPTER 11 — THE FUTURE
+
+I want the future section to be optimistic but not fake.
+
+I don't know exactly what job title I'll have.
+
+I don't know exactly which technology I'll specialize in.
+
+I don't know exactly what company I'll work for.
+
+But if things go well:
+
+I want to travel the world.
+
+I want to follow my religion.
+
+I want to help people who are less fortunate.
+
+I want my family to live comfortably.
+
+And I want to have built something that mattered.
+
+Use a large amount of whitespace.
+
+Do not make this a corporate “5-year goals” section.
+
+---
+
+# 29. THE KUMRAT MOMENT
+
+Include a quiet visual interlude somewhere around the transition between the USA story and FAST.
+
+Use my Kumrat trip / Milky Way photograph if the asset is available.
+
+This is not a project.
+
+It is not an achievement.
+
+It is a moment.
+
+The story:
+
+After years of academic stress, after the USA plan collapsed, my father took me to Kumrat.
+
+I had a chance to step away from everything.
+
+During that trip I photographed the Milky Way.
+
+I'm still extremely proud of that photograph.
+
+Use the image almost full-screen.
+
+Minimal text.
+
+Something like:
+
+> **For a little while, I stopped trying to figure out what came next.**
+
+Then:
+
+> **I just looked up.**
+
+Let the visitor sit with it.
+
+Then continue.
+
+This should be one of the quietest moments of the website.
+
+---
+
+# 30. VISUAL DESIGN SYSTEM
+
+The visual identity should feel:
+
+**Editorial + Technical + Cinematic + Personal**
+
+Not:
+
+**SaaS + Glassmorphism + Neon + AI template**
+
+Use:
+
+* generous whitespace
+* large typography
+* asymmetric layouts
+* editorial grids
+* subtle technical diagrams
+* thin lines
+* restrained borders
+* monochrome foundation
+* one carefully chosen accent color
+* high contrast
+* large images
+* full-screen visual moments
+* subtle texture
+* controlled motion
+
+The design should feel premium without trying too hard.
+
+---
+
+# 31. TYPOGRAPHY
+
+Use a high-quality modern font combination.
+
+Potential direction:
+
+* distinctive sans-serif for huge headlines
+* clean grotesk for body text
+* optional monospace for technical labels
+
+Large typography should sometimes occupy most of the viewport.
+
+Example:
+
+```text
+I LIKE
+MAKING
+THINGS
+WORK.
+```
+
+Typography is part of the animation system.
+
+---
+
+# 32. COLOR SYSTEM
+
+Do NOT use lots of colors.
+
+Base:
+
+* near-black
+* off-white
+* soft gray
+
+Accent:
+
+Choose one distinctive accent color that complements my current branding.
+
+The accent should be reserved for:
+
+* active navigation
+* important data
+* interactive elements
+* progress indicators
+* links
+* occasional visual emphasis
+
+Avoid constant gradients.
+
+Avoid neon everywhere.
+
+---
+
+# 33. SCROLL SYSTEM
+
+Scrolling should be the main interaction mechanism.
+
+Implement:
+
+### Sticky sections
+
+A visual remains fixed while the narrative changes.
+
+### Scroll progress
+
+Small indicator:
+
+```text
+04 / 12
+```
+
+or a thin vertical progress line.
+
+### Horizontal movement
+
+Use vertical scroll to drive horizontal movement for selected sections.
+
+### Pinning
+
+Pin important project visuals while content changes.
+
+### Text transformations
+
+Large typography changes scale, position, or opacity according to scroll.
+
+### Image reveals
+
+Use clipping/masking.
+
+### Parallax
+
+Use subtle depth.
+
+Never make parallax so strong that it causes nausea.
+
+---
+
+# 34. ANIMATION PHILOSOPHY
+
+Animation must communicate hierarchy.
+
+Do NOT animate everything.
+
+Use:
+
+* 70% typography/layout
+* 20% scroll-driven movement
+* 10% special effects
+
+Animation should generally have:
+
+* smooth easing
+* natural acceleration/deceleration
+* deliberate timing
+* consistent physics
+
+Avoid:
+
+* bounce
+* excessive rotation
+* random floating
+* huge blur transitions
+* constant particle explosions
+* overuse of 3D
+
+The user should notice that the website feels alive, not constantly notice the animation itself.
+
+---
+
+# 35. EXISTING 3D PARTICLE BACKGROUND
+
+There is currently an InteractiveBackground / particle constellation system.
+
+Do not automatically keep it just because it exists.
+
+Evaluate whether it supports the new narrative.
+
+If it feels like generic developer-portfolio decoration, remove or heavily redesign it.
+
+If retained, make it extremely subtle.
+
+Potentially transform the background based on section:
+
+* childhood → schematic/physical
+* coding → technical grid
+* projects → clean
+* emotional story → almost completely empty
+* future → subtle atmospheric depth
+
+The background should never compete with typography.
+
+---
+
+# 36. PROJECT DEMO MODAL
+
+Keep the existing ProjectDemoModal functionality.
+
+But redesign it as a premium presentation.
+
+For mobile applications:
+
+* device frame
+* video walkthrough
+* project title
+* concise technical context
+* technology stack
+* GitHub
+* relevant details
+
+The modal should not feel like a generic browser dialog.
+
+Use a cinematic full-screen presentation.
+
+---
+
+# 37. NAVIGATION
+
+Keep navigation minimal.
+
+Possible:
+
+```text
+SHAWAIZ
+ALI REHMAN
+```
+
+on the left.
+
+Right:
+
+```text
+STORY
+WORK
+ABOUT
+CONTACT
+```
+
+But navigation should never dominate the design.
+
+As the user scrolls, show chapter progression.
+
+Example:
+
+```text
+05 / 12
+THE DREAM
+```
+
+The navigation can subtly morph as the story progresses.
+
+---
+
+# 38. INTERACTIVE DETAILS
+
+Add subtle high-quality micro-interactions:
+
+* cursor-aware buttons
+* magnetic link movement where appropriate
+* smooth hover transitions
+* image scale on hover
+* project preview on hover
+* copy email interaction
+* subtle toast
+* animated external-link indicators
+* active chapter indicator
+* progress bar
+
+Do NOT turn every element into a hover effect.
+
+---
+
+# 39. EMAIL
+
+Keep:
+
+**[shawaizali788@gmail.com](mailto:shawaizali788@gmail.com)**
+
+with a copy button.
+
+When clicked:
+
+> Email copied.
+
+Use the existing toast functionality but make it visually consistent.
+
+---
+
+# 40. RESUME
+
+Provide a clear resume download.
+
+Do not make it the primary CTA.
+
+The portfolio is supposed to tell the story.
+
+Resume is supporting evidence.
+
+CTA:
+
+**Download Résumé**
+
+Secondary CTA:
+
+**Explore the work**
+
+---
+
+# 41. FINAL SECTION
+
+The final section should feel like the end of a conversation.
+
+Do not say:
+
+> Thanks for visiting my portfolio.
+
+Instead, return to the opening idea.
+
+At the beginning:
+
+> **I've always liked building things.**
+
+At the end:
+
+> **I still don't know exactly what I'll build next.**
+
+Then:
+
+> **But I know I want to build something that matters.**
+
+Then contact details.
+
+Large final typography.
+
+Potential final line:
+
+> **Maybe I'll figure out the destination while I'm building the way there.**
+
+Do not use this exact wording if you can produce something stronger from the story.
+
+The final impression should be:
+
+**unfinished in an exciting way.**
+
+The visitor should want to see what happens next.
+
+---
+
+# 42. FOOTER
+
+Minimal.
+
+```text
+SHAWAIZ ALI REHMAN
+MOBILE & SOFTWARE ENGINEER
+LAHORE, PAKISTAN
+
+GitHub
+LinkedIn
+Email
+Resume
+```
+
+Add a small final technical detail such as:
+
+```text
+BUILT WITH REACT / NEXT.JS
+```
+
+But don't turn the footer into a technology showcase.
+
+---
+
+# 43. RESPONSIVENESS
+
+The mobile experience is extremely important.
+
+Do not simply shrink the desktop website.
+
+For mobile:
+
+* redesign typography scale
+* simplify pinned scenes
+* convert horizontal sections where necessary
+* preserve narrative
+* maintain animation hierarchy
+* avoid giant text overflowing uncontrollably
+* keep touch targets large enough
+* ensure videos don't destroy performance
+* ensure playable games remain usable
+
+The mobile version should feel deliberately designed.
+
+---
+
+# 44. PERFORMANCE
+
+This is a portfolio, but it must still be technically excellent.
+
+Use:
+
+* lazy loading
+* responsive image sizes
+* WebP/AVIF where appropriate
+* video optimization
+* poster images
+* code splitting
+* dynamic imports for heavy components
+* GPU-friendly transforms
+* avoid expensive layout-triggering animations
+* avoid unnecessary React re-renders
+* clean event listeners
+* cleanup scroll observers
+* avoid constantly running animation loops when the section isn't visible
+
+Do not allow the visual experience to destroy performance.
+
+---
+
+# 45. ACCESSIBILITY
+
+Implement:
+
+* semantic HTML
+* keyboard navigation
+* visible focus states
+* proper heading hierarchy
+* alt text
+* accessible buttons
+* sufficient contrast
+* reduced-motion support
+
+Implement:
+
+```text
+prefers-reduced-motion
+```
+
+so that users who disable animation receive a simplified but complete version of the narrative.
+
+---
+
+# 46. TECHNOLOGY
+
+If the existing project already has a working stack, preserve it where sensible.
+
+If this is React/Next.js, preferred technologies include:
+
+* React
+* Next.js
+* TypeScript
+* GSAP
+* GSAP ScrollTrigger
+* Lenis where appropriate
+* CSS
+* Framer Motion only where it genuinely makes sense
+* Canvas only when justified
+
+Do NOT add Three.js simply because it looks impressive.
+
+Do NOT add 10 libraries for effects that can be implemented cleanly with CSS/GSAP.
+
+The engineering should remain maintainable.
+
+---
+
+# 47. COMPONENT ARCHITECTURE
+
+Keep components modular.
+
+Do not create one 2,000-line page component.
+
+Suggested structure:
+
+```text
+components/
+    story/
+        HeroStory
+        ChildhoodChapter
+        DiscoveryChapter
+        AndroidChapter
+        DreamChapter
+        FailureChapter
+        FifteenDaysChapter
+        UniversityChapter
+        InternshipChapter
+        UncertaintyChapter
+        WhyIBuildChapter
+        FutureChapter
+
+    projects/
+        ProjectStory
+        KaamKarwaoStory
+        MobileProjectStory
+        SystemsProjectStory
+        ProjectDemoModal
+        ProjectFilters
+        ProjectSearch
+
+    interactive/
+        ScrollProgress
+        ChapterIndicator
+        MagneticButton
+        CopyEmail
+        PlayableProject
+
+    layout/
+        Navigation
+        Footer
+```
+
+Use reusable components where patterns genuinely repeat.
+
+---
+
+# 48. CURRENT PROJECT DATA
+
+Preserve the actual project information.
+
+## KaamKarwao
+
+React Native
+Expo SDK 54
+TanStack Query
+MMKV
+SecureStore
+Leaflet / OpenStreetMap
+
+Features:
+
+* production mobile service booking marketplace
+* authentication
+* location
+* mapping
+* task creation
+* provider discovery
+* real-time bidding
+* chat
+* admin control panel
+* worker earnings
+* video walkthrough
+* GitHub repository
+
+## Native Android Music Streaming App
+
+Java
+Android SDK
+Media3 / ExoPlayer
+Firebase
+SQLite
+AudD
+
+Features:
+
+* fragments
+* navigation
+* custom PlayerManager
+* audio recognition
+* visualizer
+* offline caching
+
+## React Native Camera Platform
+
+React Native
+VisionCamera v4
+Expo Router
+Media Library
+
+Features:
+
+* low latency preview
+* zoom 1x–5x
+* exposure compensation
+* torch
+* gallery synchronization
+
+## FireTV / VegaOS Podcast App
+
+React Native
+Expo TV
+FireTV
+VegaOS
+Yarn Monorepo
+
+Features:
+
+* shared codebase
+* Smart TV
+* web
+* D-pad navigation
+* focus management
+* audio player
+* podcast search
+
+## Neem-Bert-Hakeem
+
+Python
+BERT
+HuggingFace
+NLP
+Flask / FastAPI
+
+## FriendsLy
+
+React
+TypeScript
+Vite
+Supabase
+
+## CodeAck
+
+Next.js
+NestJS
+PostgreSQL
+Supabase
+
+## Restaurant Reservation System
+
+React
+Node.js
+Express
+SQL
+Authentication
+
+## Sudoku
+
+x86 Assembly
+JavaScript
+
+Playable in browser.
+
+## Bingo
+
+C++
+JavaScript
+
+Playable in browser.
+
+Original BINGO.cpp downloadable.
+
+## Fitness Tracker / Banking System
+
+C++
+OOP
+File I/O
+
+Downloadable source code.
+
+---
+
+# 49. DO NOT LOSE THE EXISTING FUNCTIONAL FEATURES
+
+The redesign must preserve or improve:
+
+* project search
+* project filtering
+* demo videos
+* project links
+* GitHub links
+* resume download
+* email copy
+* Sudoku
+* Bingo
+* source downloads
+* responsive behavior
+
+Do not sacrifice functionality for aesthetics.
+
+---
+
+# 50. WHAT NOT TO DO
+
+Absolutely avoid:
+
+* generic “Hello, I'm Shawaiz” hero
+* generic developer portfolio template
+* excessive glassmorphism
+* excessive neon
+* giant gradient blobs
+* random 3D objects
+* unnecessary Three.js
+* excessive particles
+* endless cards
+* skill logo walls
+* generic “passionate developer” copy
+* fake startup-style statistics
+* fake testimonials
+* fake client logos
+* unnecessary loading screens
+* excessive cursor effects
+* animations on every element
+* excessive rounded cards
+* overly rounded buttons everywhere
+* fake AI-generated motivational quotes
+* corporate buzzwords
+* pretending I have my career completely figured out
+
+Most importantly:
+
+**DO NOT COPY SAIM.TECH.**
+
+Study the principles:
+
+* narrative scrolling
+* editorial typography
+* cinematic transitions
+* pinned content
+* visual storytelling
+* chapter-based structure
+* restrained animation
+* emotional pacing
+
+But create a completely original visual identity and narrative based on Shawaiz's actual life.
+
+---
+
+# 51. THE DESIGN SHOULD HAVE RHYTHM
+
+Do not make every section visually intense.
+
+Create pacing.
+
+For example:
+
+```text
+INTENSE
+↓
+CHILDHOOD EXPERIMENTS
+
+CALM
+↓
+DISCOVERING SOFTWARE
+
+INTENSE
+↓
+ANDROID
+
+FAST
+↓
+USA DREAM
+
+SILENCE
+↓
+VISA FAILURE
+
+INTENSE
+↓
+15 DAYS / FAST
+
+TECHNICAL
+↓
+PROJECTS
+
+QUIET
+↓
+KUMRAT
+
+HONEST
+↓
+UNCERTAINTY
+
+EMOTIONAL
+↓
+WHY I BUILD
+
+OPEN
+↓
+THE FUTURE
+
+MINIMAL
+↓
+CONTACT
+```
+
+The website should breathe.
+
+---
+
+# 52. THE CORE NARRATIVE IN ONE SENTENCE
+
+Everything should support this:
+
+> **I was always interested in building things; software was simply the medium I eventually discovered, and despite repeatedly having plans fall apart, I kept learning, kept building, and kept moving toward a life where what I build can make things better for the people around me.**
+
+---
+
+# 53. SUCCESS CRITERIA
+
+When the redesign is complete, ask:
+
+### After 10 seconds:
+
+Does the visitor immediately understand who I am?
+
+### After 1 minute:
+
+Do they understand that I've always been a builder?
+
+### After 3 minutes:
+
+Do they understand the journey from childhood → software → FAST → projects?
+
+### After 5 minutes:
+
+Do they understand my technical capability?
+
+### After 7 minutes:
+
+Do they understand my struggles and determination?
+
+### At the end:
+
+Do they feel like they actually know me?
+
+If the answer to the final question is no, the design has failed regardless of how beautiful it looks.
+
+---
+
+# 54. THE FINAL DESIGN GOAL
+
+I don't want a portfolio that says:
+
+> “Look at all the technologies I know.”
+
+I want one that says:
+
+> **“This is the person behind the code.”**
+
+I want the visitor to see:
+
+the kid building hydraulic machines,
+
+the kid building airplanes,
+
+the student trying different areas of CS,
+
+the student discovering Android,
+
+the student who dreamed of studying in America,
+
+the student whose plans collapsed,
+
+the student who had 15 days and worked relentlessly,
+
+the student who maintained a 3.89 GPA,
+
+the intern trying to find his place,
+
+the engineer building real systems,
+
+and finally:
+
+**the person who still doesn't know exactly where this road leads.**
+
+But who continues walking anyway.
+
+The portfolio should leave the visitor thinking:
+
+> **I don't know exactly what Shawaiz will build next.**
+>
+> **But I want to find out.**
+
+Build the website around that feeling.
+
+Do not merely implement the sections above literally. Use your design judgment to create a cohesive, high-end, original experience.
+
+First inspect the existing project thoroughly.
+
+Understand the current architecture, components, routes, assets, project data, animations, and functionality.
+
+Then redesign it systematically rather than replacing everything blindly.
+
+Before writing significant new code, establish the visual system and narrative architecture.
+
+After implementation, test the complete experience from top to bottom on desktop and mobile and refine:
+
+* animation timing
+* scroll pacing
+* typography
+* spacing
+* section transitions
+* performance
+* responsive behavior
+* accessibility
+* visual consistency
+
+The finished website should look like a **high-end creative engineering portfolio**, but its real purpose is to make someone feel like they spent a few minutes getting to know the person behind the projects.

@@ -1,25 +1,29 @@
 import React from 'react';
-import { FiX, FiExternalLink, FiSmartphone, FiCode, FiCheckCircle } from 'react-icons/fi';
 
+/**
+ * ProjectDemoModal — Editorial documentary case study modal overlay.
+ * Displays video demos inside device frames, key architecture highlights,
+ * technology badges, and repository/download links.
+ */
 const ProjectDemoModal = ({ project, onClose, onPlay }) => {
   if (!project) return null;
 
-  const isVideo = project.demoType === 'video' && project.videoUrl;
+  const isVideo = project.videoUrl;
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-container glass-card" onClick={(e) => e.stopPropagation()}>
+    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
+      <div className="modal-editorial-card editorial-card technical" onClick={(e) => e.stopPropagation()}>
         {/* Modal Header */}
         <div className="modal-header">
           <div className="modal-title-group">
-            <span className="modal-icon">{project.icon}</span>
-            <div>
-              <h2 className="modal-title">{project.title}</h2>
-              <span className="modal-tagline">{project.tagline}</span>
-            </div>
+            <span className="font-mono modal-type-chip">
+              {project.flagship ? 'FLAGSHIP CASE STUDY' : 'PROJECT ARTIFACT'}
+            </span>
+            <h2 className="font-display modal-title">{project.title}</h2>
+            <span className="font-mono modal-tagline">{project.tagline}</span>
           </div>
-          <button className="modal-close-btn" onClick={onClose} aria-label="Close modal">
-            <FiX />
+          <button className="modal-close-btn font-mono" onClick={onClose} aria-label="Close modal">
+            ✕
           </button>
         </div>
 
@@ -28,40 +32,43 @@ const ProjectDemoModal = ({ project, onClose, onPlay }) => {
           {isVideo ? (
             <div className="video-preview-wrapper">
               <div className="device-frame">
-                <div className="device-notch"></div>
+                <div className="device-notch" />
                 <video
                   className="demo-video-player"
                   src={project.videoUrl}
                   controls
                   autoPlay
                   loop
+                  muted
                   playsInline
                 />
               </div>
             </div>
-          ) : (
-            <div className="showcase-content">
-              <p className="modal-description">{project.description}</p>
+          ) : null}
 
-              {project.highlights && (
-                <div className="highlights-box">
-                  <h4><FiCheckCircle /> Key Highlights & Features</h4>
-                  <ul>
-                    {project.highlights.map((item, idx) => (
-                      <li key={idx}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          )}
+          <div className="showcase-content">
+            <p className="font-body modal-description">{project.desc || project.description}</p>
+
+            {project.highlights && project.highlights.length > 0 && (
+              <div className="highlights-box">
+                <h4 className="font-mono highlights-title">KEY ARCHITECTURE & FEATURES</h4>
+                <ul className="highlights-list">
+                  {project.highlights.map((item, idx) => (
+                    <li key={idx} className="font-body">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
 
           {/* Tech Stack Chips */}
           <div className="modal-tech-stack">
-            <h4><FiCode /> Technologies Used</h4>
+            <h4 className="font-mono tech-title">TECHNOLOGY STACK</h4>
             <div className="tech-chips-row">
-              {project.technologies.map((tech) => (
-                <span key={tech} className="tech-badge">{tech}</span>
+              {project.tech ? project.tech.map((t) => (
+                <span key={t} className="tech-badge font-mono">{t}</span>
+              )) : project.technologies?.map((t) => (
+                <span key={t} className="tech-badge font-mono">{t}</span>
               ))}
             </div>
           </div>
@@ -69,35 +76,28 @@ const ProjectDemoModal = ({ project, onClose, onPlay }) => {
 
         {/* Modal Footer */}
         <div className="modal-footer">
-          {project.actions.map((act, idx) => {
-            if (act.kind === 'play') {
-              return (
-                <button
-                  key={idx}
-                  className="btn btn-primary"
-                  onClick={() => {
-                    onClose();
-                    onPlay();
-                  }}
-                >
-                  <FiSmartphone /> Open Playable Project
-                </button>
-              );
-            }
-            return (
-              <a
-                key={idx}
-                href={act.href}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-primary"
-              >
-                <FiExternalLink /> {act.label}
-              </a>
-            );
-          })}
-          <button className="btn btn-secondary" onClick={onClose}>
-            Close
+          {project.playable ? (
+            <button
+              className="btn-editorial btn-editorial-primary"
+              onClick={() => {
+                onClose();
+                onPlay();
+              }}
+            >
+              Play in Browser
+            </button>
+          ) : project.repo ? (
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-editorial btn-editorial-primary"
+            >
+              View Repository
+            </a>
+          ) : null}
+          <button className="btn-editorial btn-editorial-secondary" onClick={onClose}>
+            Close Preview
           </button>
         </div>
       </div>
@@ -105,114 +105,99 @@ const ProjectDemoModal = ({ project, onClose, onPlay }) => {
       <style jsx>{`
         .modal-backdrop {
           position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: rgba(0, 0, 0, 0.75);
-          backdrop-filter: blur(8px);
-          z-index: 2000;
+          inset: 0;
+          background: rgba(4, 6, 10, 0.85);
+          backdrop-filter: blur(10px);
+          z-index: var(--z-modal, 2000);
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 1.5rem;
+          padding: var(--space-4);
           animation: fadeIn 0.25s ease-out;
         }
 
-        .modal-container {
+        .modal-editorial-card {
           width: 100%;
-          max-width: 650px;
+          max-width: 680px;
           max-height: 90vh;
           overflow-y: auto;
-          background: var(--bg-card);
-          border: 1px solid var(--border-glass-hover);
-          border-radius: 24px;
-          padding: 1.75rem;
-          box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+          background: var(--bg-surface);
+          border: 1px solid var(--border-medium);
+          padding: var(--space-6);
           display: flex;
           flex-direction: column;
-          gap: 1.25rem;
+          gap: var(--space-5);
         }
 
         .modal-header {
           display: flex;
-          align-items: center;
           justify-content: space-between;
-          padding-bottom: 1rem;
-          border-bottom: 1px solid var(--border-glass);
+          align-items: flex-start;
+          padding-bottom: var(--space-4);
+          border-bottom: 1px solid var(--border-subtle);
         }
 
         .modal-title-group {
           display: flex;
-          align-items: center;
-          gap: 0.85rem;
+          flex-direction: column;
+          gap: var(--space-1);
         }
 
-        .modal-icon {
-          font-size: 2rem;
-          width: 50px;
-          height: 50px;
-          border-radius: 14px;
-          background: var(--badge-bg);
-          display: flex;
-          align-items: center;
-          justify-content: center;
+        .modal-type-chip {
+          font-size: 0.72rem;
+          color: var(--accent-gold);
+          letter-spacing: 0.12em;
         }
 
         .modal-title {
-          font-size: 1.35rem;
-          font-weight: 700;
+          font-size: 1.5rem;
           color: var(--text-main);
         }
 
         .modal-tagline {
-          font-size: 0.825rem;
-          color: var(--accent-primary);
-          font-weight: 600;
+          font-size: 0.8rem;
+          color: var(--accent-blue);
         }
 
         .modal-close-btn {
-          width: 36px;
-          height: 36px;
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid var(--border-medium);
+          color: var(--text-muted);
+          width: 32px;
+          height: 32px;
           border-radius: 50%;
-          background: rgba(148, 163, 184, 0.1);
-          border: 1px solid var(--border-glass);
-          color: var(--text-main);
+          cursor: pointer;
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 1.1rem;
-          cursor: pointer;
+          font-size: 0.9rem;
           transition: all 0.2s ease;
         }
 
         .modal-close-btn:hover {
-          background: rgba(239, 68, 68, 0.2);
-          color: #ef4444;
+          color: var(--accent-red);
+          border-color: var(--accent-red);
         }
 
         .modal-body {
           display: flex;
           flex-direction: column;
-          gap: 1.25rem;
+          gap: var(--space-5);
         }
 
-        /* Phone Container Mockup */
         .video-preview-wrapper {
           display: flex;
           justify-content: center;
-          padding: 0.5rem 0;
         }
 
         .device-frame {
           position: relative;
-          width: 280px;
-          max-width: 100%;
-          background: #000000;
-          border: 10px solid #1e293b;
-          border-radius: 36px;
-          box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+          width: 260px;
+          background: #000;
+          border: 8px solid #1e293b;
+          border-radius: 32px;
           overflow: hidden;
+          box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
         }
 
         .device-notch {
@@ -220,99 +205,77 @@ const ProjectDemoModal = ({ project, onClose, onPlay }) => {
           top: 0;
           left: 50%;
           transform: translateX(-50%);
-          width: 110px;
-          height: 18px;
+          width: 100px;
+          height: 16px;
           background: #1e293b;
-          border-bottom-left-radius: 12px;
-          border-bottom-right-radius: 12px;
+          border-bottom-left-radius: 10px;
+          border-bottom-right-radius: 10px;
           z-index: 10;
         }
 
         .demo-video-player {
           width: 100%;
-          height: 480px;
+          height: 440px;
           object-fit: cover;
           display: block;
         }
 
         .modal-description {
-          font-size: 0.95rem;
           color: var(--text-muted);
-          line-height: 1.6;
+          font-size: 0.95rem;
+          line-height: var(--line-height-body);
         }
 
         .highlights-box {
-          background: var(--badge-bg);
-          border: 1px solid var(--badge-border);
-          border-radius: 14px;
-          padding: 1rem 1.25rem;
+          background: rgba(0, 0, 0, 0.25);
+          padding: var(--space-4);
+          border-radius: 10px;
+          border: 1px solid var(--border-subtle);
+          margin-top: var(--space-3);
         }
 
-        .highlights-box h4 {
-          font-size: 0.9rem;
-          color: var(--accent-primary);
-          display: flex;
-          align-items: center;
-          gap: 0.4rem;
-          margin-bottom: 0.5rem;
+        .highlights-title {
+          font-size: 0.72rem;
+          color: var(--accent-gold);
+          letter-spacing: 0.12em;
+          margin-bottom: var(--space-3);
         }
 
-        .highlights-box ul {
-          list-style: none;
-          padding: 0;
+        .highlights-list {
+          padding-left: var(--space-4);
           display: flex;
           flex-direction: column;
-          gap: 0.35rem;
+          gap: var(--space-2);
         }
 
-        .highlights-box li {
-          font-size: 0.85rem;
+        .highlights-list li {
           color: var(--text-main);
-          position: relative;
-          padding-left: 1rem;
+          font-size: 0.875rem;
         }
 
-        .highlights-box li::before {
-          content: "•";
-          position: absolute;
-          left: 0;
-          color: var(--accent-secondary);
-        }
-
-        .modal-tech-stack h4 {
-          font-size: 0.85rem;
-          color: var(--text-muted);
-          display: flex;
-          align-items: center;
-          gap: 0.4rem;
-          margin-bottom: 0.5rem;
+        .tech-title {
+          font-size: 0.72rem;
+          color: var(--text-dim);
+          letter-spacing: 0.12em;
+          margin-bottom: var(--space-2);
         }
 
         .tech-chips-row {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.4rem;
-        }
-
-        .tech-badge {
-          font-size: 0.775rem;
-          padding: 0.25rem 0.65rem;
-          border-radius: 6px;
-          background: rgba(148, 163, 184, 0.1);
-          color: var(--text-main);
-          border: 1px solid var(--border-glass);
+          gap: var(--space-2);
         }
 
         .modal-footer {
           display: flex;
           justify-content: flex-end;
-          gap: 0.75rem;
-          padding-top: 1rem;
-          border-top: 1px solid var(--border-glass);
+          gap: var(--space-3);
+          padding-top: var(--space-4);
+          border-top: 1px solid var(--border-subtle);
         }
 
         @keyframes fadeIn {
-          from { opacity: 0; transform: scale(0.96); }
+          from { opacity: 0; transform: scale(0.97); }
           to { opacity: 1; transform: scale(1); }
         }
       `}</style>
