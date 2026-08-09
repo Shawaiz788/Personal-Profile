@@ -16,18 +16,32 @@
   width: 92%;
   max-width: 1050px;
   border-radius: 99px;
-  background: var(--nav-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-glass);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  background: rgba(18, 23, 34, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 163, 89, 0.35);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 163, 89, 0.12);
   transition: all 0.3s ease;
 }
 
 .navbar--scrolled {
-  background: rgba(8, 10, 15, 0.96);
-  border-color: var(--border-medium);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  background: rgba(14, 18, 28, 0.96);
+  border-color: rgba(212, 163, 89, 0.55);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65), 0 0 25px rgba(212, 163, 89, 0.18);
+}
+
+.navbar--collapsed {
+  width: auto;
+  max-width: fit-content;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 163, 89, 0.25);
+  border-color: rgba(212, 163, 89, 0.6);
+}
+
+.navbar--collapsed:hover {
+  border-color: rgba(212, 163, 89, 0.85);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8), 0 0 28px rgba(212, 163, 89, 0.35);
 }
 
 .nav-container {
@@ -75,16 +89,16 @@
   display: flex;
   list-style: none;
   gap: 0.25rem;
-  background: rgba(148, 163, 184, 0.08);
+  background: rgba(255, 255, 255, 0.06);
   padding: 0.25rem;
   border-radius: 99px;
-  border: 1px solid var(--border-glass);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .nav-menu button {
   background: transparent;
   border: none;
-  color: var(--text-muted);
+  color: #d1d5db;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.875rem;
@@ -96,8 +110,8 @@
 }
 
 .nav-menu button:hover {
-  color: var(--text-main);
-  background: rgba(148, 163, 184, 0.12);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .nav-menu button.active {
@@ -129,6 +143,98 @@
   color: #ffffff;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.nav-collapsed-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(212, 163, 89, 0.14);
+  border: 1px solid rgba(212, 163, 89, 0.45);
+  color: var(--accent-gold, #d4a359);
+  padding: 0.35rem 0.85rem;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-left: 0.75rem;
+}
+
+.nav-collapsed-btn:hover {
+  background: rgba(212, 163, 89, 0.28);
+  color: #ffffff;
+  border-color: rgba(212, 163, 89, 0.8);
+}
+
+.nav-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #9ca3af;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-left: 0.35rem;
+}
+
+.nav-close-btn:hover {
+  color: #ffffff;
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+/* Scroll to Top Floating Button */
+.scroll-to-top-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(14, 18, 28, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 163, 89, 0.4);
+  color: var(--accent-gold, #d4a359);
+  padding: 0.6rem 1rem;
+  border-radius: 99px;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 163, 89, 0.15);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+}
+
+.scroll-to-top-btn.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scroll-to-top-btn:hover {
+  background: rgba(212, 163, 89, 0.2);
+  border-color: rgba(212, 163, 89, 0.85);
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75), 0 0 30px rgba(212, 163, 89, 0.35);
+}
+
+.scroll-top-icon {
+  font-size: 1.1rem;
+}
+
+.scroll-top-text {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  font-weight: 700;
 }
 
 /* Theme Switcher Toggle Button */

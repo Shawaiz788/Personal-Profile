@@ -103,10 +103,17 @@ const FifteenDaysChapter = () => {
           2.9
         )
 
-        // 82–100%: GPA — lands clean
+        // 82–100%: Shift FAST name up & bring GPA in cleanly below it
+        .to(fastNameRef.current, {
+          y: '-16vh',
+          scale: 0.95,
+          opacity: 0.95,
+          ease: 'power2.inOut',
+          duration: 0.6
+        }, 3.3)
         .fromTo(gpaRef.current,
-          { opacity: 0, y: 15 },
-          { opacity: 1, y: 0, ease: 'power3.out', duration: 0.5 },
+          { opacity: 0, y: '5vh' },
+          { opacity: 1, y: '6vh', ease: 'power3.out', duration: 0.6 },
           3.4
         );
       });
@@ -139,72 +146,74 @@ const FifteenDaysChapter = () => {
   ];
 
   return (
-    <section ref={wrapperRef} className="fifteen-scroll-wrapper">
+    <div className="fifteen-chapter-outer">
       {/* Pinned intensity scene */}
-      <div ref={sceneRef} className="fifteen-scene">
-        <div className="fifteen-bg" aria-hidden="true" />
+      <div ref={wrapperRef} className="fifteen-scroll-wrapper">
+        <div ref={sceneRef} className="fifteen-scene">
+          <div className="fifteen-bg" aria-hidden="true" />
 
-        <div ref={annotationRef} className="fifteen-annotation font-mono">
-          CH. 06 &nbsp;// 15 DAYS
-        </div>
+          <div ref={annotationRef} className="fifteen-annotation font-mono">
+            CH. 06 &nbsp;// 15 DAYS
+          </div>
 
-        {/* Intensity block */}
-        <div ref={intensityRef} className="fifteen-intensity">
-          <div ref={dayNumRef} className="fifteen-day-num font-display">DAY 15</div>
+          {/* Intensity block */}
+          <div ref={intensityRef} className="fifteen-intensity">
+            <div ref={dayNumRef} className="fifteen-day-num font-display">DAY 15</div>
 
-          <div className="fifteen-progress-container">
-            <div className="fifteen-progress-label font-mono">
-              <span>VIDEOS WATCHED</span>
-              <span>
-                <span ref={videoCountRef} className="fifteen-video-count">0</span>
-                &nbsp;/ 150
-              </span>
+            <div className="fifteen-progress-container">
+              <div className="fifteen-progress-label font-mono">
+                <span>VIDEOS WATCHED</span>
+                <span>
+                  <span ref={videoCountRef} className="fifteen-video-count">0</span>
+                  &nbsp;/ 150
+                </span>
+              </div>
+              <div className="fifteen-progress-track">
+                <div ref={progressFillRef} className="fifteen-progress-fill" />
+              </div>
             </div>
-            <div className="fifteen-progress-track">
-              <div ref={progressFillRef} className="fifteen-progress-fill" />
+
+            <div className="fifteen-hours-label font-mono">
+              11+ HOURS OF VIDEO PER DAY &nbsp;·&nbsp; SCREENSHOT NOTES
             </div>
           </div>
 
-          <div className="fifteen-hours-label font-mono">
-            11+ HOURS OF VIDEO PER DAY &nbsp;·&nbsp; SCREENSHOT NOTES
+          {/* Floating formulas */}
+          <div ref={formulasRef} className="fifteen-formulas font-mono" aria-hidden="true">
+            {formulas.map((f, i) => (
+              <div
+                key={i}
+                className="fifteen-formula"
+                style={{
+                  top: `${10 + (i * 8) % 75}%`,
+                  left: `${5 + (i * 13) % 85}%`,
+                  opacity: 0.6 + (i % 3) * 0.1,
+                  fontSize: `${0.65 + (i % 4) * 0.08}rem`
+                }}
+              >
+                {f}
+              </div>
+            ))}
           </div>
-        </div>
 
-        {/* Floating formulas */}
-        <div ref={formulasRef} className="fifteen-formulas font-mono" aria-hidden="true">
-          {formulas.map((f, i) => (
-            <div
-              key={i}
-              className="fifteen-formula"
-              style={{
-                top: `${10 + (i * 8) % 75}%`,
-                left: `${5 + (i * 13) % 85}%`,
-                opacity: 0.6 + (i % 3) * 0.1,
-                fontSize: `${0.65 + (i % 4) * 0.08}rem`
-              }}
-            >
-              {f}
+          {/* FAST reveal */}
+          <div ref={fastNameRef} className="fifteen-fast-reveal">
+            <div className="fifteen-fast-text font-display">FAST-NUCES</div>
+          </div>
+
+          {/* GPA */}
+          <div ref={gpaRef} className="fifteen-gpa">
+            <div className="fifteen-gpa-value font-display">3.89<span className="fifteen-gpa-denom"> / 4.00</span></div>
+            <div className="fifteen-gpa-label font-mono">CUMULATIVE GPA</div>
+            <div className="fifteen-gpa-sub font-mono">
+              People see the number.<br />
+              They don't see the 18-hour study blocks behind it.
             </div>
-          ))}
-        </div>
-
-        {/* FAST reveal */}
-        <div ref={fastNameRef} className="fifteen-fast-reveal">
-          <div className="fifteen-fast-text font-display">FAST-NUCES</div>
-        </div>
-
-        {/* GPA */}
-        <div ref={gpaRef} className="fifteen-gpa">
-          <div className="fifteen-gpa-value font-display">3.89<span className="fifteen-gpa-denom"> / 4.00</span></div>
-          <div className="fifteen-gpa-label font-mono">CUMULATIVE GPA</div>
-          <div className="fifteen-gpa-sub font-mono">
-            People see the number.<br />
-            They don't see the 18-hour study blocks behind it.
           </div>
         </div>
       </div>
 
-      {/* Interactive day inspector — below pinned scene */}
+      {/* Interactive day inspector — clean block below pinned scene */}
       <div className="fifteen-inspector">
         <div className="fifteen-insp-container">
           <div className="fifteen-insp-header font-mono">
@@ -246,9 +255,14 @@ const FifteenDaysChapter = () => {
       </div>
 
       <style>{`
+        .fifteen-chapter-outer {
+          position: relative;
+          background: #080a0f;
+        }
+
         .fifteen-scroll-wrapper {
           position: relative;
-          height: 340vh;
+          height: 250vh;
           background: #080a0f;
         }
 
@@ -372,18 +386,19 @@ const FifteenDaysChapter = () => {
         }
 
         .fifteen-fast-text {
-          font-size: clamp(3rem, 10vw, 8rem);
+          font-size: clamp(2.8rem, 6.8vw, 5.8rem);
           font-weight: 800;
-          letter-spacing: -0.04em;
+          letter-spacing: -0.03em;
           color: #f3f4f6;
+          white-space: nowrap;
         }
 
         /* GPA */
         .fifteen-gpa {
           position: absolute;
-          bottom: 15vh;
+          top: 50%;
           left: 50%;
-          transform: translateX(-50%);
+          transform: translate(-50%, -50%);
           text-align: center;
           will-change: opacity, transform;
           z-index: 10;
@@ -530,7 +545,7 @@ const FifteenDaysChapter = () => {
           .fifteen-insp-metrics { grid-template-columns: 1fr 1fr; }
         }
       `}</style>
-    </section>
+    </div>
   );
 };
 

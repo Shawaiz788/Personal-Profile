@@ -378,10 +378,11 @@ const DreamChapter = () => {
         }
 
         .dream-fast-name {
-          font-size: clamp(3rem, 8vw, 6.5rem);
+          font-size: clamp(2.8rem, 6.8vw, 5.8rem);
           font-weight: 800;
           letter-spacing: -0.03em;
           color: #f3f4f6;
+          white-space: nowrap;
         }
 
         .dream-fast-sub {

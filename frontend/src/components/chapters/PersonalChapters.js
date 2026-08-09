@@ -13,6 +13,7 @@ const PersonalChapters = () => {
   const kumratWrapperRef = useRef(null);
   const kumratSceneRef = useRef(null);
   const kumratImgRef = useRef(null);
+  const kumratRingsRef = useRef(null);
   const kumratTextRef = useRef(null);
 
   const uncertainWrapperRef = useRef(null);
@@ -32,28 +33,67 @@ const PersonalChapters = () => {
     const setup = () => {
       ctx = gsap.context(() => {
 
-        // === KUMRAT: Slow clip-path photo reveal ===
+        // === KUMRAT: 3-Phase Cinematic Scroll Sequence ===
+        // Phase 1 (0–30%): Photo enters centered in viewport
+        // Phase 2 (30–65%): Celestial orbital rings & stars rotate around the framed photo
+        // Phase 3 (65–100%): Photo glides to the LEFT, quote text reveals on the RIGHT
         const kumratTl = gsap.timeline({
           scrollTrigger: {
             trigger: kumratWrapperRef.current,
             start: 'top top',
-            end: '+=180%',
+            end: '+=240%',
             pin: kumratSceneRef.current,
-            scrub: 1.5,
+            scrub: 1,
             anticipatePin: 1,
           }
         });
 
+        const isDesktop = window.innerWidth > 768;
+
         kumratTl
+          // Phase 1: Initial DEAD CENTER appearance (photo & orbital rings centered in viewport)
           .fromTo(kumratImgRef.current,
-            { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.05 },
-            { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, ease: 'power2.inOut', duration: 2.5 },
+            { opacity: 0.85, scale: 0.9, x: 0, y: 25 },
+            { opacity: 1, scale: 1, x: 0, y: 0, ease: 'power2.out', duration: 1 },
             0
           )
+          .fromTo(kumratRingsRef.current,
+            { opacity: 0, scale: 0.8 },
+            { opacity: 1, scale: 1, ease: 'power2.out', duration: 1 },
+            0.2
+          )
+          
+          // Phase 2: Orbital Rings Rotate around the centered photo
+          .to(kumratRingsRef.current, {
+            rotation: 180,
+            scale: 1.08,
+            ease: 'none',
+            duration: 1.5
+          }, 1)
+          .to(kumratImgRef.current, {
+            scale: 1.03,
+            ease: 'sine.inOut',
+            duration: 1.5
+          }, 1)
+
+          // Phase 3: Frame glides from DEAD CENTER to LEFT, text reveals on RIGHT
+          .to(kumratImgRef.current, {
+            x: isDesktop ? '-22vw' : 0,
+            y: isDesktop ? 0 : '-14vh',
+            scale: 1,
+            ease: 'power3.inOut',
+            duration: 1.5
+          }, 2.5)
+          .to(kumratRingsRef.current, {
+            rotation: 360,
+            opacity: 0.6,
+            ease: 'power3.inOut',
+            duration: 1.5
+          }, 2.5)
           .fromTo(kumratTextRef.current,
-            { opacity: 0, y: 20 },
-            { opacity: 1, y: 0, ease: 'power2.out', duration: 0.8 },
-            1.5
+            { opacity: 0, x: isDesktop ? '30px' : 0, y: isDesktop ? 0 : '30px' },
+            { opacity: 1, x: 0, y: 0, ease: 'power3.out', duration: 1.2 },
+            2.8
           );
 
         // === UNCERTAINTY: Words drift → fragment → resolve ===
@@ -126,17 +166,84 @@ const PersonalChapters = () => {
       <section ref={kumratWrapperRef} className="kumrat-scroll-wrapper">
         <div ref={kumratSceneRef} className="kumrat-scene">
 
-          {/* Background — dark to let image breathe */}
-          <div className="kumrat-scene-bg" />
+          {/* SVG Mountains & Stars Background */}
+          <div className="kumrat-svg-bg" aria-hidden="true">
+            <svg viewBox="0 0 1200 600" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#080c14" />
+                  <stop offset="45%" stopColor="#0d182b" />
+                  <stop offset="100%" stopColor="#091410" />
+                </linearGradient>
+                <linearGradient id="mtn1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#14281a" />
+                  <stop offset="100%" stopColor="#080e0a" />
+                </linearGradient>
+                <linearGradient id="mtn2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#1e3623" />
+                  <stop offset="100%" stopColor="#080e0a" />
+                </linearGradient>
+                <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="rgba(56,189,248,0.2)" />
+                  <stop offset="100%" stopColor="rgba(56,189,248,0.05)" />
+                </linearGradient>
+              </defs>
+              <rect width="1200" height="600" fill="url(#sky)" />
+              {/* Stars */}
+              {Array.from({ length: 70 }, (_, i) => (
+                <circle key={i}
+                  cx={Math.sin(i * 137.5 * Math.PI / 180) * 600 + 600}
+                  cy={Math.cos(i * 83.7 * Math.PI / 180) * 140 + 90}
+                  r={Math.random() * 1.3 + 0.3}
+                  fill="rgba(255,255,255,0.75)"
+                  opacity={0.3 + Math.random() * 0.7}
+                />
+              ))}
+              {/* Far & near mountains */}
+              <path d="M0 380 L120 280 L220 330 L340 260 L450 310 L560 240 L680 290 L790 230 L900 270 L1020 230 L1120 280 L1200 260 L1200 600 L0 600 Z" fill="url(#mtn1)" opacity="0.8" />
+              <path d="M0 460 L90 380 L190 420 L310 360 L430 400 L530 340 L650 380 L780 320 L910 370 L1020 340 L1120 390 L1200 350 L1200 600 L0 600 Z" fill="url(#mtn2)" />
+              {/* Pine trees */}
+              {[40, 100, 160, 220, 920, 980, 1040, 1100].map((x, i) => (
+                <g key={i}>
+                  <polygon points={`${x},${460 - i * 3} ${x - 16},510 ${x + 16},510`} fill="#07140b" opacity="0.9" />
+                  <polygon points={`${x},${438 - i * 3} ${x - 11},475 ${x + 11},475`} fill="#091a0e" opacity="0.85" />
+                </g>
+              ))}
+              {/* River */}
+              <path d="M350 510 Q450 500 550 515 Q650 530 750 510 Q850 490 950 500 L950 550 Q850 535 750 550 Q650 565 550 550 Q450 535 350 550 Z" fill="url(#river)" />
+              {/* Moon */}
+              <circle cx="920" cy="75" r="30" fill="rgba(255,248,220,0.12)" />
+            </svg>
+          </div>
 
           {/* Chapter annotation */}
           <div className="kumrat-annotation font-mono">
             CH. 09 &nbsp;// KUMRAT VALLEY
           </div>
 
-          {/* Kumrat Framed Photo Showcase */}
-          <div ref={kumratImgRef} className="kumrat-framed-container">
-            <div className="kumrat-gold-frame">
+          {/* Standalone Centered Photo Stage & Orbital Rings Container */}
+          <div ref={kumratImgRef} className="kumrat-photo-stage">
+            {/* Celestial Orbital Rings around the frame */}
+            <div ref={kumratRingsRef} className="kumrat-orbital-rings" aria-hidden="true">
+              <svg viewBox="0 0 600 600" className="kumrat-orbital-svg">
+                <circle cx="300" cy="300" r="255" fill="none" stroke="rgba(212,163,89,0.35)" strokeWidth="1.5" strokeDasharray="8 8" />
+                <circle cx="300" cy="300" r="285" fill="none" stroke="rgba(212,163,89,0.2)" strokeWidth="1" strokeDasharray="14 10" />
+                <circle cx="300" cy="300" r="298" fill="none" stroke="rgba(212,163,89,0.12)" strokeWidth="0.75" />
+                {/* Compass ticks */}
+                <line x1="300" y1="5" x2="300" y2="25" stroke="#d4a359" strokeWidth="2.5" />
+                <line x1="300" y1="575" x2="300" y2="595" stroke="#d4a359" strokeWidth="2.5" />
+                <line x1="5" y1="300" x2="25" y2="300" stroke="#d4a359" strokeWidth="2.5" />
+                <line x1="575" y1="300" x2="595" y2="300" stroke="#d4a359" strokeWidth="2.5" />
+                {/* Celestial accent stars */}
+                <circle cx="140" cy="120" r="3.5" fill="#d4a359" />
+                <circle cx="460" cy="480" r="3.5" fill="#d4a359" />
+                <circle cx="480" cy="140" r="2.5" fill="#ffffff" />
+                <circle cx="120" cy="460" r="2.5" fill="#ffffff" />
+              </svg>
+            </div>
+
+            {/* Golden Framed Portrait Photo */}
+            <div className="kumrat-gold-frame-portrait">
               {/* Corner crosshairs */}
               <div className="frame-corner top-left font-mono">+</div>
               <div className="frame-corner top-right font-mono">+</div>
@@ -145,35 +252,38 @@ const PersonalChapters = () => {
 
               {/* Frame Header Meta */}
               <div className="frame-meta-bar frame-meta-top font-mono">
-                <span>[ EXPOSURE: KUMRAT VALLEY, PAKHTUNKHWA ]</span>
-                <span>[ LAT 35.5342° N · ELEV 2,400M ]</span>
+                <span>[ EXPOSURE: KUMRAT VALLEY ]</span>
+                <span>[ LAT 35.5342° N ]</span>
               </div>
 
-              {/* Real Photo */}
-              <div className="kumrat-photo-wrapper">
+              {/* Real Portrait Photo */}
+              <div className="kumrat-portrait-photo-wrapper">
                 <img
                   src="/assets/astro.png"
                   alt="Kumrat Valley Astrophotography - Shawaiz Ali"
-                  className="kumrat-photo"
+                  className="kumrat-portrait-photo"
                 />
               </div>
 
               {/* Frame Footer Meta */}
               <div className="frame-meta-bar frame-meta-bottom font-mono">
                 <span>ASTROPHOTOGRAPHY &amp; OBSERVATION</span>
-                <span>SHAWAIZ ALI REHMAN · 2024</span>
+                <span>SHAWAIZ ALI REHMAN</span>
               </div>
             </div>
           </div>
 
-          {/* Text — appears as image reveals */}
-          <div ref={kumratTextRef} className="kumrat-text">
+          {/* Right-side Text Panel */}
+          <div ref={kumratTextRef} className="kumrat-text-panel">
             <div className="kumrat-text-caption font-mono">CH. 09 // KUMRAT VALLEY PERSPECTIVE</div>
             <blockquote className="kumrat-text-quote font-display">
               "Stepping back under the Kumrat night sky gave me clarity.<br />
               Software matters most when it connects<br />
               back to human experience and real life."
             </blockquote>
+            <div className="kumrat-meta-details font-mono">
+              <span>ELEVATION: 2,400M</span> &nbsp;·&nbsp; <span>ASTROPHOTOGRAPHY</span> &nbsp;·&nbsp; <span>2024</span>
+            </div>
           </div>
         </div>
       </section>
@@ -252,7 +362,7 @@ const PersonalChapters = () => {
         /* === KUMRAT === */
         .kumrat-scroll-wrapper {
           position: relative;
-          height: 260vh;
+          height: 320vh;
           background: #080a0f;
         }
 
@@ -263,7 +373,7 @@ const PersonalChapters = () => {
           overflow: hidden;
           background: #080a0f;
           display: flex;
-          align-items: flex-end;
+          align-items: center;
           justify-content: center;
         }
 
@@ -274,38 +384,67 @@ const PersonalChapters = () => {
           z-index: 0;
         }
 
+        .kumrat-svg-bg {
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+          pointer-events: none;
+          opacity: 0.85;
+        }
+
         .kumrat-annotation {
           position: absolute;
           top: 8vh;
           left: 5vw;
           font-size: 0.68rem;
           letter-spacing: 0.2em;
-          color: rgba(212, 163, 89, 0.5);
+          color: rgba(212, 163, 89, 0.7);
           z-index: 10;
+          font-weight: 600;
         }
 
-        .kumrat-framed-container {
+        .kumrat-photo-stage {
           position: absolute;
-          inset: 0;
-          z-index: 2;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 5;
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 6vh 5vw 16vh 5vw;
-          will-change: clip-path, transform;
+          will-change: transform, opacity;
         }
 
-        .kumrat-gold-frame {
+        .kumrat-orbital-rings {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: min(650px, 92vw);
+          height: min(650px, 92vw);
+          pointer-events: none;
+          z-index: 1;
+          will-change: transform, opacity;
+        }
+
+        .kumrat-orbital-svg {
+          width: 100%;
+          height: 100%;
+        }
+
+        .kumrat-gold-frame-portrait {
           position: relative;
-          width: min(920px, 90vw);
+          z-index: 2;
+          width: min(370px, 80vw);
+          height: clamp(480px, 64vh, 580px);
           border: 2px solid #d4a359;
           border-radius: 8px;
-          background: rgba(12, 16, 24, 0.95);
-          box-shadow: 0 0 35px rgba(212, 163, 89, 0.25), 0 20px 50px rgba(0, 0, 0, 0.8);
-          padding: 1rem 1.25rem;
+          background: rgba(10, 14, 22, 0.94);
+          box-shadow: 0 0 35px rgba(212, 163, 89, 0.3), 0 20px 50px rgba(0, 0, 0, 0.85);
+          padding: 0.75rem 0.9rem;
           display: flex;
           flex-direction: column;
-          gap: 0.75rem;
+          gap: 0.5rem;
         }
 
         .frame-corner {
@@ -326,44 +465,94 @@ const PersonalChapters = () => {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          font-size: 0.65rem;
-          letter-spacing: 0.16em;
+          font-size: 0.62rem;
+          letter-spacing: 0.14em;
           color: #d4a359;
           opacity: 0.9;
         }
 
-        .kumrat-photo-wrapper {
+        .kumrat-portrait-photo-wrapper {
           position: relative;
           width: 100%;
-          height: 48vh;
+          flex: 1;
           overflow: hidden;
           border-radius: 4px;
           border: 1px solid rgba(212, 163, 89, 0.35);
         }
 
-        .kumrat-photo {
+        .kumrat-portrait-photo {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: center 30%;
+          object-position: center center;
           display: block;
           filter: contrast(1.05) brightness(0.95);
           transition: transform 0.8s ease;
         }
 
-        .kumrat-photo:hover {
-          transform: scale(1.02);
+        .kumrat-portrait-photo:hover {
+          transform: scale(1.03);
         }
 
-        .kumrat-text {
-          position: relative;
-          z-index: 10;
-          padding: 2rem 2rem;
-          text-align: center;
-          background: linear-gradient(to top, rgba(8,10,15,0.98) 0%, rgba(8,10,15,0.7) 60%, transparent 100%);
-          width: 100%;
-          padding-bottom: 4vh;
+        .kumrat-text-panel {
+          position: absolute;
+          top: 50%;
+          right: clamp(4vw, 8vw, 12vw);
+          transform: translateY(-50%);
+          z-index: 6;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          text-align: left;
+          max-width: 480px;
           will-change: opacity, transform;
+        }
+
+        .kumrat-text-caption {
+          font-size: 0.68rem;
+          letter-spacing: 0.22em;
+          color: var(--accent-gold);
+          margin-bottom: 1rem;
+          font-weight: 600;
+        }
+
+        .kumrat-text-quote {
+          font-size: clamp(1.15rem, 2.3vw, 1.85rem);
+          line-height: 1.45;
+          color: #f3f4f6;
+          font-style: italic;
+          font-family: 'Playfair Display', Georgia, serif;
+          font-weight: 400;
+          border-left: 2px solid var(--accent-gold);
+          padding-left: 1.25rem;
+          margin: 0 0 1.25rem 0;
+        }
+
+        .kumrat-meta-details {
+          font-size: 0.65rem;
+          letter-spacing: 0.16em;
+          color: rgba(212, 163, 89, 0.75);
+        }
+
+        @media (max-width: 768px) {
+          .kumrat-gold-frame-portrait {
+            width: min(300px, 80vw);
+            height: 360px;
+          }
+          .kumrat-text-panel {
+            top: auto;
+            bottom: 4vh;
+            right: 50%;
+            transform: translateX(50%);
+            align-items: center;
+            text-align: center;
+            width: 90%;
+          }
+          .kumrat-text-quote {
+            border-left: none;
+            padding-left: 0;
+            font-size: 1.1rem;
+          }
         }
 
         .kumrat-text-caption {
