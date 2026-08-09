@@ -172,13 +172,13 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
         const track = trackRef.current;
         if (!track) return;
 
-        const totalWidth = track.scrollWidth - window.innerWidth;
+        const maxScrollDist = track.scrollWidth - window.innerWidth;
 
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: wrapperRef.current,
             start: 'top top',
-            end: () => `+=${totalWidth + window.innerHeight}`,
+            end: () => `+=${maxScrollDist + window.innerHeight * 1.6}`,
             pin: sceneRef.current,
             scrub: 1,
             anticipatePin: 1,
@@ -191,11 +191,14 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
           { opacity: 1, duration: 0.2 },
           0
         )
+        // Scroll horizontal track to center the last project card
         .to(track, {
-          x: () => -totalWidth,
+          x: () => -maxScrollDist,
           ease: 'none',
-          duration: 4
-        }, 0.2);
+          duration: 3.5
+        }, 0.2)
+        // Pin-hold buffer: Keeps last project card comfortably centered as user scrolls before unpinning
+        .to({}, { duration: 0.8 }, 3.7);
       });
     };
 
@@ -332,7 +335,7 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
                   <div className="rsw-card-tagline font-mono" style={{ color: proj.accent }}>
                     {proj.tagline}
                   </div>
-                  <h2 className="rsw-card-title font-display">{proj.title}</h2>
+                  <h2 className="rsw-card-title font-heading">{proj.title}</h2>
                   <p className="rsw-card-desc">{proj.desc}</p>
 
                   <div className="rsw-card-highlights">
@@ -460,7 +463,7 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
         /* === HORIZONTAL SECTION === */
         .rsw-horiz-wrapper {
           position: relative;
-          height: 500vh;
+          height: 600vh;
           background: #080a0f;
         }
 
@@ -504,102 +507,112 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
           gap: 0;
           height: 100vh;
           will-change: transform;
-          padding: 0 5vw;
+          padding: 0 35vw 0 5vw;
         }
 
         /* Individual project card */
         .rsw-card {
           flex-shrink: 0;
-          width: min(80vw, 720px);
-          height: 75vh;
-          margin-right: 6vw;
-          background: rgba(14, 18, 27, 0.9);
-          border: 1px solid rgba(255, 255, 255, 0.07);
+          width: min(85vw, 760px);
+          min-height: 520px;
+          max-height: 80vh;
+          margin-right: 5vw;
+          background: rgba(14, 18, 27, 0.92);
+          border: 1px solid rgba(255, 255, 255, 0.08);
           border-radius: 16px;
-          padding: 2.5rem;
+          padding: 2.25rem 2.5rem;
           display: flex;
-          gap: 3rem;
+          gap: 2.25rem;
           align-items: center;
           position: relative;
           overflow: hidden;
-          transition: border-color 0.3s;
+          transition: border-color 0.3s, box-shadow 0.3s;
         }
 
         .rsw-card::before {
           content: '';
           position: absolute;
           inset: 0;
-          background: linear-gradient(135deg, rgba(var(--card-accent-rgb, 212,163,89), 0.03) 0%, transparent 60%);
+          background: linear-gradient(135deg, rgba(var(--card-accent-rgb, 212,163,89), 0.04) 0%, transparent 60%);
           border-radius: 16px;
           pointer-events: none;
         }
 
         .rsw-card:hover {
-          border-color: rgba(255, 255, 255, 0.14);
+          border-color: rgba(212, 163, 89, 0.3);
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
         }
 
         .rsw-card-num {
           position: absolute;
           top: 1.5rem;
           right: 2rem;
-          font-size: 0.62rem;
+          font-size: 0.65rem;
           letter-spacing: 0.14em;
-          color: rgba(107, 114, 128, 0.5);
+          color: rgba(156, 163, 175, 0.5);
         }
 
         .rsw-card-visual {
           flex-shrink: 0;
-          opacity: 0.85;
+          opacity: 0.9;
         }
 
         .rsw-card-content {
           flex: 1;
           display: flex;
           flex-direction: column;
-          gap: 0.75rem;
+          gap: 0.6rem;
           min-width: 0;
+          height: 100%;
+          justify-content: center;
         }
 
         .rsw-card-tagline {
           font-size: 0.65rem;
           letter-spacing: 0.16em;
+          font-weight: 600;
+          text-transform: uppercase;
         }
 
         .rsw-card-title {
-          font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-          font-weight: 800;
-          letter-spacing: -0.03em;
+          font-size: clamp(1.4rem, 2.5vw, 2.1rem);
+          font-weight: 700;
+          letter-spacing: -0.02em;
           color: #f3f4f6;
-          line-height: 1.05;
+          line-height: 1.2;
+          overflow-wrap: break-word;
+          word-break: break-word;
         }
 
         .rsw-card-desc {
-          font-size: 0.875rem;
-          color: rgba(156, 163, 175, 0.8);
-          line-height: 1.65;
+          font-size: 0.85rem;
+          color: rgba(156, 163, 175, 0.85);
+          line-height: 1.6;
+          margin-bottom: 0.2rem;
         }
 
         .rsw-card-highlights {
           display: flex;
           flex-direction: column;
-          gap: 0.4rem;
+          gap: 0.35rem;
+          margin-bottom: 0.2rem;
         }
 
         .rsw-highlight {
           display: flex;
           align-items: flex-start;
           gap: 0.5rem;
-          font-size: 0.7rem;
-          letter-spacing: 0.04em;
-          color: rgba(156, 163, 175, 0.7);
-          line-height: 1.4;
+          font-size: 0.72rem;
+          letter-spacing: 0.03em;
+          color: rgba(180, 187, 198, 0.8);
+          line-height: 1.45;
         }
 
         .rsw-highlight-dot {
           width: 5px;
           height: 5px;
           border-radius: 50%;
-          margin-top: 0.35rem;
+          margin-top: 0.38rem;
           flex-shrink: 0;
         }
 
@@ -607,15 +620,16 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
           display: flex;
           flex-wrap: wrap;
           gap: 0.35rem;
+          margin-bottom: 0.4rem;
         }
 
         .rsw-tech-pill {
-          font-size: 0.6rem;
-          letter-spacing: 0.08em;
-          color: rgba(56, 189, 248, 0.7);
-          background: rgba(56, 189, 248, 0.06);
-          border: 1px solid rgba(56, 189, 248, 0.15);
-          padding: 0.2rem 0.5rem;
+          font-size: 0.62rem;
+          letter-spacing: 0.06em;
+          color: rgba(56, 189, 248, 0.85);
+          background: rgba(56, 189, 248, 0.08);
+          border: 1px solid rgba(56, 189, 248, 0.2);
+          padding: 0.22rem 0.55rem;
           border-radius: 4px;
         }
 
@@ -623,6 +637,7 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
           display: flex;
           gap: 0.75rem;
           flex-wrap: wrap;
+          margin-top: 0.4rem;
         }
 
         .rsw-btn-demo {
