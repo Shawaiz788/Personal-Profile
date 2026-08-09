@@ -20,8 +20,14 @@ const CinematicIntro = ({ onComplete }) => {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
+    // Disable scrolling while splash screen is active
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
     // Only play once per session
     if (sessionStorage.getItem('intro_played')) {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
       setDone(true);
       if (onComplete) onComplete();
       return;
@@ -37,6 +43,8 @@ const CinematicIntro = ({ onComplete }) => {
             duration: 0.8,
             ease: 'power2.inOut',
             onComplete: () => {
+              document.body.style.overflow = '';
+              document.documentElement.style.overflow = '';
               setDone(true);
               if (onComplete) onComplete();
             }
@@ -77,7 +85,11 @@ const CinematicIntro = ({ onComplete }) => {
         .to({}, { duration: 1.2 }, 3.8);
     });
 
-    return () => ctx.revert();
+    return () => {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+      ctx.revert();
+    };
   }, [onComplete]);
 
   if (done) return null;

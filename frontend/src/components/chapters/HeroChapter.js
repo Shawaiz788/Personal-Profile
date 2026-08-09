@@ -46,14 +46,14 @@ const HeroChapter = () => {
 
         // === 25–50% === Name scales down, identity slides in, vertical line draws
           .to(bigNameRef.current, {
-            scale: 0.38,
-            y: '-30vh',
+            scale: 0.65,
+            y: '-20vh',
             ease: 'power2.inOut',
             duration: 1
           }, 1)
           .to(surnameRef.current, {
-            scale: 0.38,
-            y: '-30vh',
+            scale: 0.65,
+            y: '-20vh',
             ease: 'power2.inOut',
             duration: 1
           }, 1)
@@ -183,9 +183,10 @@ const HeroChapter = () => {
           position: absolute;
           bottom: 12%;
           left: -5%;
-          font-size: clamp(0.6rem, 1vw, 0.75rem);
-          letter-spacing: 0.3em;
-          color: rgba(212, 163, 89, 0.12);
+          font-size: clamp(0.7rem, 1.1vw, 0.85rem);
+          letter-spacing: 0.28em;
+          color: rgba(212, 163, 89, 0.75);
+          font-weight: 600;
           white-space: nowrap;
           will-change: transform;
         }
@@ -199,14 +200,14 @@ const HeroChapter = () => {
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 0;
+          gap: 0.2rem;
         }
 
         .hero-name-first {
-          font-size: clamp(4rem, 14vw, 13rem);
+          font-size: clamp(2.4rem, 7.5vw, 5.5rem);
           font-weight: 800;
-          line-height: 0.9;
-          letter-spacing: -0.04em;
+          line-height: 1.0;
+          letter-spacing: -0.03em;
           color: #f3f4f6;
           margin: 0;
           will-change: transform, opacity;
@@ -214,11 +215,11 @@ const HeroChapter = () => {
         }
 
         .hero-name-second {
-          font-size: clamp(2rem, 6.5vw, 6rem);
+          font-size: clamp(1.3rem, 3.8vw, 3rem);
           font-weight: 700;
           line-height: 1.1;
-          letter-spacing: -0.02em;
-          color: rgba(243, 244, 246, 0.55);
+          letter-spacing: -0.01em;
+          color: rgba(212, 163, 89, 0.85);
           will-change: transform, opacity;
           transform-origin: center center;
         }

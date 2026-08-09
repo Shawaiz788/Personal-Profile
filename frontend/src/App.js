@@ -2,18 +2,14 @@ import React, { useState, useEffect } from 'react';
 import './App.css';
 import './styles/design-system.css';
 import StoryContainer from './components/StoryContainer';
-import { FiSun, FiMoon, FiDownload, FiTerminal } from 'react-icons/fi';
+import { FiDownload, FiTerminal } from 'react-icons/fi';
 
 function App() {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('portfolio_theme') || 'dark';
-  });
   const [navScrolled, setNavScrolled] = useState(false);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('portfolio_theme', theme);
-  }, [theme]);
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,10 +18,6 @@ function App() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const toggleTheme = () => {
-    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
-  };
 
   // Scroll to section by id — works with GSAP-pinned sections
   const scrollToSection = (id) => {
@@ -41,7 +33,7 @@ function App() {
         <div className="nav-container">
           <div className="logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
             <FiTerminal className="logo-icon" />
-            Shawaiz Ali
+            <span className="logo-text"><span className="logo-gold">Shawaiz</span> Ali</span>
           </div>
           <div className="nav-right-group">
             <ul className="nav-menu">
@@ -74,20 +66,12 @@ function App() {
             >
               <FiDownload /> Resume
             </a>
-            <button
-              className="theme-toggle-btn"
-              onClick={toggleTheme}
-              aria-label="Toggle Theme"
-              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            >
-              {theme === 'dark' ? <FiSun /> : <FiMoon />}
-            </button>
           </div>
         </div>
       </nav>
 
       <main className="main-content--cinematic">
-        <StoryContainer theme={theme} />
+        <StoryContainer theme="dark" />
       </main>
 
       <footer className="footer">

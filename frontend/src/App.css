@@ -38,23 +38,30 @@
 }
 
 .logo {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
   font-family: var(--font-display);
-  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #f3f4f6;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 0.5rem;
   white-space: nowrap;
   flex-shrink: 0;
+  letter-spacing: -0.01em;
+}
+
+.logo-text {
+  color: #f3f4f6;
+}
+
+.logo-gold {
+  color: var(--accent-gold, #d4a359);
 }
 
 .logo-icon {
   font-size: 1.1rem;
-  color: var(--accent-primary);
+  color: var(--accent-gold, #d4a359);
   flex-shrink: 0;
 }
 
