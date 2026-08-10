@@ -392,24 +392,27 @@ const DreamChapter = () => {
           margin-top: 0.25rem;
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 768px) {
           .dream-scroll-wrapper {
             height: 300vh;
           }
 
           /* Big cinematic collapse text */
           .dream-collapse-text {
-            font-size: clamp(2.2rem, 11vw, 3.8rem);
+            font-size: clamp(1.8rem, 8vw, 3.2rem);
             white-space: normal;
             text-align: center;
             padding: 0 1.25rem;
             line-height: 1.15;
           }
 
-          /* FAST section — stacked centered */
+          /* FAST section — stacked centered, prevents text clipping */
           .dream-fast-name {
-            font-size: clamp(3rem, 14vw, 4.5rem);
+            font-size: clamp(1.8rem, 9vw, 3.5rem);
+            white-space: normal;
+            word-break: break-word;
             text-align: center;
+            max-width: 90vw;
           }
 
           .dream-ms-text {

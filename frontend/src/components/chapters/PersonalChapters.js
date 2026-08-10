@@ -772,41 +772,89 @@ const PersonalChapters = () => {
           margin: 0 auto;
         }
 
-        @media (max-width: 480px) {
-          .kumrat-scroll-wrapper { height: 240vh; }
+        @media (max-width: 768px) {
+          .kumrat-scroll-wrapper { height: 260vh; }
           .uncertain-scroll-wrapper { height: 260vh; }
 
-          /* Kumrat photo — full width portrait */
-          .kumrat-gold-frame-portrait {
-            width: min(90vw, 320px);
-            height: auto;
-            aspect-ratio: 3 / 4;
+          .kumrat-scene {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 1.25rem !important;
+            padding: 4rem 1rem 2rem 1rem !important;
           }
 
-          /* Quote below photo, centered, bigger */
+          .kumrat-photo-stage {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            right: auto !important;
+            bottom: auto !important;
+            transform: none !important;
+            margin: 0 auto;
+            width: min(310px, 86vw) !important;
+          }
+
+          .kumrat-gold-frame-portrait {
+            width: 100% !important;
+            height: clamp(250px, 42vh, 340px) !important;
+          }
+
+          /* Header meta inside gold frame — fit cleanly without truncation */
+          .frame-meta-bar {
+            font-size: 0.55rem !important;
+            letter-spacing: 0.05em !important;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+          }
+
+          .frame-meta-bar span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+
+          /* Quote panel sitting cleanly BELOW the photo frame without overlap */
           .kumrat-text-panel {
-            position: static;
-            margin-top: 2rem;
-            width: 90vw;
-            align-items: center;
+            position: relative !important;
+            top: auto !important;
+            bottom: auto !important;
+            right: auto !important;
+            left: auto !important;
+            transform: none !important;
+            margin-top: 0.75rem !important;
+            width: 90vw !important;
+            max-width: 480px !important;
+            align-items: center !important;
+            text-align: center !important;
+          }
+
+          .kumrat-text-caption {
+            font-size: 0.6rem;
+            letter-spacing: 0.16em;
             text-align: center;
           }
 
           .kumrat-text-quote {
-            border-left: none;
-            padding-left: 0;
-            font-size: clamp(1.1rem, 4.5vw, 1.45rem);
-            line-height: 1.55;
+            border-left: none !important;
+            padding-left: 0 !important;
+            font-size: clamp(1.05rem, 4.2vw, 1.35rem) !important;
+            line-height: 1.5 !important;
+            text-align: center !important;
+            margin: 0 auto 0.75rem auto !important;
           }
 
           /* Uncertainty words — dramatic, full width */
           .uncertain-word {
-            font-size: clamp(2rem, 10vw, 4rem);
+            font-size: clamp(1.8rem, 9vw, 3.5rem);
             padding: 0 0.5rem;
           }
 
-          /* Purpose pillars — 2-col then single on tiny screens */
+          /* Purpose pillars — single column on mobile */
           .purpose-pillars {
+            flex-direction: column;
+            align-items: center;
             gap: 1.5rem;
           }
 
@@ -820,9 +868,9 @@ const PersonalChapters = () => {
             padding: 0 1rem;
           }
 
-          /* Future — huge on mobile */
+          /* Future — clean on mobile */
           .future-headline {
-            font-size: clamp(2.2rem, 11vw, 4rem);
+            font-size: clamp(2.0rem, 9vw, 3.5rem);
           }
 
           .future-body {

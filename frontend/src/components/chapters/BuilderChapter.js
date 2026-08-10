@@ -487,6 +487,17 @@ const BuilderChapter = () => {
             letter-spacing: 0.18em;
           }
 
+          /* Hide airplane container on mobile — prevents horizontal overflow edge artifacts */
+          .airplane-container {
+            display: none !important;
+          }
+
+          .builder-scroll-wrapper,
+          .builder-scene {
+            overflow: hidden !important;
+            max-width: 100vw;
+          }
+
           /* Diagrams — stacked vertically, centered */
           .builder-diagrams-group {
             flex-direction: column !important;
