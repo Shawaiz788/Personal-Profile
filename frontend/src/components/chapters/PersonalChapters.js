@@ -285,8 +285,8 @@ const PersonalChapters = () => {
             <div className="kumrat-text-caption font-mono">CH. 09 // KUMRAT VALLEY PERSPECTIVE</div>
             <blockquote className="kumrat-text-quote font-display">
               "Stepping back under the Kumrat night sky gave me clarity.<br />
-              Software matters most when it connects<br />
-              back to human experience and real life."
+              What we build matters most when it stays grounded<br />
+              in human experience and real life."
             </blockquote>
             <div className="kumrat-meta-details font-mono">
               <span>ELEVATION: 2,400M</span> &nbsp;·&nbsp; <span>ASTROPHOTOGRAPHY</span> &nbsp;·&nbsp; <span>2024</span>

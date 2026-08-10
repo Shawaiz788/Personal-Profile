@@ -24,6 +24,7 @@ const BuilderChapter = () => {
   const quoteRef = useRef(null);
   const metaRef = useRef(null);
   const glowRef = useRef(null);
+  const explanatoryRef = useRef(null);
   const contrailRef = useRef(null);
 
   useEffect(() => {
@@ -41,8 +42,8 @@ const BuilderChapter = () => {
       }
 
         // Explicitly hide quote elements initially until GSAP timeline reaches closing reveal
-        if (quoteRef.current && metaRef.current && glowRef.current) {
-          gsap.set([quoteRef.current, metaRef.current, glowRef.current], { opacity: 0 });
+        if (quoteRef.current && metaRef.current && glowRef.current && explanatoryRef.current) {
+          gsap.set([quoteRef.current, metaRef.current, glowRef.current, explanatoryRef.current], { opacity: 0 });
         }
 
         ctx = gsap.context(() => {
@@ -107,7 +108,7 @@ const BuilderChapter = () => {
           3.2
         )
 
-        // 70–85%: hydraulic components assemble
+        // 70–100%: hydraulic components, electrolysis diagram, & explanatory text reveal together
         .fromTo(hydraulicRef.current,
           { opacity: 0, scale: 0.85, y: 30 },
           { opacity: 1, scale: 1, y: 0, ease: 'back.out(1.5)', duration: 0.8 },
@@ -118,12 +119,15 @@ const BuilderChapter = () => {
           { opacity: 1, y: 0, stagger: 0.12, ease: 'power2.out', duration: 0.5 },
           4.2
         )
-
-        // 85–100%: electrolysis diagram
         .fromTo(electrolysisRef.current,
           { opacity: 0, scale: 0.9 },
           { opacity: 1, scale: 1, ease: 'power2.out', duration: 0.7 },
-          4.8
+          4.4
+        )
+        .fromTo(explanatoryRef.current,
+          { opacity: 0, y: 25 },
+          { opacity: 1, y: 0, ease: 'power3.out', duration: 0.9 },
+          4.4
         );
       });
     };
@@ -171,72 +175,86 @@ const BuilderChapter = () => {
           </svg>
         </div>
 
-        {/* Centered Workbench Diagrams */}
-        <div className="builder-diagrams-group" aria-hidden="true">
-          {/* Hydraulic assembly */}
-          <div ref={hydraulicRef} className="hydraulic-assembly">
-            <div className="hyd-label font-mono">HYDRAULIC LIFT</div>
-            <svg viewBox="0 0 280 180" width="280" height="180" fill="none">
-              {/* Main cylinder */}
-              <rect className="hyd-part" x="110" y="20" width="60" height="100" rx="4"
-                stroke="rgba(56,189,248,0.7)" strokeWidth="1.5" fill="rgba(56,189,248,0.04)" />
-              {/* Piston rod */}
-              <rect className="hyd-part" x="128" y="80" width="24" height="60" rx="2"
-                stroke="rgba(212,163,89,0.8)" strokeWidth="1.5" fill="rgba(212,163,89,0.06)" />
-              {/* Left syringe */}
-              <path className="hyd-part"
-                d="M40 80 L100 80 L100 95 L50 95 Z M40 80 L40 95 M30 87 L40 87"
-                stroke="rgba(56,189,248,0.7)" strokeWidth="1.5" strokeLinecap="round" />
-              {/* Right syringe */}
-              <path className="hyd-part"
-                d="M180 80 L240 80 L240 95 L190 95 Z M240 80 L240 95 M240 87 L250 87"
-                stroke="rgba(56,189,248,0.7)" strokeWidth="1.5" strokeLinecap="round" />
-              {/* Connecting pipes */}
-              <path className="hyd-part"
-                d="M100 87 L110 87 M170 87 L180 87"
-                stroke="rgba(212,163,89,0.5)" strokeWidth="1.5" strokeDasharray="4 2" />
-              {/* Platform on top */}
-              <rect className="hyd-part" x="70" y="10" width="140" height="14" rx="3"
-                stroke="rgba(212,163,89,0.6)" strokeWidth="1.5" fill="rgba(212,163,89,0.04)" />
-              {/* Labels */}
-              <text className="hyd-part" x="100" y="165" fill="rgba(212,163,89,0.6)"
-                fontSize="9" fontFamily="monospace" letterSpacing="1">SYRINGE • PIPE • PRESSURE</text>
-            </svg>
+        {/* Centered Workbench Diagrams with Explanatory Text */}
+        <div className="builder-diagrams-group">
+          <div className="builder-diagrams-row">
+            {/* Hydraulic assembly */}
+            <div ref={hydraulicRef} className="hydraulic-assembly">
+              <div className="hyd-label font-mono">HYDRAULIC LIFT</div>
+              <svg viewBox="0 0 280 180" width="280" height="180" fill="none">
+                {/* Main cylinder */}
+                <rect className="hyd-part" x="110" y="20" width="60" height="100" rx="4"
+                  stroke="rgba(56,189,248,0.7)" strokeWidth="1.5" fill="rgba(56,189,248,0.04)" />
+                {/* Piston rod */}
+                <rect className="hyd-part" x="128" y="80" width="24" height="60" rx="2"
+                  stroke="rgba(212,163,89,0.8)" strokeWidth="1.5" fill="rgba(212,163,89,0.06)" />
+                {/* Left syringe */}
+                <path className="hyd-part"
+                  d="M40 80 L100 80 L100 95 L50 95 Z M40 80 L40 95 M30 87 L40 87"
+                  stroke="rgba(56,189,248,0.7)" strokeWidth="1.5" strokeLinecap="round" />
+                {/* Right syringe */}
+                <path className="hyd-part"
+                  d="M180 80 L240 80 L240 95 L190 95 Z M240 80 L240 95 M240 87 L250 87"
+                  stroke="rgba(56,189,248,0.7)" strokeWidth="1.5" strokeLinecap="round" />
+                {/* Connecting pipes */}
+                <path className="hyd-part"
+                  d="M100 87 L110 87 M170 87 L180 87"
+                  stroke="rgba(212,163,89,0.5)" strokeWidth="1.5" strokeDasharray="4 2" />
+                {/* Platform on top */}
+                <rect className="hyd-part" x="70" y="10" width="140" height="14" rx="3"
+                  stroke="rgba(212,163,89,0.6)" strokeWidth="1.5" fill="rgba(212,163,89,0.04)" />
+                {/* Labels */}
+                <text className="hyd-part" x="100" y="165" fill="rgba(212,163,89,0.6)"
+                  fontSize="9" fontFamily="monospace" letterSpacing="1">SYRINGE • PIPE • PRESSURE</text>
+              </svg>
+            </div>
+
+            {/* Electrolysis diagram */}
+            <div ref={electrolysisRef} className="electrolysis-assembly">
+              <div className="elec-label font-mono">ELECTROLYSIS SETUP</div>
+              <svg viewBox="0 0 200 160" width="200" height="160" fill="none">
+                {/* Beaker */}
+                <path d="M40 30 L40 130 Q40 145 55 145 L145 145 Q160 145 160 130 L160 30 Z"
+                  stroke="rgba(56,189,248,0.6)" strokeWidth="1.5" fill="rgba(56,189,248,0.03)" />
+                {/* Water level */}
+                <path d="M40 90 Q100 85 160 90"
+                  stroke="rgba(56,189,248,0.4)" strokeWidth="1" strokeDasharray="4 3" />
+                {/* Left electrode */}
+                <rect x="75" y="20" width="6" height="80" rx="2"
+                  stroke="rgba(212,163,89,0.8)" strokeWidth="1.5" fill="rgba(212,163,89,0.1)" />
+                {/* Right electrode */}
+                <rect x="119" y="20" width="6" height="80" rx="2"
+                  stroke="rgba(56,189,248,0.8)" strokeWidth="1.5" fill="rgba(56,189,248,0.1)" />
+                {/* Bubbles */}
+                {[78, 82, 86].map((x, i) => (
+                  <circle key={i} className="elec-bubble" cx={x} cy={70 - i * 12} r="3"
+                    fill="rgba(212,163,89,0.4)" />
+                ))}
+                {[122, 126, 130].map((x, i) => (
+                  <circle key={i} className="elec-bubble" cx={x} cy={70 - i * 12} r="3"
+                    fill="rgba(56,189,248,0.4)" />
+                ))}
+                {/* Battery */}
+                <rect x="78" y="5" width="44" height="14" rx="2"
+                  stroke="rgba(212,163,89,0.6)" strokeWidth="1" fill="rgba(212,163,89,0.05)" />
+                <text x="85" y="15" fill="rgba(212,163,89,0.7)" fontSize="7" fontFamily="monospace">9V BATTERY</text>
+                {/* Labels */}
+                <text x="60" y="155" fill="rgba(107,114,128,0.7)" fontSize="8" fontFamily="monospace">–</text>
+                <text x="120" y="155" fill="rgba(107,114,128,0.7)" fontSize="8" fontFamily="monospace">+</text>
+              </svg>
+            </div>
           </div>
 
-          {/* Electrolysis diagram */}
-          <div ref={electrolysisRef} className="electrolysis-assembly">
-            <div className="elec-label font-mono">ELECTROLYSIS SETUP</div>
-            <svg viewBox="0 0 200 160" width="200" height="160" fill="none">
-              {/* Beaker */}
-              <path d="M40 30 L40 130 Q40 145 55 145 L145 145 Q160 145 160 130 L160 30 Z"
-                stroke="rgba(56,189,248,0.6)" strokeWidth="1.5" fill="rgba(56,189,248,0.03)" />
-              {/* Water level */}
-              <path d="M40 90 Q100 85 160 90"
-                stroke="rgba(56,189,248,0.4)" strokeWidth="1" strokeDasharray="4 3" />
-              {/* Left electrode */}
-              <rect x="75" y="20" width="6" height="80" rx="2"
-                stroke="rgba(212,163,89,0.8)" strokeWidth="1.5" fill="rgba(212,163,89,0.1)" />
-              {/* Right electrode */}
-              <rect x="119" y="20" width="6" height="80" rx="2"
-                stroke="rgba(56,189,248,0.8)" strokeWidth="1.5" fill="rgba(56,189,248,0.1)" />
-              {/* Bubbles */}
-              {[78, 82, 86].map((x, i) => (
-                <circle key={i} className="elec-bubble" cx={x} cy={70 - i * 12} r="3"
-                  fill="rgba(212,163,89,0.4)" />
-              ))}
-              {[122, 126, 130].map((x, i) => (
-                <circle key={i} className="elec-bubble" cx={x} cy={70 - i * 12} r="3"
-                  fill="rgba(56,189,248,0.4)" />
-              ))}
-              {/* Battery */}
-              <rect x="78" y="5" width="44" height="14" rx="2"
-                stroke="rgba(212,163,89,0.6)" strokeWidth="1" fill="rgba(212,163,89,0.05)" />
-              <text x="85" y="15" fill="rgba(212,163,89,0.7)" fontSize="7" fontFamily="monospace">9V BATTERY</text>
-              {/* Labels */}
-              <text x="60" y="155" fill="rgba(107,114,128,0.7)" fontSize="8" fontFamily="monospace">–</text>
-              <text x="120" y="155" fill="rgba(107,114,128,0.7)" fontSize="8" fontFamily="monospace">+</text>
-            </svg>
+          {/* Explanatory Narrative Text Block */}
+          <div ref={explanatoryRef} className="builder-explanatory-block font-mono">
+            <div className="builder-tag">
+              <span className="tag-dot" />
+              PHYSICAL WORKSHOP &nbsp;•&nbsp; LAHORE, PAKISTAN
+            </div>
+            <p className="builder-desc">
+              Before writing code, software was physical logic: building hydraulic lifts with syringe pressure, 
+              splitting water into hydrogen with 9V batteries, and folding aerodynamic gliders.
+            </p>
           </div>
         </div>
 
@@ -322,12 +340,59 @@ const BuilderChapter = () => {
           top: 50%;
           transform: translate(-50%, -50%);
           display: flex;
+          flex-direction: column;
           align-items: center;
           justify-content: center;
-          gap: 4rem;
+          gap: 2.2rem;
           width: max-content;
           max-width: 90vw;
           z-index: 10;
+        }
+
+        .builder-diagrams-row {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 4rem;
+        }
+
+        .builder-explanatory-block {
+          text-align: center;
+          max-width: 580px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.75rem;
+          opacity: 0;
+          will-change: opacity, transform;
+        }
+
+        .builder-tag {
+          font-size: 0.65rem;
+          letter-spacing: 0.2em;
+          color: var(--accent-gold);
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          background: rgba(212, 163, 89, 0.08);
+          border: 1px solid rgba(212, 163, 89, 0.25);
+          padding: 0.35rem 0.85rem;
+          border-radius: 100px;
+        }
+
+        .tag-dot {
+          width: 5px;
+          height: 5px;
+          border-radius: 50%;
+          background: var(--accent-gold);
+          box-shadow: 0 0 8px var(--accent-gold);
+        }
+
+        .builder-desc {
+          font-size: clamp(0.78rem, 1.1vw, 0.92rem);
+          line-height: 1.6;
+          color: rgba(209, 213, 219, 0.78);
+          margin: 0;
         }
 
         .hydraulic-assembly,
