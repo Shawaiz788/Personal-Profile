@@ -176,23 +176,31 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-main);
 }
 
-/* Custom Scrollbar */
+/* Custom Scrollbar — visible but not obtrusive */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-dark);
+  background: rgba(8, 10, 15, 0.9);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(156, 163, 175, 0.3);
-  border-radius: 3px;
+  background: rgba(212, 163, 89, 0.55);
+  border-radius: 99px;
+  border: 2px solid rgba(8, 10, 15, 0.6);
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-gold);
+  border-color: transparent;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 163, 89, 0.55) rgba(8, 10, 15, 0.9);
 }
 
 /* ------------------------------------------------------------------------

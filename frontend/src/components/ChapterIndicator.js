@@ -76,21 +76,25 @@ const ChapterIndicator = ({
 
         .chapter-progress-track {
           width: 100%;
-          height: 2px;
-          background: rgba(255, 255, 255, 0.05);
+          height: 4px;
+          background: rgba(255, 255, 255, 0.08);
           overflow: hidden;
         }
 
         .chapter-progress-fill {
           height: 100%;
           background: var(--accent-gold);
+          box-shadow: 0 0 8px rgba(212, 163, 89, 0.6);
           transition: width 0.2s ease-out;
         }
 
-        @media (max-width: 480px) {
-          /* Chapter indicator is hidden on mobile — too much visual noise on a small screen */
-          .chapter-indicator-wrapper {
-            display: none;
+        @media (max-width: 768px) {
+          /* On small screens keep progress bar visible but hide text meta */
+          .chapter-meta {
+            display: none !important;
+          }
+          .chapter-progress-track {
+            height: 4px;
           }
         }
       `}</style>
