@@ -8,6 +8,9 @@ function App() {
   const [navScrolled, setNavScrolled] = useState(false);
   const [navExpandedByUser, setNavExpandedByUser] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' && window.innerWidth <= 480
+  );
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'dark');
@@ -30,6 +33,13 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Track viewport width to force mobile nav collapse
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 480);
+    window.addEventListener('resize', handleResize, { passive: true });
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   // Scroll to section by id — works with GSAP-pinned sections
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -38,7 +48,8 @@ function App() {
     }
   };
 
-  const isCollapsed = navScrolled && !navExpandedByUser;
+  // On mobile (≤480px), always force collapsed pill — never show expanded bar
+  const isCollapsed = isMobile ? !navExpandedByUser : (navScrolled && !navExpandedByUser);
 
   return (
     <div className="App">
