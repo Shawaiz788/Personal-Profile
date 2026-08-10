@@ -312,6 +312,70 @@ const ContactChapter = () => {
           justify-content: center;
           margin-top: var(--space-2);
         }
+
+        @media (max-width: 480px) {
+          /* Stack grid single column */
+          .contact-editorial-grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+          }
+
+          /* Headline */
+          .chapter-headline {
+            font-size: clamp(1.8rem, 9vw, 2.8rem);
+          }
+
+          .chapter-sub-text {
+            font-size: 0.9rem;
+          }
+
+          /* Email row — stack vertically */
+          .email-copy-row {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.75rem;
+          }
+
+          .email-link {
+            font-size: 1rem;
+            word-break: break-all;
+          }
+
+          /* Copy button — full width pill */
+          .copy-btn {
+            width: 100%;
+            min-height: 44px;
+            justify-content: center;
+            text-align: center;
+          }
+
+          /* Network links — larger spacing */
+          .network-links {
+            gap: 1rem;
+            font-size: 1rem;
+          }
+
+          /* CRITICAL: Prevents iOS zoom on input focus */
+          .form-field input,
+          .form-field textarea {
+            font-size: 16px;
+          }
+
+          /* Submit button — max tap target */
+          .submit-btn {
+            min-height: 52px;
+            font-size: 0.85rem;
+          }
+
+          /* Toast — safe position for mobile */
+          .toast-notification {
+            bottom: 1.5rem;
+            right: 1rem;
+            left: 1rem;
+            right: 1rem;
+            text-align: center;
+          }
+        }
       `}</style>
     </section>
   );

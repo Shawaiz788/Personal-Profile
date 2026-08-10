@@ -892,6 +892,110 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
           .rsw-horiz-wrapper { height: 400vh; }
           .rsw-rest-grid { grid-template-columns: 1fr; }
         }
+
+        @media (max-width: 480px) {
+          /* Horizontal pinned scroll → vertical scroll on mobile */
+          .rsw-horiz-wrapper {
+            height: auto !important;
+            min-height: unset;
+          }
+
+          .rsw-sticky-scene {
+            position: relative !important;
+            height: auto !important;
+            overflow: visible !important;
+          }
+
+          .rsw-horiz-track {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 2rem !important;
+            transform: none !important;
+            width: 100% !important;
+            padding: 2rem 1rem 3rem !important;
+            overflow: visible !important;
+          }
+
+          /* Full-width cards on mobile */
+          .rsw-card {
+            width: 92vw !important;
+            min-width: unset !important;
+            height: auto !important;
+            min-height: unset !important;
+            flex-direction: column;
+            padding: 1.5rem;
+            gap: 1.5rem;
+            border-radius: 16px;
+          }
+
+          .rsw-card-visual {
+            width: 100%;
+            margin: 0;
+          }
+
+          .rsw-card-visual img,
+          .rsw-card-visual video {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+          }
+
+          /* Card text fills width */
+          .rsw-card-body {
+            width: 100%;
+          }
+
+          .rsw-card-title {
+            font-size: clamp(1.3rem, 6vw, 1.8rem);
+          }
+
+          .rsw-card-desc {
+            font-size: 0.88rem;
+            line-height: 1.65;
+          }
+
+          /* Tech tags wrap naturally */
+          .rsw-card-tags {
+            flex-wrap: wrap;
+            gap: 0.4rem;
+          }
+
+          /* Demo / View buttons — full-width, 52px tap target */
+          .rsw-card-btn,
+          .rsw-rest-btn {
+            width: 100%;
+            min-height: 52px;
+            padding: 0.9rem 1rem;
+            font-size: 0.8rem;
+            justify-content: center;
+          }
+
+          /* Rest of projects — single column on mobile */
+          .rsw-rest-grid {
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            padding: 0 1rem;
+          }
+
+          .rsw-rest-card {
+            padding: 1.25rem;
+          }
+
+          /* Section headline */
+          .rsw-section-headline {
+            font-size: clamp(1.8rem, 9vw, 2.8rem);
+            white-space: normal;
+            text-align: center;
+            padding: 0 1rem;
+          }
+
+          /* Hide horizontal scroll indicators — layout is vertical on mobile */
+          .rsw-scroll-indicator,
+          .rsw-pagination,
+          .rsw-progress-line {
+            display: none !important;
+          }
+        }
       `}</style>
     </div>
   );

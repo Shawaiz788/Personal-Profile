@@ -772,9 +772,63 @@ const PersonalChapters = () => {
           margin: 0 auto;
         }
 
-        @media (max-width: 640px) {
-          .kumrat-scroll-wrapper { height: 220vh; }
-          .uncertain-scroll-wrapper { height: 240vh; }
+        @media (max-width: 480px) {
+          .kumrat-scroll-wrapper { height: 240vh; }
+          .uncertain-scroll-wrapper { height: 260vh; }
+
+          /* Kumrat photo — full width portrait */
+          .kumrat-gold-frame-portrait {
+            width: min(90vw, 320px);
+            height: auto;
+            aspect-ratio: 3 / 4;
+          }
+
+          /* Quote below photo, centered, bigger */
+          .kumrat-text-panel {
+            position: static;
+            margin-top: 2rem;
+            width: 90vw;
+            align-items: center;
+            text-align: center;
+          }
+
+          .kumrat-text-quote {
+            border-left: none;
+            padding-left: 0;
+            font-size: clamp(1.1rem, 4.5vw, 1.45rem);
+            line-height: 1.55;
+          }
+
+          /* Uncertainty words — dramatic, full width */
+          .uncertain-word {
+            font-size: clamp(2rem, 10vw, 4rem);
+            padding: 0 0.5rem;
+          }
+
+          /* Purpose pillars — 2-col then single on tiny screens */
+          .purpose-pillars {
+            gap: 1.5rem;
+          }
+
+          .purpose-pillar {
+            width: 100%;
+            max-width: 280px;
+          }
+
+          .purpose-quote {
+            font-size: clamp(1.2rem, 5vw, 1.7rem);
+            padding: 0 1rem;
+          }
+
+          /* Future — huge on mobile */
+          .future-headline {
+            font-size: clamp(2.2rem, 11vw, 4rem);
+          }
+
+          .future-body {
+            font-size: 0.9rem;
+            padding: 0 1rem;
+          }
         }
       `}</style>
     </div>

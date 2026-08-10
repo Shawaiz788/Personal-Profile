@@ -90,6 +90,16 @@ const BeforeCodeChapter = () => {
           border-color: var(--border-accent);
           background: rgba(212, 163, 89, 0.05);
         }
+
+        @media (max-width: 480px) {
+          .chapter-headline {
+            font-size: clamp(1.5rem, 7.5vw, 2.4rem);
+            line-height: 1.25;
+          }
+          .step-desc {
+            font-size: 0.875rem;
+          }
+        }
       `}</style>
     </section>
   );

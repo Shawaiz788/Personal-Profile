@@ -467,17 +467,63 @@ const BuilderChapter = () => {
           will-change: opacity, transform, letter-spacing;
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 480px) {
+          .builder-scroll-wrapper {
+            height: 360vh;
+          }
+
+          /* Quote — full width, readable */
+          .builder-quote {
+            font-size: clamp(1.3rem, 6vw, 1.8rem);
+            width: 88vw;
+            text-align: center;
+            line-height: 1.45;
+            padding: 0 1rem;
+          }
+
+          .builder-meta {
+            text-align: center;
+            font-size: 0.6rem;
+            letter-spacing: 0.18em;
+          }
+
+          /* Diagrams — stacked vertically, centered */
+          .builder-diagrams-group {
+            flex-direction: column !important;
+            gap: 2.5rem;
+            align-items: center;
+            width: 100vw;
+            left: 0 !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+          }
+
+          .builder-diagrams-row {
+            flex-direction: column;
+            gap: 2.5rem;
+            align-items: center;
+          }
+
           .hydraulic-assembly,
           .electrolysis-assembly {
-            transform: translate(-50%, -50%) scale(0.75);
+            position: static !important;
+            transform: scale(0.85) !important;
+            left: auto !important;
+            right: auto !important;
+            top: auto !important;
           }
-          .electrolysis-assembly {
-            right: auto;
-            left: 50%;
+
+          /* Explanatory text — full width */
+          .builder-explanatory-block {
+            width: 88vw;
+            max-width: none;
+            padding: 0 1rem;
+            text-align: center;
           }
-          .builder-scroll-wrapper {
-            height: 260vh;
+
+          .builder-desc {
+            font-size: 0.82rem;
+            line-height: 1.65;
           }
         }
       `}</style>

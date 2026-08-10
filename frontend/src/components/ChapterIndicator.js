@@ -87,12 +87,10 @@ const ChapterIndicator = ({
           transition: width 0.2s ease-out;
         }
 
-        @media (max-width: 640px) {
-          .chapter-indicator-content {
-            padding: var(--space-2) var(--space-3);
-          }
-          .chapter-title {
-            font-size: 0.75rem;
+        @media (max-width: 480px) {
+          /* Chapter indicator is hidden on mobile — too much visual noise on a small screen */
+          .chapter-indicator-wrapper {
+            display: none;
           }
         }
       `}</style>

@@ -85,6 +85,16 @@ const BuildingAgainChapter = () => {
           color: var(--text-muted);
           font-size: 0.875rem;
         }
+
+        @media (max-width: 480px) {
+          .stack-timeline-grid {
+            grid-template-columns: 1fr;
+          }
+          .chapter-headline {
+            font-size: clamp(1.5rem, 7.5vw, 2.4rem);
+            line-height: 1.25;
+          }
+        }
       `}</style>
     </section>
   );

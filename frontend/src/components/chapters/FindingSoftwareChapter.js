@@ -542,8 +542,35 @@ const FindingSoftwareChapter = () => {
           color: rgba(107, 114, 128, 0.5);
         }
 
-        @media (max-width: 640px) {
-          .fsw-scroll-wrapper { height: 250vh; }
+        @media (max-width: 480px) {
+          .fsw-scroll-wrapper {
+            height: 260vh;
+          }
+
+          /* Headlines wrap cleanly */
+          .fsw-headline,
+          .fsw-title {
+            font-size: clamp(1.6rem, 8vw, 2.4rem);
+            white-space: normal;
+            text-align: center;
+            padding: 0 1.25rem;
+            line-height: 1.2;
+          }
+
+          /* Code / terminal blocks — touch-scrollable horizontally */
+          .fsw-code-block,
+          .fsw-terminal {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            max-width: 92vw;
+            font-size: 0.72rem;
+          }
+
+          /* Annotation text */
+          .fsw-annotation {
+            font-size: 0.58rem;
+            letter-spacing: 0.16em;
+          }
         }
       `}</style>
     </section>

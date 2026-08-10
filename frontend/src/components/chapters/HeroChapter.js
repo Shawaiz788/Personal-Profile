@@ -389,26 +389,73 @@ const HeroChapter = () => {
           50% { opacity: 1; transform: scaleY(1); }
         }
 
-        @media (max-width: 640px) {
-          .hero-name-first {
-            font-size: clamp(3.2rem, 18vw, 5rem);
+        @media (max-width: 480px) {
+          /* Hide airplane trail on mobile — too small to appreciate, wastes scroll */
+          .hero-airplane-stage {
+            display: none;
           }
-          .hero-name-second {
-            font-size: clamp(1.5rem, 8vw, 2.5rem);
-          }
-          .hero-identity {
-            right: 2vw;
-            top: 15%;
-            transform: none;
-          }
-          .hero-statement {
-            font-size: clamp(1.3rem, 5vw, 2rem);
-            white-space: normal;
-            width: 90%;
+
+          /* Full-viewport centered name block */
+          .hero-name-group {
+            top: 38%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 92vw;
             text-align: center;
           }
+
+          .hero-name-first {
+            font-size: clamp(3.5rem, 19vw, 5.5rem);
+            letter-spacing: -0.04em;
+          }
+
+          .hero-name-second {
+            font-size: clamp(1.6rem, 9vw, 2.8rem);
+            letter-spacing: -0.01em;
+          }
+
+          .hero-identity {
+            margin-top: 0.65rem;
+            gap: 0.5rem;
+          }
+
+          .hero-identity span {
+            font-size: clamp(0.6rem, 2.8vw, 0.75rem);
+            letter-spacing: 0.18em;
+          }
+
+          .hero-identity-line {
+            width: 24px;
+          }
+
+          /* Statement moves up — sits just below name group */
+          .hero-statement {
+            top: 70%;
+            font-size: clamp(1.4rem, 6.5vw, 2rem);
+            white-space: normal;
+            width: 88vw;
+            text-align: center;
+            line-height: 1.3;
+          }
+
+          /* Background annotation — simpler on mobile */
+          .hero-bg-annotation {
+            font-size: 0.55rem;
+            letter-spacing: 0.14em;
+            bottom: 6vh;
+            left: 50%;
+            top: auto;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            opacity: 0.4;
+          }
+
           .hero-scroll-wrapper {
-            height: 280vh;
+            height: 200vh;
+          }
+
+          .hero-scroll-cue {
+            bottom: 3.5vh;
           }
         }
       `}</style>

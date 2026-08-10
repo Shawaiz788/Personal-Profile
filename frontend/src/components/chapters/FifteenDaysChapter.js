@@ -539,10 +539,33 @@ const FifteenDaysChapter = () => {
           text-align: center;
         }
 
-        @media (max-width: 640px) {
-          .fifteen-scroll-wrapper { height: 280vh; }
-          .fifteen-day-num { font-size: clamp(3rem, 18vw, 5rem); }
-          .fifteen-insp-metrics { grid-template-columns: 1fr 1fr; }
+        @media (max-width: 480px) {
+          .fifteen-scroll-wrapper {
+            height: 300vh;
+          }
+
+          /* Giant day counter — fills the phone dramatically */
+          .fifteen-day-num {
+            font-size: clamp(5rem, 28vw, 8rem);
+          }
+
+          /* Metrics — single column on very small screens */
+          .fifteen-insp-metrics {
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+          }
+
+          /* Text wraps cleanly */
+          .fifteen-text,
+          .fifteen-headline {
+            white-space: normal;
+            text-align: center;
+            padding: 0 1.25rem;
+          }
+
+          .fifteen-headline {
+            font-size: clamp(1.5rem, 7vw, 2.2rem);
+          }
         }
       `}</style>
     </div>
