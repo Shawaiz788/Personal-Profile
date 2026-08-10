@@ -24,6 +24,10 @@ const HeroChapter = () => {
   const scrollPromptRef = useRef(null);
   const gridRef = useRef(null);
 
+  // Flying Paper Airplane & Trail refs for transition gap
+  const planeRef = useRef(null);
+  const trailRef = useRef(null);
+
   useEffect(() => {
     if (prefersReducedMotion()) return;
 
@@ -34,7 +38,7 @@ const HeroChapter = () => {
           scrollTrigger: {
             trigger: wrapperRef.current,
             start: 'top top',
-            end: '+=250%',
+            end: '+=160%',
             pin: sceneRef.current,
             scrub: 1,
             anticipatePin: 1,
@@ -44,49 +48,90 @@ const HeroChapter = () => {
         // === 0–25% === Big name stays, background grid drifts
         tl.to(gridRef.current, { x: '-8%', ease: 'none', duration: 1 }, 0)
 
-        // === 25–50% === Name scales down, identity slides in, vertical line draws
+          // === 25–50% === Name scales down cleanly to top, identity slides in
           .to(bigNameRef.current, {
-            scale: 0.65,
-            y: '-20vh',
+            scale: 0.52,
+            y: '-26vh',
             ease: 'power2.inOut',
             duration: 1
           }, 1)
           .to(surnameRef.current, {
-            scale: 0.65,
-            y: '-20vh',
+            scale: 0.52,
+            y: '-26vh',
             ease: 'power2.inOut',
             duration: 1
           }, 1)
           .fromTo(identityRef.current,
             { opacity: 0, x: '8vw' },
             { opacity: 1, x: 0, ease: 'power3.out', duration: 0.8 },
-            1.4
+            1.3
           )
           .fromTo(vertLineRef.current,
             { scaleY: 0, transformOrigin: 'top center' },
             { scaleY: 1, ease: 'power2.inOut', duration: 0.7 },
-            1.5
+            1.4
           )
 
-        // === 50–75% === bg annotation drifts, statement reveals
+          // === 50–75% === bg annotation drifts, statement reveals cleanly below
           .to(bgAnnotationRef.current, { x: '-15vw', ease: 'none', duration: 1 }, 2)
           .fromTo(statementRef.current,
-            { clipPath: 'inset(100% 0% 0% 0%)', y: 20 },
+            { clipPath: 'inset(100% 0% 0% 0%)', y: 15 },
             { clipPath: 'inset(0% 0% 0% 0%)', y: 0, ease: 'power4.out', duration: 0.9 },
             2.1
           )
           .to(scrollPromptRef.current, { opacity: 0, duration: 0.4 }, 2)
 
-        // === 75–100% === Scene exits left, identity disappears
+          // === 75–100% === Paper Airplane clean flight locked 100% to the SVG trail line
+          const flightObj = { progress: 0 };
+
+          // Set initial strokeDasharray and strokeDashoffset on trail line
+          if (trailRef.current) {
+            const pathLen = trailRef.current.getTotalLength() || 2200;
+            gsap.set(trailRef.current, {
+              strokeDasharray: pathLen,
+              strokeDashoffset: pathLen
+            });
+          }
+
+          tl.to(flightObj, {
+            progress: 1,
+            ease: 'sine.inOut',
+            duration: 1.6,
+            onUpdate: () => {
+              if (!trailRef.current || !planeRef.current) return;
+              const path = trailRef.current;
+              const totalLen = path.getTotalLength() || 2200;
+              const currentLen = flightObj.progress * totalLen;
+
+              // 1. Draw trail line synchronously
+              gsap.set(path, { strokeDashoffset: totalLen - currentLen });
+
+              // 2. Calculate exact coordinate of leading tip
+              const pt = path.getPointAtLength(currentLen);
+              const ptNext = path.getPointAtLength(Math.min(totalLen, currentLen + 4));
+              const angle = Math.atan2(ptNext.y - pt.y, ptNext.x - pt.x) * (180 / Math.PI);
+
+              // 3. Convert SVG viewBox coordinates (1800 x 600) to viewport percentages
+              const leftPercent = (pt.x / 1800) * 100;
+              const topPercent = (pt.y / 600) * 100;
+
+              // 4. Lock plane position directly to trail tip
+              gsap.set(planeRef.current, {
+                left: `${leftPercent}%`,
+                top: `${topPercent}%`,
+                rotation: angle + 22,
+                xPercent: -50,
+                yPercent: -50,
+                opacity: flightObj.progress > 0.01 ? 1 : 0
+              });
+            }
+          }, 2.6)
+          // Seamless exit transition into Chapter 1 (No blank screen gap)
           .to(sceneRef.current, {
-            x: '-100vw',
-            ease: 'power3.in',
-            duration: 1
-          }, 3)
-          .to([bigNameRef.current, surnameRef.current, identityRef.current, statementRef.current], {
             opacity: 0,
-            duration: 0.5
-          }, 3);
+            ease: 'power2.in',
+            duration: 0.6
+          }, 3.6);
       });
     };
 
@@ -103,6 +148,43 @@ const HeroChapter = () => {
     <section id="section-hero" ref={wrapperRef} className="hero-scroll-wrapper">
       {/* The pinned scene */}
       <div ref={sceneRef} className="hero-scene">
+
+        {/* Flying Paper Airplane & Flight Trail (Visible during transition) */}
+        <div className="hero-airplane-stage" aria-hidden="true">
+          <svg viewBox="0 0 1800 600" width="100%" height="100%" preserveAspectRatio="none" className="hero-airplane-svg">
+            <path
+              ref={trailRef}
+              d="M -100 500 C 400 550, 850 160, 2200 180"
+              fill="none"
+              stroke="rgba(212,163,89,0.55)"
+              strokeWidth="2.5"
+              strokeDasharray="2200"
+            />
+          </svg>
+
+          <div ref={planeRef} className="hero-paper-plane">
+            <svg viewBox="0 0 64 64" width="48" height="48" fill="none">
+              <path
+                d="M 2 32 L 60 4 L 40 60 L 28 38 Z"
+                fill="url(#plane-grad)"
+                stroke="#d4a359"
+                strokeWidth="1.5"
+              />
+              <path
+                d="M 60 4 L 28 38 L 18 48 L 22 36 Z"
+                fill="rgba(212, 163, 89, 0.45)"
+                stroke="#d4a359"
+                strokeWidth="1"
+              />
+              <defs>
+                <linearGradient id="plane-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#ffffff" />
+                  <stop offset="100%" stopColor="#d4a359" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
 
         {/* Background layer — drifts at slower speed */}
         <div ref={gridRef} className="hero-bg-layer" aria-hidden="true">
@@ -145,15 +227,16 @@ const HeroChapter = () => {
       <style>{`
         .hero-scroll-wrapper {
           position: relative;
-          height: 350vh; /* scroll distance for the scene */
+          height: 260vh; /* scroll distance for the scene */
           background: #080a0f;
+          overflow: hidden;
         }
 
         .hero-scene {
           position: relative;
           width: 100%;
           height: 100vh;
-          overflow: hidden;
+          overflow: visible;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -253,24 +336,51 @@ const HeroChapter = () => {
 
         .hero-vert-line {
           position: absolute;
-          left: -4rem;
-          top: 50%;
+          left: -2.5rem;
+          top: 0;
           width: 1px;
-          height: 60vh;
+          height: 100px;
           background: linear-gradient(to bottom, var(--accent-gold), transparent);
-          transform: translateY(-50%);
+          opacity: 0.4;
           will-change: transform;
+        }
+
+        /* Paper Airplane Stage Overlay */
+        .hero-airplane-stage {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100vh;
+          z-index: 50;
+          pointer-events: none;
+          overflow: visible;
+        }
+
+        .hero-airplane-svg {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+        }
+
+        .hero-paper-plane {
+          position: absolute;
+          top: 0;
+          left: 0;
+          will-change: transform, opacity;
+          filter: drop-shadow(0 0 16px rgba(212, 163, 89, 0.7));
         }
 
         /* Statement */
         .hero-statement {
           position: absolute;
           z-index: 12;
-          bottom: 15vh;
+          bottom: 12vh;
           left: 50%;
           transform: translateX(-50%);
-          font-size: clamp(1.8rem, 4vw, 3.5rem);
-          line-height: 1.15;
+          font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+          line-height: 1.2;
           color: #f3f4f6;
           text-align: center;
           will-change: clip-path, transform;
