@@ -21,7 +21,11 @@
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(212, 163, 89, 0.35);
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 163, 89, 0.12);
-  transition: all 0.3s ease;
+  transition: max-width 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+  will-change: max-width;
 }
 
 .navbar--scrolled {
@@ -31,10 +35,8 @@
 }
 
 .navbar--collapsed {
-  width: auto;
-  max-width: fit-content;
+  max-width: 270px;
   cursor: pointer;
-  padding: 0;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 163, 89, 0.25);
   border-color: rgba(212, 163, 89, 0.6);
 }
@@ -49,6 +51,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.6rem 1.5rem;
+  overflow: hidden;
 }
 
 .logo {
@@ -79,10 +82,29 @@
   flex-shrink: 0;
 }
 
+.nav-right-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
 .nav-right-group {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  opacity: 1;
+  max-width: 650px;
+  transform: translateX(0) scale(1);
+  transition: opacity 0.35s ease, max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s ease;
+  will-change: opacity, max-width, transform;
+}
+
+.nav-right-group--hidden {
+  opacity: 0;
+  max-width: 0;
+  transform: translateX(12px) scale(0.92);
+  pointer-events: none;
+  overflow: hidden;
 }
 
 .nav-menu {
@@ -158,8 +180,21 @@
   letter-spacing: 0.12em;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.25s ease;
   margin-left: 0.75rem;
+  opacity: 0;
+  max-width: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.35s ease, max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s ease, background 0.25s ease, border-color 0.25s ease;
+  will-change: opacity, max-width, transform;
+}
+
+.nav-collapsed-btn--visible {
+  opacity: 1;
+  max-width: 120px;
+  transform: scale(1);
+  pointer-events: auto;
 }
 
 .nav-collapsed-btn:hover {

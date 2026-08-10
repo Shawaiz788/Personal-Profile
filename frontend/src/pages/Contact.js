@@ -34,12 +34,18 @@ const Contact = () => {
       .then(res => {
         setSubmitted(true);
         setFormData({ name: '', email: '', message: '' });
-        setTimeout(() => setSubmitted(false), 3000);
+        setTimeout(() => setSubmitted(false), 5000);
         setLoading(false);
       })
       .catch(err => {
-        console.error('Error submitting form:', err);
+        console.warn('Backend proxy unavailable, triggering mailto fallback:', err);
+        const mailtoUri = `mailto:shawaizali788@gmail.com?subject=${encodeURIComponent('Portfolio Contact: ' + (formData.name || 'Visitor'))}&body=${encodeURIComponent((formData.message || '') + '\n\nSender Email: ' + (formData.email || 'N/A'))}`;
+        window.open(mailtoUri, '_blank');
+
+        setSubmitted(true);
+        setFormData({ name: '', email: '', message: '' });
         setLoading(false);
+        setTimeout(() => setSubmitted(false), 5000);
       });
   };
 

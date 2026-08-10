@@ -60,49 +60,40 @@ function App() {
             <span className="logo-text"><span className="logo-gold">Shawaiz</span> Ali</span>
           </div>
 
-          {isCollapsed ? (
-            <button
-              className="nav-collapsed-btn font-mono"
-              onClick={(e) => {
-                e.stopPropagation();
-                setNavExpandedByUser(true);
-              }}
-              title="Expand Menu"
-            >
-              <span>MENU</span>
-              <FiMenu className="nav-menu-icon" />
-            </button>
-          ) : (
-            <div className="nav-right-group">
+          <div className="nav-right-wrapper">
+            {/* Expanded items */}
+            <div className={`nav-right-group${isCollapsed ? ' nav-right-group--hidden' : ''}`}>
               <ul className="nav-menu">
                 <li>
-                  <button onClick={() => scrollToSection('section-hero')}>
+                  <button onClick={(e) => { e.stopPropagation(); scrollToSection('section-hero'); }}>
                     Story
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => scrollToSection('section-projects')}>
+                  <button onClick={(e) => { e.stopPropagation(); scrollToSection('section-projects'); }}>
                     Projects
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => scrollToSection('section-personal')}>
+                  <button onClick={(e) => { e.stopPropagation(); scrollToSection('section-personal'); }}>
                     Personal
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => scrollToSection('section-contact')}>
+                  <button onClick={(e) => { e.stopPropagation(); scrollToSection('section-contact'); }}>
                     Contact
                   </button>
                 </li>
               </ul>
               <a
                 href="/resume.pdf"
-                download="Shawaiz_Ali_Resume.pdf"
-                className="nav-resume-btn"
-                title="Download PDF Resume"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nav-resume-btn font-mono"
+                onClick={(e) => e.stopPropagation()}
               >
-                <FiDownload /> Resume
+                <FiDownload />
+                <span>Resume</span>
               </a>
               {navScrolled && (
                 <button
@@ -117,7 +108,20 @@ function App() {
                 </button>
               )}
             </div>
-          )}
+
+            {/* Collapsed MENU button */}
+            <button
+              className={`nav-collapsed-btn font-mono${isCollapsed ? ' nav-collapsed-btn--visible' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                setNavExpandedByUser(true);
+              }}
+              title="Expand Menu"
+            >
+              <span>MENU</span>
+              <FiMenu className="nav-menu-icon" />
+            </button>
+          </div>
         </div>
       </nav>
 

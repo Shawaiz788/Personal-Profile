@@ -8,6 +8,7 @@ import axios from 'axios';
 const ContactChapter = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -20,15 +21,24 @@ const ContactChapter = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg('');
+    setSubmitted(false);
+
     axios.post('/api/contact', formData)
-      .then(() => {
-        setSubmitted(true);
-        setFormData({ name: '', email: '', message: '' });
+      .then((res) => {
+        if (res.data && res.data.success) {
+          setSubmitted(true);
+          setFormData({ name: '', email: '', message: '' });
+          setTimeout(() => setSubmitted(false), 6000);
+        } else {
+          setErrorMsg(res.data.error || 'Server Error: Could not send message.');
+        }
         setLoading(false);
-        setTimeout(() => setSubmitted(false), 4000);
       })
       .catch((err) => {
         console.error('Contact submit error:', err);
+        const backendErr = err.response?.data?.error || 'Server Error: Could not connect to backend mail server. Please try again later.';
+        setErrorMsg(backendErr);
         setLoading(false);
       });
   };
@@ -86,6 +96,12 @@ const ContactChapter = () => {
             {submitted && (
               <div className="success-banner font-mono">
                 ✓ Message sent successfully. I will get back to you soon.
+              </div>
+            )}
+
+            {errorMsg && (
+              <div className="error-banner font-mono">
+                ✕ {errorMsg}
               </div>
             )}
 
@@ -242,11 +258,23 @@ const ContactChapter = () => {
 
         .success-banner {
           background: rgba(16, 185, 129, 0.1);
-          border: 1px solid var(--accent-emerald);
-          color: var(--accent-emerald);
-          padding: var(--space-3);
+          border: 1px solid rgba(16, 185, 129, 0.3);
+          color: #10b981;
+          padding: 0.75rem 1rem;
           border-radius: 8px;
-          font-size: 0.8rem;
+          font-size: 0.78rem;
+          letter-spacing: 0.05em;
+        }
+
+        .error-banner {
+          background: rgba(239, 68, 68, 0.12);
+          border: 1px solid rgba(239, 68, 68, 0.4);
+          color: #f87171;
+          padding: 0.75rem 1rem;
+          border-radius: 8px;
+          font-size: 0.78rem;
+          letter-spacing: 0.05em;
+          line-height: 1.5;
         }
 
         .form-field {

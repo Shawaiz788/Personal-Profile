@@ -88,31 +88,46 @@ app.get('/api/contact', (req, res) => {
 
 app.post('/api/contact', async (req, res) => {
   const { name, email, message } = req.body;
-  console.log('Contact form submission:', { name, email, message });
+  console.log('=== Contact Form Submission Received ===');
+  console.log(`Name: ${name}`);
+  console.log(`Email: ${email}`);
+  console.log(`Message: ${message}`);
+  console.log('========================================');
 
-  // Create transporter
-  const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-      user: process.env.GMAIL_USER,
-      pass: process.env.GMAIL_PASS
-    }
-  });
-
-  // Email options
-  const mailOptions = {
-    from: process.env.GMAIL_USER,
-    to: process.env.GMAIL_USER, // send to yourself
-    subject: `Portfolio Contact Form: ${name}`,
-    text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`
-  };
+  // Check if SMTP environment variables are configured
+  if (!process.env.GMAIL_USER || !process.env.GMAIL_PASS) {
+    console.error('SMTP Error: GMAIL_USER or GMAIL_PASS missing from environment variables.');
+    return res.status(500).json({
+      success: false,
+      error: 'Server Error: SMTP credentials (GMAIL_USER / GMAIL_PASS) are not configured on the backend server.'
+    });
+  }
 
   try {
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: process.env.GMAIL_USER,
+        pass: process.env.GMAIL_PASS
+      }
+    });
+
+    const mailOptions = {
+      from: process.env.GMAIL_USER,
+      to: process.env.GMAIL_USER,
+      replyTo: email,
+      subject: `Portfolio Contact Form: ${name}`,
+      text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`
+    };
+
     await transporter.sendMail(mailOptions);
-    res.json({ success: true, message: 'Message sent successfully!' });
+    return res.json({ success: true, message: 'Message sent successfully!' });
   } catch (error) {
-    console.error('Error sending email:', error);
-    res.status(500).json({ success: false, message: 'Failed to send message.' });
+    console.error('Nodemailer error sending email:', error);
+    return res.status(500).json({
+      success: false,
+      error: `Server Error: Failed to send email via SMTP (${error.message || 'Authentication error'}).`
+    });
   }
 });
 
