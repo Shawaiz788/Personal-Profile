@@ -15,14 +15,14 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from '../../utils/gsap';
 const HeroChapter = () => {
   const wrapperRef = useRef(null);
   const sceneRef = useRef(null);
+  const gridRef = useRef(null);
   const bigNameRef = useRef(null);
   const surnameRef = useRef(null);
+  const nameGroupRef = useRef(null);
   const identityRef = useRef(null);
-  const vertLineRef = useRef(null);
-  const bgAnnotationRef = useRef(null);
   const statementRef = useRef(null);
   const scrollPromptRef = useRef(null);
-  const gridRef = useRef(null);
+  const bgAnnotationRef = useRef(null);
 
   // Flying Paper Airplane & Trail refs for transition gap
   const planeRef = useRef(null);
@@ -45,41 +45,23 @@ const HeroChapter = () => {
           }
         });
 
-        // === 0–25% === Big name stays, background grid drifts
+        // === 0–25% === Grid drifts, main name group gracefully scales down and shifts up
         tl.to(gridRef.current, { x: '-8%', ease: 'none', duration: 1 }, 0)
-
-          // === 25–50% === Name scales down cleanly to top, identity slides in
-          .to(bigNameRef.current, {
-            scale: 0.52,
-            y: '-26vh',
+          .to(nameGroupRef.current, {
+            scale: 0.78,
+            y: '-14vh',
             ease: 'power2.inOut',
             duration: 1
-          }, 1)
-          .to(surnameRef.current, {
-            scale: 0.52,
-            y: '-26vh',
-            ease: 'power2.inOut',
-            duration: 1
-          }, 1)
-          .fromTo(identityRef.current,
-            { opacity: 0, x: '8vw' },
-            { opacity: 1, x: 0, ease: 'power3.out', duration: 0.8 },
-            1.3
-          )
-          .fromTo(vertLineRef.current,
-            { scaleY: 0, transformOrigin: 'top center' },
-            { scaleY: 1, ease: 'power2.inOut', duration: 0.7 },
-            1.4
-          )
+          }, 0.5)
 
-          // === 50–75% === bg annotation drifts, statement reveals cleanly below
-          .to(bgAnnotationRef.current, { x: '-15vw', ease: 'none', duration: 1 }, 2)
+          // === 25–60% === bg annotation drifts, statement reveals cleanly directly below
+          .to(bgAnnotationRef.current, { x: '-15vw', ease: 'none', duration: 1 }, 1.5)
           .fromTo(statementRef.current,
-            { clipPath: 'inset(100% 0% 0% 0%)', y: 15 },
-            { clipPath: 'inset(0% 0% 0% 0%)', y: 0, ease: 'power4.out', duration: 0.9 },
-            2.1
+            { clipPath: 'inset(100% 0% 0% 0%)', y: 30, opacity: 0 },
+            { clipPath: 'inset(0% 0% 0% 0%)', y: 0, opacity: 1, ease: 'power4.out', duration: 1 },
+            1.2
           )
-          .to(scrollPromptRef.current, { opacity: 0, duration: 0.4 }, 2)
+          .to(scrollPromptRef.current, { opacity: 0, duration: 0.4 }, 1.2)
 
           // === 75–100% === Paper Airplane clean flight locked 100% to the SVG trail line
           const flightObj = { progress: 0 };
@@ -194,24 +176,22 @@ const HeroChapter = () => {
           </span>
         </div>
 
-        {/* Main name — enormous */}
-        <div className="hero-name-group">
+        {/* Main name & identity group — centered together */}
+        <div ref={nameGroupRef} className="hero-name-group">
           <h1 ref={bigNameRef} className="hero-name-first font-display">
             SHAWAIZ
           </h1>
           <div ref={surnameRef} className="hero-name-second font-display">
             ALI REHMAN
           </div>
+          <div ref={identityRef} className="hero-identity font-mono">
+            <div className="hero-identity-line" />
+            <span>MOBILE &amp; SOFTWARE ENGINEER</span>
+            <div className="hero-identity-line" />
+          </div>
         </div>
 
-        {/* Identity — slides in at 25% */}
-        <div ref={identityRef} className="hero-identity font-mono">
-          <div className="hero-identity-line" />
-          <span>MOBILE &amp; SOFTWARE ENGINEER</span>
-          <div ref={vertLineRef} className="hero-vert-line" />
-        </div>
-
-        {/* Scroll-revealed statement */}
+        {/* Scroll-revealed statement cleanly centered below */}
         <div ref={statementRef} className="hero-statement font-display">
           I've always liked<br />
           <em>building things.</em>
@@ -274,10 +254,13 @@ const HeroChapter = () => {
           will-change: transform;
         }
 
-        /* Name group — foreground */
+        /* Name group — foreground centered */
         .hero-name-group {
           position: absolute;
           z-index: 10;
+          top: 40%;
+          left: 50%;
+          transform: translate(-50%, -50%);
           text-align: center;
           will-change: transform;
           display: flex;
@@ -307,42 +290,26 @@ const HeroChapter = () => {
           transform-origin: center center;
         }
 
-        /* Identity block */
+        /* Identity block centered under name */
         .hero-identity {
-          position: absolute;
-          z-index: 15;
-          right: 6vw;
-          top: 50%;
-          transform: translateY(-50%);
           display: flex;
           align-items: center;
-          gap: 1rem;
-          opacity: 0;
-          will-change: opacity, transform;
+          gap: 0.75rem;
+          margin-top: 0.75rem;
         }
 
         .hero-identity-line {
-          width: 32px;
+          width: 36px;
           height: 1px;
-          background: var(--accent-gold);
+          background: rgba(212, 163, 89, 0.5);
         }
 
         .hero-identity span {
-          font-size: clamp(0.6rem, 0.9vw, 0.78rem);
-          letter-spacing: 0.22em;
+          font-size: clamp(0.65rem, 0.9vw, 0.82rem);
+          letter-spacing: 0.24em;
           color: var(--accent-gold);
+          font-weight: 600;
           white-space: nowrap;
-        }
-
-        .hero-vert-line {
-          position: absolute;
-          left: -2.5rem;
-          top: 0;
-          width: 1px;
-          height: 100px;
-          background: linear-gradient(to bottom, var(--accent-gold), transparent);
-          opacity: 0.4;
-          will-change: transform;
         }
 
         /* Paper Airplane Stage Overlay */
@@ -372,18 +339,18 @@ const HeroChapter = () => {
           filter: drop-shadow(0 0 16px rgba(212, 163, 89, 0.7));
         }
 
-        /* Statement */
+        /* Statement — centered below name group */
         .hero-statement {
           position: absolute;
           z-index: 12;
-          bottom: 12vh;
+          top: 64%;
           left: 50%;
           transform: translateX(-50%);
-          font-size: clamp(1.5rem, 3.2vw, 2.6rem);
-          line-height: 1.2;
+          font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+          line-height: 1.25;
           color: #f3f4f6;
           text-align: center;
-          will-change: clip-path, transform;
+          will-change: clip-path, transform, opacity;
           white-space: nowrap;
         }
 
