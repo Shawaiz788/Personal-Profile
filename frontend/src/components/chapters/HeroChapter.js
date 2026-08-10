@@ -389,8 +389,8 @@ const HeroChapter = () => {
           50% { opacity: 1; transform: scaleY(1); }
         }
 
-        @media (max-width: 480px) {
-          /* Hide airplane trail on mobile — too small to appreciate, wastes scroll */
+        @media (max-width: 768px) {
+          /* Hide airplane trail on mobile/tablet — too small to appreciate, wastes scroll */
           .hero-airplane-stage {
             display: none;
           }
@@ -405,12 +405,12 @@ const HeroChapter = () => {
           }
 
           .hero-name-first {
-            font-size: clamp(3.5rem, 19vw, 5.5rem);
+            font-size: clamp(2.2rem, 11vw, 3.8rem);
             letter-spacing: -0.04em;
           }
 
           .hero-name-second {
-            font-size: clamp(1.6rem, 9vw, 2.8rem);
+            font-size: clamp(1.2rem, 6vw, 2.0rem);
             letter-spacing: -0.01em;
           }
 
@@ -420,8 +420,8 @@ const HeroChapter = () => {
           }
 
           .hero-identity span {
-            font-size: clamp(0.6rem, 2.8vw, 0.75rem);
-            letter-spacing: 0.18em;
+            font-size: clamp(0.6rem, 2.5vw, 0.72rem);
+            letter-spacing: 0.16em;
           }
 
           .hero-identity-line {
@@ -430,8 +430,8 @@ const HeroChapter = () => {
 
           /* Statement moves up — sits just below name group */
           .hero-statement {
-            top: 70%;
-            font-size: clamp(1.4rem, 6.5vw, 2rem);
+            top: 68%;
+            font-size: clamp(1.2rem, 5vw, 1.7rem);
             white-space: normal;
             width: 88vw;
             text-align: center;

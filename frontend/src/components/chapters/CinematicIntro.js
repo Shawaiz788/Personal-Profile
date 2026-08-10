@@ -207,6 +207,24 @@ const CinematicIntro = ({ onComplete }) => {
           0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
           50% { opacity: 1; transform: scaleY(1); }
         }
+
+        @media (max-width: 768px) {
+          .ci-inner {
+            padding: 1.5rem;
+            width: 92vw;
+          }
+
+          .ci-title {
+            font-size: clamp(2.2rem, 10vw, 3.8rem);
+            margin-top: 0.5rem;
+            margin-bottom: 2rem;
+          }
+
+          .ci-identifier {
+            font-size: 0.72rem;
+            margin-bottom: 1rem;
+          }
+        }
       `}</style>
     </div>
   );
