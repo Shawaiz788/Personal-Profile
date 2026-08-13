@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { FiDownload, FiExternalLink } from 'react-icons/fi';
 
 function SudokuGame() {
@@ -546,11 +546,6 @@ function SudokuGame() {
           }
         }
       `}</style>
-    </div>
-  );
-}
-
-export default SudokuGame;
     </div>
   );
 }

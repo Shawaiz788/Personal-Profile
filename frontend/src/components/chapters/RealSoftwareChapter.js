@@ -492,7 +492,7 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
         /* === HORIZONTAL SECTION === */
         .rsw-horiz-wrapper {
           position: relative;
-          height: 600vh;
+          height: auto;
           background: #080a0f;
         }
 
