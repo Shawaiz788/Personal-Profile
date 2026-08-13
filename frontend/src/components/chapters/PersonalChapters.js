@@ -24,7 +24,6 @@ const PersonalChapters = () => {
   const resolveRef = useRef(null);
 
   const purposeRef = useRef(null);
-  const futureRef = useRef(null);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -326,34 +325,41 @@ const PersonalChapters = () => {
         </div>
       </section>
 
-      {/* === WHY I BUILD & FUTURE — quiet vertical sections === */}
-      <section ref={purposeRef} className="purpose-section">
-        <div className="purpose-container">
-          <div className="purpose-tag font-mono">CH. 11 &nbsp;// WHY I BUILD</div>
-          <blockquote className="purpose-quote font-display">
-            "I don't build software just to accumulate<br />
-            technical badges. I build to make<br />
-            people's lives tangibly better."
+      {/* === CHAPTER 11 — THE HORIZON & PURPOSE === */}
+      <section ref={purposeRef} className="ch11-horizon-section">
+        {/* Top-left chapter annotation */}
+        <div className="ch11-annotation font-mono">
+          CH. 11 &nbsp;// THE HORIZON
+        </div>
+
+        <div className="ch11-container">
+          <div className="ch11-header">
+            <h2 className="ch11-headline font-display">
+              Why I Build &amp;<br />
+              <span className="ch11-accent">What Lies Ahead.</span>
+            </h2>
+          </div>
+
+          <blockquote className="ch11-quote font-display">
+            "I don't build software just to accumulate technical badges.<br />
+            I build to make people's lives tangibly better."
           </blockquote>
-          <div className="purpose-pillars">
-            {['Human Impact', 'Technical Craft', 'Gratitude'].map((p, i) => (
-              <div key={i} className="purpose-pillar">
-                <span className="pillar-num font-mono">0{i + 1}</span>
-                <span className="pillar-name">{p}</span>
+
+          <div className="ch11-pillars">
+            {[
+              { num: '01', name: 'Human Impact', desc: 'Building software that solves tangible problems for real users.' },
+              { num: '02', name: 'Technical Craft', desc: 'Engineering low-latency, resilient, and well-architected systems.' },
+              { num: '03', name: 'Relentless Growth', desc: 'Pushing across mobile, web, AI, and systems engineering.' }
+            ].map((p, i) => (
+              <div key={i} className="ch11-pillar-card">
+                <span className="ch11-pillar-num font-mono">{p.num}</span>
+                <h4 className="ch11-pillar-name font-heading">{p.name}</h4>
+                <p className="ch11-pillar-desc font-body">{p.desc}</p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      <section ref={futureRef} className="future-section">
-        <div className="future-container">
-          <div className="future-tag font-mono">CH. 12 &nbsp;// THE HORIZON</div>
-          <h2 className="future-headline font-display">
-            What I'm building<br />
-            <span className="future-accent">toward.</span>
-          </h2>
-          <p className="future-body">
+          <p className="ch11-future-body font-body">
             Whether through high-performance mobile apps, native Android systems, AI healthcare pipelines,
             or low-level systems engineering — my commitment remains constant: relentless growth,
             technical depth, and software built with purpose.
@@ -673,102 +679,139 @@ const PersonalChapters = () => {
           margin-top: 1.5rem;
         }
 
-        /* === PURPOSE === */
-        .purpose-section {
-          padding: clamp(5rem, 12vw, 9rem) clamp(1.5rem, 6vw, 5rem);
-          background: #0e121b;
-          text-align: center;
-        }
-
-        .purpose-container {
-          max-width: 820px;
-          margin: 0 auto;
-        }
-
-        .purpose-tag {
-          font-size: 0.65rem;
-          letter-spacing: 0.22em;
-          color: rgba(212, 163, 89, 0.6);
-          margin-bottom: 2rem;
-        }
-
-        .purpose-quote {
-          font-size: clamp(1.5rem, 3.5vw, 2.5rem);
-          line-height: 1.4;
-          color: #f3f4f6;
-          font-style: italic;
-          font-family: 'Playfair Display', Georgia, serif;
-          font-weight: 400;
-          border: none;
-          padding: 0;
-          margin: 0 0 3rem 0;
-        }
-
-        .purpose-pillars {
+        /* === CHAPTER 11 — HORIZON & PURPOSE === */
+        .ch11-horizon-section {
+          min-height: 100vh;
+          padding: 6rem 1.5rem;
+          background: #080a0f;
           display: flex;
-          gap: 2rem;
+          align-items: center;
           justify-content: center;
-          flex-wrap: wrap;
+          border-top: 1px solid rgba(212, 163, 89, 0.15);
+          position: relative;
         }
 
-        .purpose-pillar {
+        .ch11-annotation {
+          position: absolute;
+          top: 8vh;
+          left: 5vw;
+          font-size: 0.68rem;
+          letter-spacing: 0.2em;
+          color: rgba(212, 163, 89, 0.7);
+          z-index: 10;
+          font-weight: 600;
+        }
+
+        .ch11-container {
+          max-width: 900px;
+          width: 100%;
+          margin: 0 auto;
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 0.35rem;
-        }
-
-        .pillar-num {
-          font-size: 0.6rem;
-          letter-spacing: 0.14em;
-          color: rgba(212, 163, 89, 0.6);
-        }
-
-        .pillar-name {
-          font-size: 0.875rem;
-          font-weight: 600;
-          color: rgba(243, 244, 246, 0.7);
-        }
-
-        /* === FUTURE === */
-        .future-section {
-          padding: clamp(5rem, 12vw, 9rem) clamp(1.5rem, 6vw, 5rem);
-          background: #080a0f;
+          gap: 2.5rem;
           text-align: center;
         }
 
-        .future-container {
-          max-width: 800px;
-          margin: 0 auto;
+        .ch11-header {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 1rem;
         }
 
-        .future-tag {
-          font-size: 0.65rem;
+        .ch11-tag {
+          color: #d4a359;
+          font-size: 0.75rem;
           letter-spacing: 0.22em;
-          color: rgba(212, 163, 89, 0.5);
-          margin-bottom: 2rem;
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+          background: rgba(212, 163, 89, 0.08);
+          border: 1px solid rgba(212, 163, 89, 0.25);
+          padding: 0.4rem 1rem;
+          border-radius: 100px;
         }
 
-        .future-headline {
-          font-size: clamp(2.5rem, 6vw, 5.5rem);
+        .ch11-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #d4a359;
+          box-shadow: 0 0 10px #d4a359;
+        }
+
+        .ch11-headline {
+          font-size: clamp(2.4rem, 5.5vw, 4rem);
+          line-height: 1.15;
+          color: #ffffff;
+          margin: 0;
           font-weight: 800;
-          line-height: 1.1;
           letter-spacing: -0.03em;
-          color: #f3f4f6;
-          margin-bottom: 2rem;
         }
 
-        .future-accent {
-          color: var(--accent-gold);
+        .ch11-accent {
+          color: #d4a359;
           font-style: italic;
           font-family: 'Playfair Display', Georgia, serif;
+          font-weight: 500;
         }
 
-        .future-body {
-          font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+        .ch11-quote {
+          font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+          line-height: 1.5;
+          color: #f3f4f6;
+          font-style: italic;
+          font-family: 'Playfair Display', Georgia, serif;
+          margin: 0;
+          padding: 0 1rem;
+          max-width: 780px;
+        }
+
+        .ch11-pillars {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+          gap: 1.25rem;
+          width: 100%;
+        }
+
+        .ch11-pillar-card {
+          background: rgba(16, 21, 31, 0.75);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 12px;
+          padding: 1.5rem;
+          text-align: left;
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .ch11-pillar-num {
+          font-size: 0.72rem;
+          letter-spacing: 0.16em;
+          color: #d4a359;
+          font-weight: 700;
+        }
+
+        .ch11-pillar-name {
+          font-size: 1.1rem;
+          color: #ffffff;
+          margin: 0;
+          font-weight: 700;
+        }
+
+        .ch11-pillar-desc {
+          font-size: 0.85rem;
+          color: rgba(156, 163, 175, 0.85);
+          line-height: 1.55;
+          margin: 0;
+        }
+
+        .ch11-future-body {
+          font-size: clamp(0.9rem, 1.2vw, 1.05rem);
           line-height: 1.7;
-          color: rgba(156, 163, 175, 0.8);
-          max-width: 640px;
+          color: rgba(209, 213, 219, 0.85);
+          max-width: 720px;
           margin: 0 auto;
         }
 
