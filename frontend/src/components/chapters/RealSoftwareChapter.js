@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../../utils/gsap';
 import ProjectDemoModal from '../ProjectDemoModal';
+import SudokuGame from '../../pages/SudokuGame';
 
 /**
  * RealSoftwareChapter — Horizontal Scroll Showcase + Vertical Grid
@@ -178,7 +179,7 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
           scrollTrigger: {
             trigger: wrapperRef.current,
             start: 'top top',
-            end: () => `+=${maxScrollDist + window.innerHeight * 1.6}`,
+            end: () => `+=${maxScrollDist + 200}`,
             pin: sceneRef.current,
             scrub: 1,
             anticipatePin: 1,
@@ -197,8 +198,8 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
           ease: 'none',
           duration: 3.5
         }, 0.2)
-        // Pin-hold buffer: Keeps last project card comfortably centered as user scrolls before unpinning
-        .to({}, { duration: 0.8 }, 3.7);
+        // Pin-hold buffer: Minimal hold before unpinning cleanly
+        .to({}, { duration: 0.2 }, 3.7);
       });
     };
 
@@ -465,6 +466,30 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* === INTERACTIVE PLAYABLE SUDOKU GAME SHOWCASE === */}
+      <section className="rsw-sudoku-section">
+        <div className="rsw-sudoku-container">
+          <div className="rsw-sudoku-header">
+            <div className="rsw-sudoku-tag font-mono">
+              <span className="rsw-sudoku-dot" />
+              PLAYABLE IN BROWSER &nbsp;//&nbsp; BROWSER EMULATOR
+            </div>
+
+            <h2 className="rsw-sudoku-title font-display">
+              Play My <span className="rsw-sudoku-accent">Sudoku Game.</span>
+            </h2>
+
+            <p className="rsw-sudoku-desc font-body">
+              Stop and test my custom C++ & x86 DOS emulator project right here in your browser with full controls!
+            </p>
+          </div>
+
+          <div className="rsw-sudoku-frame">
+            <SudokuGame />
+          </div>
         </div>
       </section>
 
@@ -1095,6 +1120,84 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
           .rsw-progress-line {
             display: none !important;
           }
+        }
+
+        /* Sudoku Section */
+        .rsw-sudoku-section {
+          padding: 6rem 1.5rem;
+          background: #080a0f;
+          border-top: 1px solid rgba(212, 163, 89, 0.15);
+          position: relative;
+        }
+
+        .rsw-sudoku-container {
+          max-width: 1000px;
+          margin: 0 auto;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 2.5rem;
+        }
+
+        .rsw-sudoku-header {
+          text-align: center;
+          max-width: 680px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.75rem;
+        }
+
+        .rsw-sudoku-tag {
+          color: #d4a359;
+          font-size: 0.75rem;
+          letter-spacing: 0.2em;
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+          background: rgba(212, 163, 89, 0.08);
+          border: 1px solid rgba(212, 163, 89, 0.25);
+          padding: 0.4rem 1rem;
+          border-radius: 100px;
+        }
+
+        .rsw-sudoku-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #d4a359;
+          box-shadow: 0 0 10px #d4a359;
+        }
+
+        .rsw-sudoku-title {
+          font-size: clamp(2.2rem, 5vw, 3.6rem);
+          color: #ffffff;
+          margin: 0;
+          font-weight: 800;
+          letter-spacing: -0.03em;
+        }
+
+        .rsw-sudoku-accent {
+          color: #d4a359;
+          font-style: italic;
+          font-family: 'Playfair Display', Georgia, serif;
+          font-weight: 500;
+        }
+
+        .rsw-sudoku-desc {
+          color: rgba(209, 213, 219, 0.85);
+          font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+          line-height: 1.6;
+          margin: 0;
+        }
+
+        .rsw-sudoku-frame {
+          width: 100%;
+          border-radius: 16px;
+          overflow: hidden;
+          background: #0e121b;
+          border: 1px solid rgba(212, 163, 89, 0.2);
+          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
         }
       `}</style>
     </div>
