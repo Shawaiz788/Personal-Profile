@@ -1,13 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FiDownload, FiExternalLink, FiArrowLeft } from 'react-icons/fi';
+import { FiDownload, FiExternalLink } from 'react-icons/fi';
 
 function SudokuGame() {
   const iframeRef = useRef(null);
-  const [error, setError] = useState(null);
 
   useEffect(() => {
     console.log('Loading sudoku emulator...');
-    // Load the emulator HTML file in the iframe
     if (iframeRef.current) {
       iframeRef.current.src = '/sudoku-emulator.html';
     }
@@ -15,43 +13,35 @@ function SudokuGame() {
 
   return (
     <div className="game-detail-container">
-      {/* Animated Background */}
-      <div className="background">
-        <div className="gradient-orb orb-1"></div>
-        <div className="gradient-orb orb-2"></div>
-        <div className="gradient-orb orb-3"></div>
-        <div className="grid-overlay"></div>
-      </div>
-
-      {/* Floating Elements */}
-      <div className="floating-elements">
-        <div className="floating-shape shape-1"></div>
-        <div className="floating-shape shape-2"></div>
-        <div className="floating-shape shape-3"></div>
-        <div className="code-snippet">{"<Assembly />"}</div>
-        <div className="code-snippet-2">{"{x86}"}</div>
-      </div>
+      {/* Blueprint Grid Background */}
+      <div className="game-grid-overlay" aria-hidden="true" />
 
       {/* Main Content */}
-      <div className="content">
+      <div className="game-content">
         {/* Header */}
         <div className="game-header">
-          <div className="header-top">
-            <div className="game-badge">
-              <span className="dot"></span>
-              Featured Project
-            </div>
-            <h1 className="game-title">
-              <span className="gradient-text">Sudoku Game</span>
-              <span className="title-badge">x86 Assembly</span>
-            </h1>
+          <div className="game-badge font-mono">
+            <span className="game-dot" />
+            PLAYABLE BROWSER EMULATOR &nbsp;•&nbsp; X86 ASSEMBLY
           </div>
+          <h1 className="game-title font-display">
+            Sudoku Game <span className="game-title-accent">Engine</span>
+          </h1>
+          <p className="game-subtitle font-mono">
+            Compiled from x86 Assembly source code &amp; executed via JS-DOS emulator
+          </p>
         </div>
 
-        {/* Game Container */}
+        {/* Game Player Section */}
         <div className="game-section">
-          <div className="game-wrapper">
-            <div className="game-frame">
+          <div className="game-frame-card">
+            <div className="game-frame-topbar font-mono">
+              <span className="topbar-dot red" />
+              <span className="topbar-dot yellow" />
+              <span className="topbar-dot green" />
+              <span className="topbar-title">SUDOKU.EXE — DOS EMULATOR</span>
+            </div>
+            <div className="game-frame-body">
               <iframe
                 ref={iframeRef}
                 className="dos-iframe"
@@ -60,59 +50,59 @@ function SudokuGame() {
             </div>
           </div>
 
-          {/* Quick Info Cards */}
+          {/* Quick Specs Cards */}
           <div className="info-cards">
             <div className="info-card">
-              <div className="info-icon">🎯</div>
+              <div className="info-icon font-mono">06</div>
               <div className="info-content">
-                <span className="info-label">Difficulty Levels</span>
-                <span className="info-value">6</span>
+                <span className="info-label font-mono">DIFFICULTY LEVELS</span>
+                <span className="info-value font-heading">Beginner to Master</span>
               </div>
             </div>
             <div className="info-card">
-              <div className="info-icon">⏱️</div>
+              <div className="info-icon font-mono">⏱</div>
               <div className="info-content">
-                <span className="info-label">Real-time Timer</span>
-                <span className="info-value">Yes</span>
+                <span className="info-label font-mono">REALTIME TIMER</span>
+                <span className="info-value font-heading">Integrated Counter</span>
               </div>
             </div>
             <div className="info-card">
-              <div className="info-icon">📝</div>
+              <div className="info-icon font-mono">📝</div>
               <div className="info-content">
-                <span className="info-label">Notes Mode</span>
-                <span className="info-value">Advanced</span>
+                <span className="info-label font-mono">NOTES MODE</span>
+                <span className="info-value font-heading">Pencil Candidates</span>
               </div>
             </div>
             <div className="info-card">
-              <div className="info-icon">🔄</div>
+              <div className="info-icon font-mono">⟲</div>
               <div className="info-content">
-                <span className="info-label">Undo Function</span>
-                <span className="info-value">Unlimited</span>
+                <span className="info-label font-mono">UNDO STACK</span>
+                <span className="info-value font-heading">Unlimited History</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Features Grid */}
+        {/* Features & Controls Grid */}
         <div className="features-grid">
           {/* Features Column */}
           <div className="features-column">
-            <h2 className="column-title">
-              <span className="gradient-text">✨</span> Features
-            </h2>
+            <h3 className="column-title font-heading">
+              <span className="column-dot gold-dot" /> Features &amp; Architecture
+            </h3>
             <div className="features-list">
               {[
                 '6 Difficulty Levels',
                 'Real-time Timer & Scoring',
-                'Advanced Notes Mode',
-                'Undo Functionality',
-                'Real-time Validation',
-                'Trophy Display',
-                'Mistake Tracking',
-                'ASCII Art UI'
+                'Advanced Candidate Notes',
+                'Unlimited Undo History',
+                'Instant Rule Validation',
+                'Trophy & Victory Screen',
+                'Mistake Counter & Penalty',
+                'Clean ASCII Art UI'
               ].map((feature, index) => (
-                <div key={index} className="feature-item">
-                  <span className="feature-bullet">▶</span>
+                <div key={index} className="feature-item font-mono">
+                  <span className="feature-bullet">▸</span>
                   <span>{feature}</span>
                 </div>
               ))}
@@ -121,60 +111,56 @@ function SudokuGame() {
 
           {/* Controls Column */}
           <div className="controls-column">
-            <h2 className="column-title">
-              <span className="gradient-text">⌨️</span> Controls
-            </h2>
+            <h3 className="column-title font-heading">
+              <span className="column-dot cyan-dot" /> Keyboard Controls
+            </h3>
             <div className="controls-list">
               {[
-                { keys: '↑ ↓ ← →', desc: 'Navigate' },
-                { keys: '1-9', desc: 'Enter number' },
-                { keys: 'U', desc: 'Undo' },
-                { keys: 'N', desc: 'Notes Mode' },
-                { keys: 'Space', desc: 'Clear cell' },
-                { keys: 'ESC', desc: 'Menu' }
+                { keys: '↑ ↓ ← →', desc: 'Navigate grid cells' },
+                { keys: '1 – 9', desc: 'Place number candidate' },
+                { keys: 'U', desc: 'Undo last move' },
+                { keys: 'N', desc: 'Toggle pencil notes mode' },
+                { keys: 'Space', desc: 'Clear active cell' },
+                { keys: 'ESC', desc: 'Return to DOS main menu' }
               ].map((control, index) => (
                 <div key={index} className="control-item">
-                  <span className="control-keys">{control.keys}</span>
-                  <span className="control-desc">{control.desc}</span>
+                  <span className="control-keys font-mono">{control.keys}</span>
+                  <span className="control-desc font-mono">{control.desc}</span>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* About Section */}
+        {/* About & Source Download Section */}
         <div className="about-section">
-          <h2 className="section-title">
-            <span className="gradient-text">💻</span> About This Project
-          </h2>
+          <h3 className="section-title font-heading">
+            <span className="column-dot gold-dot" /> Low-Level Systems Spec
+          </h3>
           
           <div className="stats-grid">
             <div className="stat-item">
-              <span className="stat-icon">⚙️</span>
-              <div className="stat-detail">
-                <span className="stat-label">Language</span>
-                <span className="stat-value">x86 Assembly</span>
+              <div className="stat-detail font-mono">
+                <span className="stat-label">LANGUAGE</span>
+                <span className="stat-value">x86 Assembly (16-bit)</span>
               </div>
             </div>
             <div className="stat-item">
-              <span className="stat-icon">📊</span>
-              <div className="stat-detail">
-                <span className="stat-label">Lines of Code</span>
-                <span className="stat-value">~2,748</span>
+              <div className="stat-detail font-mono">
+                <span className="stat-label">LINES OF CODE</span>
+                <span className="stat-value">~2,748 Assembly instructions</span>
               </div>
             </div>
             <div className="stat-item">
-              <span className="stat-icon">🖥️</span>
-              <div className="stat-detail">
-                <span className="stat-label">Platform</span>
-                <span className="stat-value">DOS / js-dos</span>
+              <div className="stat-detail font-mono">
+                <span className="stat-label">PLATFORM</span>
+                <span className="stat-value">MS-DOS / JS-DOS 7.0</span>
               </div>
             </div>
             <div className="stat-item">
-              <span className="stat-icon">🔧</span>
-              <div className="stat-detail">
-                <span className="stat-label">Key Features</span>
-                <span className="stat-value">Custom memory management, backtracking algorithm</span>
+              <div className="stat-detail font-mono">
+                <span className="stat-label">ALGORITHM</span>
+                <span className="stat-value">Recursive Backtracking Solver</span>
               </div>
             </div>
           </div>
@@ -183,252 +169,151 @@ function SudokuGame() {
           <div className="action-buttons">
             <a
               href="/suduko.asm"
-              className="btn btn-primary"
+              className="btn-asm-download font-mono"
               download="suduko.asm"
             >
               <FiDownload className="btn-icon" />
-              Download Assembly Source (.asm)
+              <span>Download Assembly Source (.asm)</span>
             </a>
             
-            <div className="resource-links">
-              <span className="resource-label">Resources:</span>
+            <div className="resource-links font-mono">
+              <span className="resource-label">REFERENCES:</span>
               <a href="https://js-dos.com/" target="_blank" rel="noopener noreferrer" className="resource-link">
-                js-dos <FiExternalLink className="link-icon" />
+                js-dos engine <FiExternalLink className="link-icon" />
               </a>
               <a href="https://www.nasm.us/" target="_blank" rel="noopener noreferrer" className="resource-link">
                 NASM <FiExternalLink className="link-icon" />
-              </a>
-              <a href="https://en.wikibooks.org/wiki/X86_Assembly" target="_blank" rel="noopener noreferrer" className="resource-link">
-                x86 Reference <FiExternalLink className="link-icon" />
               </a>
             </div>
           </div>
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .game-detail-container {
-          min-height: 100vh;
           width: 100%;
           position: relative;
-          background: #0a0a0a;
-          color: white;
-          overflow: hidden;
-          padding: 4rem 2rem;
+          background: #080a0f;
+          color: #f3f4f6;
+          padding: 3rem 1.5rem;
         }
 
-        /* Animated Background */
-        .background {
+        .game-grid-overlay {
           position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          z-index: 1;
-        }
-
-        .gradient-orb {
-          position: absolute;
-          border-radius: 50%;
-          filter: blur(80px);
-          opacity: 0.4;
-        }
-
-        .orb-1 {
-          width: 600px;
-          height: 600px;
-          background: radial-gradient(circle, #667eea 0%, transparent 70%);
-          top: -200px;
-          right: -200px;
-          animation: float 20s ease-in-out infinite;
-        }
-
-        .orb-2 {
-          width: 500px;
-          height: 500px;
-          background: radial-gradient(circle, #764ba2 0%, transparent 70%);
-          bottom: -150px;
-          left: -150px;
-          animation: float 15s ease-in-out infinite reverse;
-        }
-
-        .orb-3 {
-          width: 400px;
-          height: 400px;
-          background: radial-gradient(circle, #ff6b6b 0%, transparent 70%);
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          animation: float 18s ease-in-out infinite;
-        }
-
-        .grid-overlay {
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
+          inset: 0;
           background-image: 
-            linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            linear-gradient(rgba(212, 163, 89, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(212, 163, 89, 0.03) 1px, transparent 1px);
           background-size: 50px 50px;
-          z-index: 2;
-        }
-
-        /* Floating Elements */
-        .floating-elements {
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          z-index: 3;
           pointer-events: none;
         }
 
-        .floating-shape {
-          position: absolute;
-          border: 2px solid rgba(255, 255, 255, 0.1);
-          border-radius: 50%;
-        }
-
-        .shape-1 {
-          width: 300px;
-          height: 300px;
-          top: 15%;
-          left: 10%;
-          animation: floatShape 25s linear infinite;
-        }
-
-        .shape-2 {
-          width: 200px;
-          height: 200px;
-          bottom: 20%;
-          right: 15%;
-          border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-          animation: floatShape 20s linear infinite reverse;
-        }
-
-        .shape-3 {
-          width: 150px;
-          height: 150px;
-          top: 40%;
-          right: 25%;
-          border-radius: 50% 50% 30% 70% / 50% 30% 70% 50%;
-          animation: floatShape 15s linear infinite;
-        }
-
-        .code-snippet,
-        .code-snippet-2 {
-          position: absolute;
-          font-family: monospace;
-          font-size: 1rem;
-          padding: 0.5rem 1rem;
-          background: rgba(255, 255, 255, 0.1);
-          backdrop-filter: blur(5px);
-          border-radius: 8px;
-          color: rgba(255, 255, 255, 0.5);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .code-snippet {
-          top: 25%;
-          right: 20%;
-          animation: float 6s ease-in-out infinite;
-        }
-
-        .code-snippet-2 {
-          bottom: 30%;
-          left: 15%;
-          animation: float 7s ease-in-out infinite reverse;
-        }
-
-        /* Main Content */
-        .content {
+        .game-content {
           position: relative;
           z-index: 10;
-          max-width: 1200px;
+          max-width: 960px;
           margin: 0 auto;
+          display: flex;
+          flex-direction: column;
+          gap: 2.5rem;
         }
 
-        /* Game Header */
         .game-header {
-          margin-bottom: 3rem;
-        }
-
-        .header-top {
           text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.75rem;
         }
 
         .game-badge {
-          display: inline-flex;
+          font-size: 0.72rem;
+          letter-spacing: 0.2em;
+          color: #d4a359;
+          display: flex;
           align-items: center;
-          gap: 0.75rem;
-          background: rgba(255, 255, 255, 0.1);
-          backdrop-filter: blur(10px);
-          padding: 0.75rem 1.5rem;
-          border-radius: 50px;
-          margin-bottom: 1.5rem;
-          font-size: 0.95rem;
-          border: 1px solid rgba(255, 255, 255, 0.2);
+          gap: 0.6rem;
+          background: rgba(212, 163, 89, 0.08);
+          border: 1px solid rgba(212, 163, 89, 0.25);
+          padding: 0.35rem 0.9rem;
+          border-radius: 100px;
         }
 
-        .dot {
-          width: 8px;
-          height: 8px;
-          background: #4ade80;
+        .game-dot {
+          width: 6px;
+          height: 6px;
           border-radius: 50%;
-          animation: pulse 2s infinite;
+          background: #d4a359;
+          box-shadow: 0 0 8px #d4a359;
         }
 
         .game-title {
-          font-size: clamp(2.5rem, 5vw, 3.5rem);
+          font-size: clamp(2.2rem, 5vw, 3.5rem);
           font-weight: 800;
-          line-height: 1.2;
-          margin-bottom: 1rem;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 1rem;
-          flex-wrap: wrap;
+          color: #ffffff;
+          margin: 0;
+          line-height: 1.15;
+          letter-spacing: -0.03em;
         }
 
-        .gradient-text {
-          background: linear-gradient(135deg, #667eea, #764ba2, #ff6b6b);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-size: 200% 200%;
-          animation: gradientShift 8s ease infinite;
-        }
-
-        .title-badge {
-          font-size: 1rem;
-          padding: 0.5rem 1rem;
-          background: rgba(255, 255, 255, 0.1);
-          border-radius: 50px;
+        .game-title-accent {
+          color: #d4a359;
+          font-style: italic;
+          font-family: 'Playfair Display', Georgia, serif;
           font-weight: 500;
-          color: rgba(255, 255, 255, 0.9);
+        }
+
+        .game-subtitle {
+          font-size: 0.8rem;
+          letter-spacing: 0.1em;
+          color: rgba(156, 163, 175, 0.8);
+          margin: 0;
         }
 
         /* Game Section */
         .game-section {
-          margin-bottom: 3rem;
+          display: flex;
+          flex-direction: column;
+          gap: 1.5rem;
         }
 
-        .game-wrapper {
-          background: rgba(255, 255, 255, 0.05);
-          backdrop-filter: blur(10px);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 24px;
-          padding: 2rem;
-          margin-bottom: 2rem;
+        .game-frame-card {
+          background: rgba(14, 18, 27, 0.95);
+          border: 1px solid rgba(212, 163, 89, 0.25);
+          border-radius: 14px;
+          overflow: hidden;
+          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
         }
 
-        .game-frame {
+        .game-frame-topbar {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.75rem 1.25rem;
+          background: rgba(8, 10, 15, 0.9);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+          font-size: 0.7rem;
+          letter-spacing: 0.12em;
+          color: rgba(156, 163, 175, 0.8);
+        }
+
+        .topbar-dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+        }
+
+        .topbar-dot.red { background: #f43f5e; }
+        .topbar-dot.yellow { background: #d4a359; }
+        .topbar-dot.green { background: #10b981; }
+
+        .topbar-title {
+          margin-left: 0.5rem;
+        }
+
+        .game-frame-body {
           width: 100%;
           height: 480px;
-          border-radius: 12px;
-          overflow: hidden;
           background: #000;
         }
 
@@ -442,176 +327,161 @@ function SudokuGame() {
         /* Info Cards */
         .info-cards {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
           gap: 1rem;
         }
 
         .info-card {
-          background: rgba(255, 255, 255, 0.05);
-          backdrop-filter: blur(10px);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 16px;
-          padding: 1.5rem 1rem;
+          background: rgba(16, 21, 31, 0.75);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 10px;
+          padding: 1.1rem 1.25rem;
           display: flex;
           align-items: center;
           gap: 1rem;
-          transition: all 0.3s ease;
-        }
-
-        .info-card:hover {
-          transform: translateY(-5px);
-          border-color: rgba(255, 255, 255, 0.2);
-          background: rgba(255, 255, 255, 0.08);
         }
 
         .info-icon {
-          font-size: 2rem;
+          font-size: 1.1rem;
+          color: #d4a359;
+          font-weight: 700;
         }
 
         .info-content {
           display: flex;
           flex-direction: column;
+          gap: 0.2rem;
         }
 
         .info-label {
-          font-size: 0.85rem;
-          color: rgba(255, 255, 255, 0.6);
+          font-size: 0.62rem;
+          letter-spacing: 0.14em;
+          color: rgba(156, 163, 175, 0.7);
         }
 
         .info-value {
-          font-size: 1.25rem;
-          font-weight: 700;
-          color: white;
+          font-size: 0.95rem;
+          font-weight: 600;
+          color: #ffffff;
         }
 
-        /* Features Grid */
+        /* Features & Controls */
         .features-grid {
           display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 2rem;
-          margin-bottom: 3rem;
+          grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+          gap: 1.5rem;
         }
 
         .features-column,
-        .controls-column {
-          background: rgba(255, 255, 255, 0.05);
-          backdrop-filter: blur(10px);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 24px;
-          padding: 2rem;
+        .controls-column,
+        .about-section {
+          background: rgba(16, 21, 31, 0.75);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 14px;
+          padding: 1.75rem;
         }
 
-        .column-title {
-          font-size: 1.5rem;
+        .column-title,
+        .section-title {
+          font-size: 1.1rem;
           font-weight: 700;
-          margin-bottom: 1.5rem;
+          color: #ffffff;
+          margin-bottom: 1.25rem;
           display: flex;
           align-items: center;
-          gap: 0.5rem;
+          gap: 0.6rem;
         }
+
+        .column-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+        }
+
+        .gold-dot { background: #d4a359; box-shadow: 0 0 8px #d4a359; }
+        .cyan-dot { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
 
         .features-list {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
-          gap: 1rem;
+          gap: 0.75rem;
         }
 
         .feature-item {
           display: flex;
           align-items: center;
-          gap: 0.75rem;
-          color: rgba(255, 255, 255, 0.9);
-          font-size: 1rem;
+          gap: 0.5rem;
+          color: rgba(209, 213, 219, 0.85);
+          font-size: 0.78rem;
         }
 
         .feature-bullet {
-          color: #667eea;
-          font-size: 0.8rem;
+          color: #d4a359;
+          font-size: 0.7rem;
         }
 
         .controls-list {
           display: flex;
           flex-direction: column;
-          gap: 1rem;
+          gap: 0.65rem;
         }
 
         .control-item {
           display: flex;
           align-items: center;
           gap: 1rem;
-          padding: 0.75rem;
-          background: rgba(255, 255, 255, 0.03);
-          border-radius: 12px;
+          padding: 0.6rem 0.85rem;
+          background: rgba(8, 10, 15, 0.6);
+          border-radius: 6px;
           border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .control-keys {
-          background: rgba(255, 255, 255, 0.1);
-          padding: 0.35rem 0.75rem;
-          border-radius: 8px;
-          font-family: monospace;
-          font-weight: 600;
-          color: #667eea;
-          min-width: 100px;
+          background: rgba(212, 163, 89, 0.1);
+          border: 1px solid rgba(212, 163, 89, 0.25);
+          padding: 0.25rem 0.6rem;
+          border-radius: 4px;
+          font-size: 0.72rem;
+          color: #d4a359;
+          min-width: 90px;
           text-align: center;
         }
 
         .control-desc {
-          color: rgba(255, 255, 255, 0.8);
+          color: rgba(209, 213, 219, 0.8);
+          font-size: 0.78rem;
         }
 
-        /* About Section */
-        .about-section {
-          background: rgba(255, 255, 255, 0.05);
-          backdrop-filter: blur(10px);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 24px;
-          padding: 2rem;
-        }
-
-        .section-title {
-          font-size: 1.5rem;
-          font-weight: 700;
-          margin-bottom: 1.5rem;
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-        }
-
+        /* About Specs */
         .stats-grid {
           display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 1.5rem;
-          margin-bottom: 2rem;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 1rem;
+          margin-bottom: 1.75rem;
         }
 
         .stat-item {
-          display: flex;
-          align-items: center;
-          gap: 1rem;
-          padding: 1rem;
-          background: rgba(255, 255, 255, 0.03);
-          border-radius: 16px;
+          padding: 0.85rem 1rem;
+          background: rgba(8, 10, 15, 0.6);
+          border-radius: 8px;
           border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .stat-icon {
-          font-size: 1.5rem;
         }
 
         .stat-detail {
           display: flex;
           flex-direction: column;
+          gap: 0.2rem;
         }
 
         .stat-label {
-          font-size: 0.85rem;
-          color: rgba(255, 255, 255, 0.5);
+          font-size: 0.62rem;
+          letter-spacing: 0.14em;
+          color: rgba(156, 163, 175, 0.7);
         }
 
         .stat-value {
-          font-size: 1rem;
-          color: white;
+          font-size: 0.82rem;
+          color: #ffffff;
         }
 
         /* Action Buttons */
@@ -619,163 +489,68 @@ function SudokuGame() {
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 1.5rem;
-          margin-top: 2rem;
+          gap: 1.25rem;
+          padding-top: 1rem;
+          border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .btn {
-          padding: 1rem 2rem;
-          border-radius: 50px;
-          font-size: 1rem;
-          font-weight: 600;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          border: none;
-          outline: none;
+        .btn-asm-download {
+          background: #d4a359;
+          color: #080a0f;
+          padding: 0.75rem 1.6rem;
+          border-radius: 8px;
+          font-size: 0.78rem;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-decoration: none;
           display: inline-flex;
           align-items: center;
-          gap: 0.5rem;
-          text-decoration: none;
+          gap: 0.6rem;
+          transition: all 0.2s ease;
+          box-shadow: 0 4px 20px rgba(212, 163, 89, 0.25);
         }
 
-        .btn-primary {
-          background: white;
-          color: #0a0a0a;
-        }
-
-        .btn-primary:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 20px 30px -10px rgba(102, 126, 234, 0.5);
-        }
-
-        .btn-icon {
-          transition: transform 0.3s ease;
-        }
-
-        .btn-primary:hover .btn-icon {
-          transform: translateY(-2px);
+        .btn-asm-download:hover {
+          background: #e6b46a;
+          box-shadow: 0 6px 28px rgba(212, 163, 89, 0.4);
+          transform: translateY(-1px);
         }
 
         .resource-links {
           display: flex;
           align-items: center;
           gap: 1rem;
-          flex-wrap: wrap;
-          justify-content: center;
-        }
-
-        .resource-label {
-          color: rgba(255, 255, 255, 0.6);
-          font-size: 0.95rem;
+          font-size: 0.72rem;
+          color: rgba(156, 163, 175, 0.7);
         }
 
         .resource-link {
-          color: #667eea;
+          color: #38bdf8;
           text-decoration: none;
           display: inline-flex;
           align-items: center;
           gap: 0.25rem;
-          font-size: 0.95rem;
-          transition: color 0.3s ease;
         }
 
         .resource-link:hover {
-          color: #764ba2;
+          color: #60a5fa;
+          text-decoration: underline;
         }
 
-        .link-icon {
-          font-size: 0.9rem;
-        }
-
-        /* Animations */
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0) rotate(0deg);
+        @media (max-width: 640px) {
+          .game-frame-body {
+            height: 340px;
           }
-          50% {
-            transform: translateY(-30px) rotate(5deg);
-          }
-        }
-
-        @keyframes floatShape {
-          0% {
-            transform: rotate(0deg) translateY(0);
-          }
-          33% {
-            transform: rotate(120deg) translateY(-20px);
-          }
-          66% {
-            transform: rotate(240deg) translateY(20px);
-          }
-          100% {
-            transform: rotate(360deg) translateY(0);
-          }
-        }
-
-        @keyframes gradientShift {
-          0%, 100% {
-            background-position: 0% 50%;
-          }
-          50% {
-            background-position: 100% 50%;
-          }
-        }
-
-        @keyframes pulse {
-          0%, 100% {
-            opacity: 1;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 0.5;
-            transform: scale(0.8);
-          }
-        }
-
-        /* Responsive Design */
-        @media (max-width: 1024px) {
-          .info-cards {
-            grid-template-columns: repeat(2, 1fr);
-          }
-
-          .features-grid {
-            grid-template-columns: 1fr;
-          }
-
-          .stats-grid {
-            grid-template-columns: 1fr;
-          }
-        }
-
-        @media (max-width: 768px) {
-          .game-detail-container {
-            padding: 2rem 1rem;
-          }
-
-          .game-frame {
-            height: 350px;
-          }
-
-          .info-cards {
-            grid-template-columns: 1fr;
-          }
-
           .features-list {
             grid-template-columns: 1fr;
           }
-
-          .game-title {
-            font-size: 2rem;
-            flex-direction: column;
-            gap: 0.5rem;
-          }
-
-          .resource-links {
-            flex-direction: column;
-            align-items: flex-start;
-          }
         }
       `}</style>
+    </div>
+  );
+}
+
+export default SudokuGame;
     </div>
   );
 }

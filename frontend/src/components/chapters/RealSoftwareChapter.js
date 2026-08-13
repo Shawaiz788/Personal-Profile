@@ -403,6 +403,13 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
         </div>
       </section>
 
+      {/* === INTERACTIVE PLAYABLE SUDOKU GAME SHOWCASE === */}
+      <section className="rsw-sudoku-section">
+        <div className="rsw-sudoku-container">
+          <SudokuGame />
+        </div>
+      </section>
+
       {/* === REMAINING PROJECTS — vertical editorial layout === */}
       <section className="rsw-rest-section">
         <div className="rsw-rest-header">
@@ -466,30 +473,6 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* === INTERACTIVE PLAYABLE SUDOKU GAME SHOWCASE === */}
-      <section className="rsw-sudoku-section">
-        <div className="rsw-sudoku-container">
-          <div className="rsw-sudoku-header">
-            <div className="rsw-sudoku-tag font-mono">
-              <span className="rsw-sudoku-dot" />
-              PLAYABLE IN BROWSER &nbsp;//&nbsp; BROWSER EMULATOR
-            </div>
-
-            <h2 className="rsw-sudoku-title font-display">
-              Play My <span className="rsw-sudoku-accent">Sudoku Game.</span>
-            </h2>
-
-            <p className="rsw-sudoku-desc font-body">
-              Stop and test my custom C++ & x86 DOS emulator project right here in your browser with full controls!
-            </p>
-          </div>
-
-          <div className="rsw-sudoku-frame">
-            <SudokuGame />
-          </div>
         </div>
       </section>
 
