@@ -98,13 +98,14 @@ const BuilderChapter = () => {
           2.4
         )
         .to(airplaneRef.current, {
-          x: '95vw',
+          x: '125vw',
+          opacity: 0,
           ease: 'power1.in',
-          duration: 0.8
+          duration: 1.0
         }, 3.2)
         .fromTo(contrailRef.current,
           { width: 0, opacity: 0.7 },
-          { width: '90vw', opacity: 0, ease: 'power1.out', duration: 0.8 },
+          { width: '120vw', opacity: 0, ease: 'power1.out', duration: 1.0 },
           3.2
         )
 
@@ -178,70 +179,146 @@ const BuilderChapter = () => {
         {/* Centered Workbench Diagrams with Explanatory Text */}
         <div className="builder-diagrams-group">
           <div className="builder-diagrams-row">
-            {/* Hydraulic assembly */}
-            <div ref={hydraulicRef} className="hydraulic-assembly">
-              <div className="hyd-label font-mono">HYDRAULIC LIFT</div>
-              <svg viewBox="0 0 280 180" width="280" height="180" fill="none">
-                {/* Main cylinder */}
-                <rect className="hyd-part" x="110" y="20" width="60" height="100" rx="4"
-                  stroke="rgba(56,189,248,0.7)" strokeWidth="1.5" fill="rgba(56,189,248,0.04)" />
-                {/* Piston rod */}
-                <rect className="hyd-part" x="128" y="80" width="24" height="60" rx="2"
-                  stroke="rgba(212,163,89,0.8)" strokeWidth="1.5" fill="rgba(212,163,89,0.06)" />
-                {/* Left syringe */}
-                <path className="hyd-part"
-                  d="M40 80 L100 80 L100 95 L50 95 Z M40 80 L40 95 M30 87 L40 87"
-                  stroke="rgba(56,189,248,0.7)" strokeWidth="1.5" strokeLinecap="round" />
-                {/* Right syringe */}
-                <path className="hyd-part"
-                  d="M180 80 L240 80 L240 95 L190 95 Z M240 80 L240 95 M240 87 L250 87"
-                  stroke="rgba(56,189,248,0.7)" strokeWidth="1.5" strokeLinecap="round" />
-                {/* Connecting pipes */}
-                <path className="hyd-part"
-                  d="M100 87 L110 87 M170 87 L180 87"
-                  stroke="rgba(212,163,89,0.5)" strokeWidth="1.5" strokeDasharray="4 2" />
-                {/* Platform on top */}
-                <rect className="hyd-part" x="70" y="10" width="140" height="14" rx="3"
-                  stroke="rgba(212,163,89,0.6)" strokeWidth="1.5" fill="rgba(212,163,89,0.04)" />
-                {/* Labels */}
-                <text className="hyd-part" x="100" y="165" fill="rgba(212,163,89,0.6)"
-                  fontSize="9" fontFamily="monospace" letterSpacing="1">SYRINGE • PIPE • PRESSURE</text>
-              </svg>
+            {/* Hydraulic assembly card */}
+            <div ref={hydraulicRef} className="workbench-card hydraulic-assembly">
+              <div className="card-header font-mono">
+                <span className="card-dot gold-dot" />
+                <span className="card-title">HYDRAULIC LIFT</span>
+                <span className="card-badge font-mono">PASQUAL LOGIC</span>
+              </div>
+              <div className="card-canvas">
+                <svg viewBox="0 0 300 180" width="100%" height="180" fill="none">
+                  <defs>
+                    <linearGradient id="hyd-piston-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#d4a359" stopOpacity="0.9" />
+                      <stop offset="100%" stopColor="#d4a359" stopOpacity="0.3" />
+                    </linearGradient>
+                    <linearGradient id="hyd-fluid-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.4" />
+                      <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.1" />
+                    </linearGradient>
+                    <pattern id="card-grid" width="15" height="15" patternUnits="userSpaceOnUse">
+                      <path d="M 15 0 L 0 0 0 15" fill="none" stroke="rgba(255,255,255,0.02)" strokeWidth="1" />
+                    </pattern>
+                  </defs>
+
+                  {/* Canvas Grid */}
+                  <rect width="300" height="180" fill="url(#card-grid)" rx="6" />
+
+                  {/* Top Heavy Load Platform */}
+                  <rect className="hyd-part" x="50" y="16" width="200" height="12" rx="3"
+                    fill="rgba(212,163,89,0.12)" stroke="rgba(212,163,89,0.85)" strokeWidth="1.5" />
+                  <path className="hyd-part" d="M 55 22 L 245 22" stroke="rgba(212,163,89,0.4)" strokeWidth="1" strokeDasharray="3 3" />
+
+                  {/* Vertical Piston Shaft */}
+                  <rect className="hyd-part" x="142" y="28" width="16" height="60" rx="2"
+                    fill="url(#hyd-piston-grad)" stroke="#d4a359" strokeWidth="1.5" />
+
+                  {/* Main Cylinder Base */}
+                  <rect className="hyd-part" x="124" y="80" width="52" height="65" rx="5"
+                    fill="rgba(15, 23, 42, 0.8)" stroke="rgba(56,189,248,0.85)" strokeWidth="1.5" />
+                  <rect className="hyd-part" x="127" y="105" width="46" height="37" rx="3"
+                    fill="url(#hyd-fluid-grad)" stroke="rgba(56,189,248,0.4)" strokeWidth="1" />
+                  
+                  {/* Cylinder Seal Line */}
+                  <line className="hyd-part" x1="124" y1="95" x2="176" y2="95" stroke="rgba(212,163,89,0.7)" strokeWidth="2" />
+
+                  {/* Left Syringe Actuator */}
+                  <rect className="hyd-part" x="20" y="100" width="55" height="22" rx="3"
+                    fill="rgba(15, 23, 42, 0.8)" stroke="rgba(56,189,248,0.8)" strokeWidth="1.5" />
+                  <rect className="hyd-part" x="32" y="102" width="41" height="18" fill="url(#hyd-fluid-grad)" />
+                  <path className="hyd-part" d="M 5 111 L 20 111 M 5 104 L 5 118" stroke="#d4a359" strokeWidth="1.5" strokeLinecap="round" />
+                  <rect className="hyd-part" x="21" y="102" width="10" height="18" rx="1" fill="rgba(212,163,89,0.5)" />
+                  {/* Left Curved Tube */}
+                  <path className="hyd-part" d="M 75 111 C 95 111, 105 130, 124 130"
+                    stroke="#38bdf8" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+
+                  {/* Right Syringe Actuator */}
+                  <rect className="hyd-part" x="225" y="100" width="55" height="22" rx="3"
+                    fill="rgba(15, 23, 42, 0.8)" stroke="rgba(56,189,248,0.8)" strokeWidth="1.5" />
+                  <rect className="hyd-part" x="227" y="102" width="41" height="18" fill="url(#hyd-fluid-grad)" />
+                  <path className="hyd-part" d="M 280 111 L 295 111 M 295 104 L 295 118" stroke="#d4a359" strokeWidth="1.5" strokeLinecap="round" />
+                  <rect className="hyd-part" x="267" y="102" width="10" height="18" rx="1" fill="rgba(212,163,89,0.5)" />
+                  {/* Right Curved Tube */}
+                  <path className="hyd-part" d="M 225 111 C 205 111, 195 130, 176 130"
+                    stroke="#38bdf8" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+
+                  {/* Measurement Annotations */}
+                  <text className="hyd-part" x="150" y="162" fill="rgba(212,163,89,0.7)"
+                    fontSize="8.5" fontFamily="monospace" textAnchor="middle" letterSpacing="1.2">
+                    SYRINGE • TUBE • HYDRAULIC PRESSURE
+                  </text>
+                </svg>
+              </div>
             </div>
 
-            {/* Electrolysis diagram */}
-            <div ref={electrolysisRef} className="electrolysis-assembly">
-              <div className="elec-label font-mono">ELECTROLYSIS SETUP</div>
-              <svg viewBox="0 0 200 160" width="200" height="160" fill="none">
-                {/* Beaker */}
-                <path d="M40 30 L40 130 Q40 145 55 145 L145 145 Q160 145 160 130 L160 30 Z"
-                  stroke="rgba(56,189,248,0.6)" strokeWidth="1.5" fill="rgba(56,189,248,0.03)" />
-                {/* Water level */}
-                <path d="M40 90 Q100 85 160 90"
-                  stroke="rgba(56,189,248,0.4)" strokeWidth="1" strokeDasharray="4 3" />
-                {/* Left electrode */}
-                <rect x="75" y="20" width="6" height="80" rx="2"
-                  stroke="rgba(212,163,89,0.8)" strokeWidth="1.5" fill="rgba(212,163,89,0.1)" />
-                {/* Right electrode */}
-                <rect x="119" y="20" width="6" height="80" rx="2"
-                  stroke="rgba(56,189,248,0.8)" strokeWidth="1.5" fill="rgba(56,189,248,0.1)" />
-                {/* Bubbles */}
-                {[78, 82, 86].map((x, i) => (
-                  <circle key={i} className="elec-bubble" cx={x} cy={70 - i * 12} r="3"
-                    fill="rgba(212,163,89,0.4)" />
-                ))}
-                {[122, 126, 130].map((x, i) => (
-                  <circle key={i} className="elec-bubble" cx={x} cy={70 - i * 12} r="3"
-                    fill="rgba(56,189,248,0.4)" />
-                ))}
-                {/* Battery */}
-                <rect x="78" y="5" width="44" height="14" rx="2"
-                  stroke="rgba(212,163,89,0.6)" strokeWidth="1" fill="rgba(212,163,89,0.05)" />
-                <text x="85" y="15" fill="rgba(212,163,89,0.7)" fontSize="7" fontFamily="monospace">9V BATTERY</text>
-                {/* Labels */}
-                <text x="60" y="155" fill="rgba(107,114,128,0.7)" fontSize="8" fontFamily="monospace">–</text>
-                <text x="120" y="155" fill="rgba(107,114,128,0.7)" fontSize="8" fontFamily="monospace">+</text>
-              </svg>
+            {/* Electrolysis diagram card */}
+            <div ref={electrolysisRef} className="workbench-card electrolysis-assembly">
+              <div className="card-header font-mono">
+                <span className="card-dot cyan-dot" />
+                <span className="card-title">ELECTROLYSIS SETUP</span>
+                <span className="card-badge font-mono">H₂ + O₂ SPLIT</span>
+              </div>
+              <div className="card-canvas">
+                <svg viewBox="0 0 300 180" width="100%" height="180" fill="none">
+                  <defs>
+                    <linearGradient id="elec-water-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.25" />
+                      <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.06" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* Canvas Grid */}
+                  <rect width="300" height="180" fill="url(#card-grid)" rx="6" />
+
+                  {/* 9V Battery Top Block */}
+                  <rect x="125" y="8" width="50" height="22" rx="4"
+                    fill="rgba(15, 23, 42, 0.95)" stroke="rgba(212,163,89,0.85)" strokeWidth="1.5" />
+                  <rect x="135" y="4" width="8" height="4" rx="1" fill="#d4a359" />
+                  <rect x="157" y="4" width="8" height="4" rx="1" fill="#38bdf8" />
+                  <text x="150" y="23" fill="rgba(212,163,89,0.9)" fontSize="8" fontFamily="monospace" textAnchor="middle" fontWeight="bold">9V BATTERY</text>
+
+                  {/* Connecting Wires */}
+                  <path d="M 139 28 C 139 42, 108 34, 108 50" stroke="#d4a359" strokeWidth="1.8" fill="none" strokeDasharray="4 2" />
+                  <path d="M 161 28 C 161 42, 192 34, 192 50" stroke="#38bdf8" strokeWidth="1.8" fill="none" strokeDasharray="4 2" />
+
+                  {/* Glass Beaker */}
+                  <path d="M 70 42 L 70 142 Q 70 156 86 156 L 214 156 Q 230 156 230 142 L 230 42"
+                    stroke="rgba(56,189,248,0.7)" strokeWidth="1.8" fill="rgba(15, 23, 42, 0.7)" />
+                  <path d="M 64 42 L 236 42" stroke="rgba(56,189,248,0.8)" strokeWidth="2" strokeLinecap="round" />
+
+                  {/* Water Fill */}
+                  <path d="M 71 88 Q 150 84 229 88 L 229 142 Q 229 155 214 155 L 86 155 Q 71 155 71 142 Z"
+                    fill="url(#elec-water-grad)" />
+                  <path d="M 71 88 Q 150 84 229 88" stroke="rgba(56,189,248,0.5)" strokeWidth="1" strokeDasharray="4 3" fill="none" />
+
+                  {/* Cathode (Negative Electrode - Gold) */}
+                  <rect x="101" y="50" width="14" height="88" rx="3"
+                    fill="rgba(212,163,89,0.18)" stroke="#d4a359" strokeWidth="1.5" />
+                  <text x="108" y="148" fill="#d4a359" fontSize="8.5" fontFamily="monospace" textAnchor="middle" fontWeight="bold">– H₂</text>
+
+                  {/* Anode (Positive Electrode - Cyan) */}
+                  <rect x="185" y="50" width="14" height="88" rx="3"
+                    fill="rgba(56,189,248,0.18)" stroke="#38bdf8" strokeWidth="1.5" />
+                  <text x="192" y="148" fill="#38bdf8" fontSize="8.5" fontFamily="monospace" textAnchor="middle" fontWeight="bold">+ O₂</text>
+
+                  {/* Rising Gas Bubbles */}
+                  <circle className="elec-bubble" cx="104" cy="118" r="3" fill="rgba(212,163,89,0.7)" />
+                  <circle className="elec-bubble" cx="111" cy="104" r="4" fill="rgba(212,163,89,0.8)" />
+                  <circle className="elec-bubble" cx="106" cy="88" r="3.5" fill="rgba(212,163,89,0.6)" />
+                  <circle className="elec-bubble" cx="112" cy="74" r="4.5" fill="rgba(212,163,89,0.9)" />
+
+                  <circle className="elec-bubble" cx="188" cy="114" r="3" fill="rgba(56,189,248,0.7)" />
+                  <circle className="elec-bubble" cx="194" cy="98" r="4" fill="rgba(56,189,248,0.8)" />
+                  <circle className="elec-bubble" cx="189" cy="82" r="3.5" fill="rgba(56,189,248,0.9)" />
+
+                  {/* Subtext */}
+                  <text x="150" y="166" fill="rgba(212,163,89,0.7)"
+                    fontSize="8.5" fontFamily="monospace" textAnchor="middle" letterSpacing="1.2">
+                    WATER ELECTROLYSIS • CHEMICAL REACTION
+                  </text>
+                </svg>
+              </div>
             </div>
           </div>
 
@@ -343,17 +420,94 @@ const BuilderChapter = () => {
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          gap: 2.2rem;
-          width: max-content;
-          max-width: 90vw;
+          gap: 1.8rem;
+          width: 100%;
+          max-width: 900px;
           z-index: 10;
+          padding: 0 1rem;
         }
 
         .builder-diagrams-row {
           display: flex;
-          align-items: center;
+          align-items: stretch;
           justify-content: center;
-          gap: 4rem;
+          gap: 2rem;
+          width: 100%;
+        }
+
+        .workbench-card {
+          flex: 1;
+          min-width: 320px;
+          max-width: 420px;
+          background: rgba(13, 18, 30, 0.65);
+          backdrop-filter: blur(16px);
+          border: 1px solid rgba(212, 163, 89, 0.18);
+          border-radius: 12px;
+          padding: 1rem 1.25rem 1.25rem 1.25rem;
+          box-shadow:
+            0 12px 32px rgba(0, 0, 0, 0.5),
+            inset 0 1px 0 rgba(255, 255, 255, 0.05);
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+          transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .workbench-card:hover {
+          border-color: rgba(212, 163, 89, 0.35);
+          box-shadow:
+            0 16px 40px rgba(0, 0, 0, 0.6),
+            0 0 20px rgba(212, 163, 89, 0.08);
+        }
+
+        .card-header {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding-bottom: 0.65rem;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .card-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+        }
+
+        .gold-dot {
+          background: #d4a359;
+          box-shadow: 0 0 8px #d4a359;
+        }
+
+        .cyan-dot {
+          background: #38bdf8;
+          box-shadow: 0 0 8px #38bdf8;
+        }
+
+        .card-title {
+          font-size: 0.7rem;
+          font-weight: 700;
+          letter-spacing: 0.15em;
+          color: #f3f4f6;
+        }
+
+        .card-badge {
+          margin-left: auto;
+          font-size: 0.58rem;
+          letter-spacing: 0.1em;
+          color: rgba(212, 163, 89, 0.75);
+          background: rgba(212, 163, 89, 0.08);
+          border: 1px solid rgba(212, 163, 89, 0.2);
+          padding: 0.15rem 0.5rem;
+          border-radius: 4px;
+        }
+
+        .card-canvas {
+          width: 100%;
+          border-radius: 6px;
+          overflow: hidden;
+          background: rgba(8, 10, 15, 0.5);
+          border: 1px solid rgba(255, 255, 255, 0.03);
         }
 
         .builder-explanatory-block {
@@ -398,26 +552,7 @@ const BuilderChapter = () => {
         .hydraulic-assembly,
         .electrolysis-assembly {
           position: relative;
-          top: auto;
-          left: auto;
-          right: auto;
-          transform: none;
-          text-align: center;
           will-change: opacity, transform;
-        }
-
-        .hyd-label {
-          font-size: 0.62rem;
-          letter-spacing: 0.18em;
-          color: rgba(56, 189, 248, 0.6);
-          margin-bottom: 0.75rem;
-        }
-
-        .elec-label {
-          font-size: 0.62rem;
-          letter-spacing: 0.18em;
-          color: rgba(212, 163, 89, 0.6);
-          margin-bottom: 0.75rem;
         }
 
         .builder-closing {

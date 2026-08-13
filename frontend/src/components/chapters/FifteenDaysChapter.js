@@ -36,25 +36,25 @@ const FifteenDaysChapter = () => {
           scrollTrigger: {
             trigger: wrapperRef.current,
             start: 'top top',
-            end: '+=240%',
+            end: '+=180%',
             pin: sceneRef.current,
             scrub: 0.8,
             anticipatePin: 1,
             onUpdate: (self) => {
               // Drive day number from scroll progress
               const prog = self.progress;
-              if (prog < 0.68 && dayNumRef.current) {
-                const day = Math.max(1, Math.round(15 - prog / 0.68 * 14));
+              if (prog < 0.65 && dayNumRef.current) {
+                const day = Math.max(1, Math.round(15 - prog / 0.65 * 14));
                 dayNumRef.current.textContent = `DAY ${String(day).padStart(2, '0')}`;
               }
               // Drive video count
-              if (prog < 0.68 && videoCountRef.current) {
-                const vids = Math.round(prog / 0.68 * 150);
+              if (prog < 0.65 && videoCountRef.current) {
+                const vids = Math.round(prog / 0.65 * 150);
                 videoCountRef.current.textContent = vids;
               }
               // Drive progress bar
               if (progressFillRef.current) {
-                const pct = Math.min(100, Math.round(prog / 0.68 * 100));
+                const pct = Math.min(100, Math.round(prog / 0.65 * 100));
                 progressFillRef.current.style.width = `${pct}%`;
               }
             }
@@ -73,7 +73,7 @@ const FifteenDaysChapter = () => {
           0.1
         )
 
-        // 10–70%: formulas scatter around
+        // 10–65%: formulas scatter around
         .fromTo(formulasRef.current.children,
           { opacity: 0, scale: 0.5, x: (i) => (Math.random() - 0.5) * 80, y: (i) => (Math.random() - 0.5) * 60 },
           {
@@ -81,41 +81,49 @@ const FifteenDaysChapter = () => {
             scale: 1,
             x: 0,
             y: 0,
-            stagger: { amount: 1.5, from: 'random' },
+            stagger: { amount: 1.2, from: 'random' },
             ease: 'power2.out',
             duration: 0.3
           },
           0.2
         )
 
-        // 68–72%: STOP — everything clears violently
+        // 65–70%: STOP — everything clears
         .to([intensityRef.current, formulasRef.current, annotationRef.current], {
           opacity: 0,
           scale: 0.95,
           duration: 0.15,
           ease: 'power3.in'
-        }, 2.7)
+        }, 2.0)
 
-        // 72–82%: FAST name
+        // 70–85%: FAST name reveals
         .fromTo(fastNameRef.current,
           { opacity: 0, scale: 0.9 },
-          { opacity: 1, scale: 1, ease: 'power4.out', duration: 0.5 },
-          2.9
+          { opacity: 1, scale: 1, ease: 'power4.out', duration: 0.4 },
+          2.2
         )
 
-        // 82–100%: Shift FAST name up & bring GPA in cleanly below it
+        // 85–95%: Shift FAST name up & bring GPA in cleanly below it
         .to(fastNameRef.current, {
-          y: '-16vh',
+          y: '-12vh',
           scale: 0.95,
           opacity: 0.95,
           ease: 'power2.inOut',
-          duration: 0.6
-        }, 3.3)
+          duration: 0.5
+        }, 2.7)
         .fromTo(gpaRef.current,
           { opacity: 0, y: '5vh' },
-          { opacity: 1, y: '6vh', ease: 'power3.out', duration: 0.6 },
-          3.4
-        );
+          { opacity: 1, y: '2vh', ease: 'power3.out', duration: 0.5 },
+          2.8
+        )
+
+        // 95–100%: Fade out FAST name & GPA as user scrolls down into Chapter 7
+        .to([fastNameRef.current, gpaRef.current], {
+          opacity: 0,
+          y: '-10vh',
+          ease: 'power2.in',
+          duration: 0.6
+        }, 3.5);
       });
     };
 
@@ -262,7 +270,7 @@ const FifteenDaysChapter = () => {
 
         .fifteen-scroll-wrapper {
           position: relative;
-          height: 250vh;
+          height: 180vh;
           background: #080a0f;
         }
 

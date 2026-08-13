@@ -10,11 +10,45 @@ const BeforeCodeChapter = () => {
   return (
     <section className="before-code-chapter section-padding">
       <div className="container-editorial">
-        <div className="chapter-tag font-mono">CHAPTER 02 // EXPLORATION</div>
-        <h2 className="chapter-headline font-display">
-          Then I discovered computers could be <span className="editorial-accent-text">another workshop.</span>
+        <div
+          className="chapter-tag font-mono"
+          style={{
+            color: '#d4a359',
+            fontSize: '0.75rem',
+            letterSpacing: '0.18em',
+            marginBottom: '0.75rem',
+            display: 'block',
+            visibility: 'visible',
+            opacity: 1
+          }}
+        >
+          CHAPTER 02 // EXPLORATION
+        </div>
+        <h2
+          className="chapter-headline font-display"
+          style={{
+            color: '#f3f4f6',
+            fontSize: 'clamp(2rem, 4.5vw, 3.4rem)',
+            lineHeight: 1.25,
+            marginBottom: '1rem',
+            display: 'block',
+            visibility: 'visible',
+            opacity: 1
+          }}
+        >
+          Then I discovered computers could be&nbsp;
+          <span
+            className="editorial-accent-text"
+            style={{
+              color: '#d4a359',
+              fontStyle: 'italic',
+              fontFamily: "'Playfair Display', Georgia, serif"
+            }}
+          >
+            another workshop.
+          </span>
         </h2>
-        <p className="chapter-sub-text font-body">
+        <p className="chapter-sub-text font-body" style={{ color: 'rgba(209, 213, 219, 0.85)' }}>
           Early in university, I experimented across different domains of computer science, looking for the right fit.
         </p>
 
@@ -41,53 +75,66 @@ const BeforeCodeChapter = () => {
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .before-code-chapter {
-          padding-top: var(--section-padding-y);
-          padding-bottom: var(--section-padding-y);
-          background: var(--bg-dark);
+          padding: 5rem 1.5rem;
+          background: #080a0f;
+        }
+
+        .container-editorial {
+          max-width: 900px;
+          margin: 0 auto;
         }
 
         .chapter-tag {
-          color: var(--accent-gold);
-          font-size: var(--font-size-caption);
-          letter-spacing: 0.16em;
-          margin-bottom: var(--space-2);
+          color: #d4a359;
+          font-size: 0.72rem;
+          letter-spacing: 0.18em;
+          margin-bottom: 0.75rem;
         }
 
         .chapter-headline {
-          font-size: var(--font-size-title-1);
-          line-height: var(--line-height-heading);
-          margin-bottom: var(--space-4);
+          font-size: clamp(2rem, 4.5vw, 3.4rem);
+          line-height: 1.2;
+          color: #f3f4f6;
+          margin-bottom: 1rem;
+        }
+
+        .editorial-accent-text {
+          color: #d4a359;
+          font-style: italic;
+          font-family: 'Playfair Display', Georgia, serif;
         }
 
         .chapter-sub-text {
-          color: var(--text-muted);
-          font-size: var(--font-size-body);
-          max-width: var(--max-width-narrow);
-          margin-bottom: var(--space-10);
+          color: rgba(209, 213, 219, 0.8);
+          font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+          max-width: 680px;
+          margin-bottom: 2.5rem;
+          line-height: 1.6;
         }
 
         .exploration-sequence {
           display: flex;
           flex-direction: column;
-          gap: var(--space-4);
+          gap: 1.25rem;
         }
 
         .step-label {
           font-size: 0.72rem;
-          color: var(--text-dim);
+          color: rgba(156, 163, 175, 0.7);
           letter-spacing: 0.12em;
         }
 
         .step-desc {
-          color: var(--text-muted);
+          color: rgba(156, 163, 175, 0.85);
           font-size: 0.925rem;
-          margin-top: var(--space-1);
+          margin-top: 0.35rem;
+          line-height: 1.5;
         }
 
         .active-step {
-          border-color: var(--border-accent);
+          border-color: rgba(212, 163, 89, 0.4);
           background: rgba(212, 163, 89, 0.05);
         }
 

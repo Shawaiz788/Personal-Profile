@@ -320,6 +320,27 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
 
           {/* Horizontal track */}
           <div ref={trackRef} className="rsw-track">
+            {/* === CHAPTER 08 DEDICATED TITLE CARD === */}
+            <div className="rsw-card rsw-title-card">
+              <div className="ch08-card-content">
+                <div className="ch08-tag font-mono">
+                  <span className="ch08-dot" />
+                  CHAPTER 08 &nbsp;//&nbsp; REAL SOFTWARE
+                </div>
+                <h2 className="ch08-headline font-display">
+                  Real Software.<br />
+                  <span className="ch08-accent-text">Production Showcase.</span>
+                </h2>
+                <p className="ch08-desc font-body">
+                  Full-scale mobile applications built for real users — featuring gig-economy service marketplaces, native audio streaming players, Smart TV TVOS monorepos, and custom camera platforms.
+                </p>
+                <div className="ch08-cue font-mono">
+                  <span>SWIPE / SCROLL TO EXPLORE</span>
+                  <span className="ch08-arrow">→</span>
+                </div>
+              </div>
+            </div>
+
             {flagshipProjects.map((proj, i) => (
               <div key={proj.id} className="rsw-card" style={{ '--card-accent': proj.accent }}>
                 {/* Card number */}
@@ -527,6 +548,85 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
           position: relative;
           overflow: hidden;
           transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .rsw-title-card {
+          background: rgba(12, 17, 28, 0.96);
+          border: 1px solid rgba(56, 189, 248, 0.25);
+          box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .ch08-card-content {
+          display: flex;
+          flex-direction: column;
+          gap: 1.25rem;
+          max-width: 620px;
+        }
+
+        .ch08-tag {
+          color: #38bdf8;
+          font-size: 0.75rem;
+          letter-spacing: 0.22em;
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+          background: rgba(56, 189, 248, 0.08);
+          border: 1px solid rgba(56, 189, 248, 0.25);
+          padding: 0.4rem 1rem;
+          border-radius: 100px;
+          width: fit-content;
+        }
+
+        .ch08-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #38bdf8;
+          box-shadow: 0 0 10px #38bdf8;
+        }
+
+        .ch08-headline {
+          font-size: clamp(2.4rem, 5vw, 3.8rem);
+          line-height: 1.15;
+          color: #ffffff;
+          margin: 0;
+          font-weight: 800;
+          letter-spacing: -0.03em;
+        }
+
+        .ch08-accent-text {
+          color: #38bdf8;
+          font-style: italic;
+          font-family: 'Playfair Display', Georgia, serif;
+          font-weight: 500;
+        }
+
+        .ch08-desc {
+          color: rgba(209, 213, 219, 0.85);
+          font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+          line-height: 1.65;
+          margin: 0;
+        }
+
+        .ch08-cue {
+          margin-top: 0.5rem;
+          font-size: 0.72rem;
+          letter-spacing: 0.18em;
+          color: #d4a359;
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+          font-weight: 600;
+        }
+
+        .ch08-arrow {
+          font-size: 1.1rem;
+          animation: arrowPulse 1.8s infinite ease-in-out;
+        }
+
+        @keyframes arrowPulse {
+          0%, 100% { transform: translateX(0); opacity: 0.6; }
+          50% { transform: translateX(6px); opacity: 1; }
         }
 
         .rsw-card::before {

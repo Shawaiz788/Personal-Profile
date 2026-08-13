@@ -335,6 +335,7 @@ const HeroChapter = () => {
           position: absolute;
           top: 0;
           left: 0;
+          opacity: 0; /* Hidden initially */
           will-change: transform, opacity;
           filter: drop-shadow(0 0 16px rgba(212, 163, 89, 0.7));
         }
