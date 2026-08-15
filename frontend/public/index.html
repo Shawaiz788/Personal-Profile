@@ -1,37 +1,251 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" prefix="og: https://ogp.me/ns# profile: https://ogp.me/ns/profile#">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#080a0f" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Search Engine Indexing & Title -->
+    <title>Shawaiz Ali Rehman | Mobile &amp; Software Engineer Portfolio</title>
     <meta
       name="description"
-      content="Shawaiz Ali Rehman — Mobile & Software Engineer based in Lahore, Pakistan. Specializing in React Native, Android Java, AI healthcare transformers, and low-level systems."
+      content="Official portfolio of Shawaiz Ali Rehman — Mobile &amp; Software Engineer specializing in React Native, Android Java, AI healthcare transformers, and low-level software engineering."
     />
-    <meta name="keywords" content="Shawaiz Ali Rehman, Mobile Engineer, React Native, Android Java, FAST-NUCES, Software Engineer, Portfolio" />
+    <meta
+      name="keywords"
+      content="Shawaiz Ali Rehman, Shawaiz Ali, Mobile Engineer, React Native, Android Java, FAST-NUCES, Software Engineer, Portfolio, Full Stack Developer, Lahore Pakistan, Systems Programmer"
+    />
     <meta name="author" content="Shawaiz Ali Rehman" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="https://shawaiz-portfolio.vercel.app/" />
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <!-- Geo / Location Tags -->
+    <meta name="geo.region" content="PK-PB" />
+    <meta name="geo.placename" content="Lahore" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+
+    <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Shawaiz Ali Rehman Portfolio" />
+    <meta property="og:title" content="Shawaiz Ali Rehman | Mobile &amp; Software Engineer" />
     <meta
       property="og:description"
       content="Explore mobile applications (React Native, Android Java), AI systems, and software engineering projects by Shawaiz Ali Rehman."
     />
+    <meta property="og:url" content="https://shawaiz-portfolio.vercel.app/" />
     <meta property="og:image" content="https://github.com/Shawaiz788/Personal-Profile/raw/main/preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shawaiz Ali Rehman — Mobile &amp; Software Engineer Portfolio" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="profile:first_name" content="Shawaiz" />
+    <meta property="profile:last_name" content="Ali Rehman" />
+    <meta property="profile:username" content="Shawaiz788" />
 
-    <!-- Twitter Cards -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content="Shawaiz Ali Rehman | Mobile & Software Engineer" />
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shawaiz Ali Rehman | Mobile &amp; Software Engineer" />
     <meta
-      property="twitter:description"
-      content="Computer Science student at FAST-NUCES (GPA 3.89) specializing in Mobile App Development (React Native & Android Java)."
+      name="twitter:description"
+      content="Computer Science student at FAST-NUCES (GPA 3.89) specializing in Mobile App Development (React Native &amp; Android Java) and software engineering."
     />
+    <meta name="twitter:image" content="https://github.com/Shawaiz788/Personal-Profile/raw/main/preview.png" />
+    <meta name="twitter:image:alt" content="Shawaiz Ali Rehman Portfolio Preview" />
+    <meta name="twitter:creator" content="@Shawaiz788" />
+    <meta name="twitter:site" content="@Shawaiz788" />
 
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <!-- Performance & Preconnects -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+
+    <!-- Icons & Manifest -->
+    <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
+    <link rel="alternate icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/favicon.svg" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <!-- PWA & Mobile Web App Directives -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Shawaiz Portfolio" />
+    <meta name="application-name" content="Shawaiz Ali Rehman Portfolio" />
+
+    <!-- Structured Data / JSON-LD: Profile & Author Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://shawaiz-portfolio.vercel.app/#person",
+          "name": "Shawaiz Ali Rehman",
+          "givenName": "Shawaiz",
+          "familyName": "Ali Rehman",
+          "jobTitle": "Mobile & Software Engineer",
+          "description": "Mobile and Software Engineer specializing in React Native, Android Java, AI healthcare transformers, and low-level software systems.",
+          "url": "https://shawaiz-portfolio.vercel.app/",
+          "email": "shawaizali788@gmail.com",
+          "image": "https://github.com/Shawaiz788/Personal-Profile/raw/main/preview.png",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Lahore",
+            "addressRegion": "Punjab",
+            "addressCountry": "PK"
+          },
+          "alumniOf": {
+            "@type": "EducationalOrganization",
+            "name": "National University of Computer and Emerging Sciences (FAST-NUCES)",
+            "url": "https://nu.edu.pk/"
+          },
+          "sameAs": [
+            "https://github.com/Shawaiz788",
+            "https://www.linkedin.com/in/shawaiz-ali-rehman-52227427b/"
+          ],
+          "knowsAbout": [
+            "React Native",
+            "Android Java",
+            "Mobile App Development",
+            "Expo SDK",
+            "JavaScript",
+            "TypeScript",
+            "Python",
+            "BERT Transformers",
+            "C++",
+            "x86 Assembly",
+            "TanStack Query",
+            "Full Stack Development",
+            "REST APIs"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://shawaiz-portfolio.vercel.app/#website",
+          "url": "https://shawaiz-portfolio.vercel.app/",
+          "name": "Shawaiz Ali Rehman Portfolio",
+          "description": "Interactive developer portfolio showcasing mobile applications, AI models, and software engineering projects by Shawaiz Ali Rehman.",
+          "publisher": {
+            "@id": "https://shawaiz-portfolio.vercel.app/#person"
+          },
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://shawaiz-portfolio.vercel.app/#webpage",
+          "url": "https://shawaiz-portfolio.vercel.app/",
+          "name": "Shawaiz Ali Rehman | Mobile & Software Engineer",
+          "isPartOf": {
+            "@id": "https://shawaiz-portfolio.vercel.app/#website"
+          },
+          "mainEntity": {
+            "@id": "https://shawaiz-portfolio.vercel.app/#person"
+          },
+          "description": "Personal engineering showcase and case studies of mobile, web, AI, and systems projects by Shawaiz Ali Rehman."
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://shawaiz-portfolio.vercel.app/#projects",
+          "name": "Featured Software Engineering Projects",
+          "description": "Selected open-source and proprietary software projects developed by Shawaiz Ali Rehman",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "KaamKarwao",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "iOS, Android",
+                "description": "Mobile service booking marketplace featuring 17 admin modules, real-time worker bidding radar, and Leaflet location engine.",
+                "url": "https://github.com/Shawaiz788/KaamKarwao",
+                "author": {
+                  "@id": "https://shawaiz-portfolio.vercel.app/#person"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Android Music Streaming App",
+                "applicationCategory": "MultimediaApplication",
+                "operatingSystem": "Android",
+                "description": "Native Android music streaming player with Shazam AudD song recognition, ExoPlayer audio management, and offline SQLite caching.",
+                "url": "https://github.com/Shawaiz788/android-music-streaming-starter",
+                "author": {
+                  "@id": "https://shawaiz-portfolio.vercel.app/#person"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "React Native Camera App",
+                "applicationCategory": "MultimediaApplication",
+                "operatingSystem": "iOS, Android",
+                "description": "High-performance camera application with curved radial zoom/exposure controls and gallery sync via VisionCamera v4.",
+                "url": "https://github.com/Shawaiz788/ReactNative-Camera-App",
+                "author": {
+                  "@id": "https://shawaiz-portfolio.vercel.app/#person"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Neem-Bert-Hakeem",
+                "applicationCategory": "HealthcareApplication",
+                "operatingSystem": "Cross-platform",
+                "description": "Fine-tuned BERT natural language healthcare QA and symptom evaluation assistant using PyTorch and HuggingFace Transformers.",
+                "url": "https://github.com/Shawaiz788/Neem-Bert-Hakeem",
+                "author": {
+                  "@id": "https://shawaiz-portfolio.vercel.app/#person"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Sudoku Game (x86 Assembly)",
+                "applicationCategory": "GameApplication",
+                "operatingSystem": "Web / DOS",
+                "description": "Playable Sudoku puzzle game powered by a low-level x86 Assembly solver engine running in-browser via js-dos.",
+                "url": "https://shawaiz-portfolio.vercel.app/sudoku-player.html",
+                "author": {
+                  "@id": "https://shawaiz-portfolio.vercel.app/#person"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      <div style="background:#080a0f;color:#e2e8f0;font-family:sans-serif;padding:30px;text-align:center;min-height:100vh;">
+        <h1 style="color:#d4a359;">Shawaiz Ali Rehman</h1>
+        <p style="font-size:18px;margin:16px 0;">Mobile &amp; Software Engineer — Specializing in React Native, Android Java, AI Healthcare Models, and Systems Programming.</p>
+        <p>Please enable JavaScript to experience the full interactive story, video demos, and playable games.</p>
+        <div style="margin-top:24px;">
+          <a href="/resume.pdf" style="color:#d4a359;text-decoration:underline;margin-right:20px;">Download Resume</a>
+          <a href="https://github.com/Shawaiz788" style="color:#60a5fa;text-decoration:underline;margin-right:20px;">GitHub Profile</a>
+          <a href="https://www.linkedin.com/in/shawaiz-ali-rehman-52227427b/" style="color:#60a5fa;text-decoration:underline;">LinkedIn Profile</a>
+        </div>
+      </div>
+    </noscript>
     <div id="root"></div>
   </body>
 </html>

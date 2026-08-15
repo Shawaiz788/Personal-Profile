@@ -266,8 +266,10 @@ const PersonalChapters = () => {
               <div className="kumrat-portrait-photo-wrapper">
                 <img
                   src="/assets/astro.png"
-                  alt="Kumrat Valley Astrophotography - Shawaiz Ali"
+                  alt="Kumrat Valley Astrophotography and Night Sky observation by Shawaiz Ali Rehman"
                   className="kumrat-portrait-photo"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
 

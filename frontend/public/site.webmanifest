@@ -1,0 +1,17 @@
+{
+  "name": "Shawaiz Ali Rehman | Mobile & Software Engineer",
+  "short_name": "Shawaiz Ali",
+  "description": "Mobile and Software Engineer specializing in React Native, Android Java, AI healthcare transformers, and low-level software engineering.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080a0f",
+  "theme_color": "#080a0f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "64x64 128x128 256x256 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# robots.txt for Shawaiz Ali Rehman's Portfolio
+# Allow all search engine crawlers
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Host & Sitemap location
+Sitemap: https://shawaiz-portfolio.vercel.app/sitemap.xml
