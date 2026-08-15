@@ -6,4 +6,4 @@ Allow: /
 Disallow: /api/
 
 # Host & Sitemap location
-Sitemap: https://shawaiz-portfolio.vercel.app/sitemap.xml
+Sitemap: https://shawaizalirehman.vercel.app/sitemap.xml

@@ -7,7 +7,7 @@
   
   <!-- Main Portfolio Experience -->
   <url>
-    <loc>https://shawaiz-portfolio.vercel.app/</loc>
+    <loc>https://shawaizalirehman.vercel.app/</loc>
     <lastmod>2026-08-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
@@ -15,7 +15,7 @@
 
   <!-- Downloadable Resume Asset -->
   <url>
-    <loc>https://shawaiz-portfolio.vercel.app/resume.pdf</loc>
+    <loc>https://shawaizalirehman.vercel.app/resume.pdf</loc>
     <lastmod>2026-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
@@ -23,7 +23,7 @@
 
   <!-- Playable Low-Level x86 Assembly Sudoku Project -->
   <url>
-    <loc>https://shawaiz-portfolio.vercel.app/sudoku-player.html</loc>
+    <loc>https://shawaizalirehman.vercel.app/sudoku-player.html</loc>
     <lastmod>2026-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
@@ -31,7 +31,7 @@
 
   <!-- Playable C++ Bingo Game Project -->
   <url>
-    <loc>https://shawaiz-portfolio.vercel.app/bingo-emulator.html</loc>
+    <loc>https://shawaizalirehman.vercel.app/bingo-emulator.html</loc>
     <lastmod>2026-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
