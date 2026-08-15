@@ -988,120 +988,188 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
         }
 
         @media (max-width: 768px) {
+          .rsw-annotation {
+            top: calc(56px + 12px);
+            left: 5vw;
+            font-size: 0.62rem;
+            letter-spacing: 0.16em;
+          }
+
+          .rsw-chapter-label {
+            top: calc(56px + 12px);
+            right: 5vw;
+            font-size: 0.72rem;
+          }
+
+          .rsw-track {
+            padding: 0 15vw 0 6vw;
+          }
+
+          /* Compact, beautifully proportioned project cards for mobile screen */
           .rsw-card {
             flex-direction: column;
-            width: min(88vw, 480px);
+            width: min(88vw, 360px);
             height: auto;
-            min-height: 70vh;
-            padding: 1.75rem;
-            gap: 1.5rem;
-          }
-          .rsw-card-visual { margin: 0 auto; }
-          .rsw-horiz-wrapper { height: 400vh; }
-          .rsw-rest-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 480px) {
-          /* Horizontal pinned scroll → vertical scroll on mobile */
-          .rsw-horiz-wrapper {
-            height: auto !important;
-            min-height: unset;
-          }
-
-          .rsw-sticky-scene {
-            position: relative !important;
-            height: auto !important;
-            overflow: visible !important;
-          }
-
-          .rsw-horiz-track {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 2rem !important;
-            transform: none !important;
-            width: 100% !important;
-            padding: 2rem 1rem 3rem !important;
-            overflow: visible !important;
-          }
-
-          /* Full-width cards on mobile */
-          .rsw-card {
-            width: 92vw !important;
-            min-width: unset !important;
-            height: auto !important;
-            min-height: unset !important;
-            flex-direction: column;
-            padding: 1.5rem;
-            gap: 1.5rem;
-            border-radius: 16px;
-          }
-
-          .rsw-card-visual {
-            width: 100%;
-            margin: 0;
-          }
-
-          .rsw-card-visual img,
-          .rsw-card-visual video {
-            width: 100%;
-            height: auto;
-            border-radius: 10px;
-          }
-
-          /* Card text fills width */
-          .rsw-card-body {
-            width: 100%;
-          }
-
-          .rsw-card-title {
-            font-size: clamp(1.3rem, 6vw, 1.8rem);
-          }
-
-          .rsw-card-desc {
-            font-size: 0.88rem;
-            line-height: 1.65;
-          }
-
-          /* Tech tags wrap naturally */
-          .rsw-card-tags {
-            flex-wrap: wrap;
-            gap: 0.4rem;
-          }
-
-          /* Demo / View buttons — full-width, 52px tap target */
-          .rsw-card-btn,
-          .rsw-rest-btn {
-            width: 100%;
-            min-height: 52px;
-            padding: 0.9rem 1rem;
-            font-size: 0.8rem;
+            min-height: auto;
+            max-height: calc(100vh - 150px);
+            padding: 1.1rem 1.25rem;
+            gap: 0.45rem;
+            margin-right: 4vw;
+            border-radius: 14px;
             justify-content: center;
           }
 
-          /* Rest of projects — single column on mobile */
+          .rsw-card-num {
+            top: 0.75rem;
+            right: 1rem;
+            font-size: 0.56rem;
+          }
+
+          .rsw-card-visual {
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+          }
+
+          .proj-svg {
+            height: 75px !important;
+            width: auto !important;
+            max-width: 140px;
+          }
+
+          .rsw-card-content {
+            gap: 0.35rem;
+            justify-content: flex-start;
+          }
+
+          .rsw-card-tagline {
+            font-size: 0.54rem;
+            letter-spacing: 0.1em;
+          }
+
+          .rsw-card-title {
+            font-size: clamp(1.05rem, 4.5vw, 1.3rem);
+            line-height: 1.15;
+            margin: 0;
+          }
+
+          .rsw-card-desc {
+            font-size: 0.74rem;
+            line-height: 1.38;
+            margin-bottom: 0.1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+          }
+
+          .rsw-card-highlights {
+            gap: 0.2rem;
+            margin-bottom: 0.1rem;
+          }
+
+          /* Show top 2 highlights on mobile to keep card height compact */
+          .rsw-card-highlights .rsw-highlight:nth-child(n+3) {
+            display: none;
+          }
+
+          .rsw-highlight {
+            font-size: 0.6rem;
+            line-height: 1.3;
+          }
+
+          .rsw-highlight-dot {
+            width: 4px;
+            height: 4px;
+            margin-top: 0.25rem;
+          }
+
+          .rsw-card-tech {
+            gap: 0.25rem;
+            margin-bottom: 0.25rem;
+          }
+
+          .rsw-tech-pill {
+            font-size: 0.52rem;
+            padding: 0.15rem 0.4rem;
+          }
+
+          .rsw-card-actions {
+            gap: 0.5rem;
+            margin-top: 0.2rem;
+          }
+
+          .rsw-btn-demo,
+          .rsw-btn-repo {
+            padding: 0.35rem 0.75rem;
+            font-size: 0.68rem;
+          }
+
+          /* Dedicated title card styling on mobile */
+          .rsw-title-card {
+            padding: 1.25rem 1.25rem;
+          }
+
+          .ch08-card-content {
+            gap: 0.75rem;
+          }
+
+          .ch08-tag {
+            font-size: 0.62rem;
+            padding: 0.25rem 0.65rem;
+          }
+
+          .ch08-headline {
+            font-size: clamp(1.45rem, 6vw, 2rem);
+            line-height: 1.15;
+          }
+
+          .ch08-desc {
+            font-size: 0.76rem;
+            line-height: 1.45;
+          }
+
+          .ch08-cue {
+            font-size: 0.6rem;
+            letter-spacing: 0.12em;
+          }
+
+          .rsw-scroll-indicator {
+            bottom: calc(64px + 8px);
+            font-size: 0.55rem;
+            letter-spacing: 0.16em;
+          }
+
+          /* Rest of projects grid on mobile */
+          .rsw-rest-section {
+            padding: 3rem 1rem 4rem 1rem;
+          }
+
           .rsw-rest-grid {
             grid-template-columns: 1fr;
             gap: 1.25rem;
-            padding: 0 1rem;
           }
 
           .rsw-rest-card {
             padding: 1.25rem;
           }
 
-          /* Section headline */
-          .rsw-section-headline {
-            font-size: clamp(1.8rem, 9vw, 2.8rem);
-            white-space: normal;
-            text-align: center;
-            padding: 0 1rem;
+          .rsw-rest-controls {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.75rem;
           }
 
-          /* Hide horizontal scroll indicators — layout is vertical on mobile */
-          .rsw-scroll-indicator,
-          .rsw-pagination,
-          .rsw-progress-line {
-            display: none !important;
+          .rsw-search {
+            width: 100%;
+          }
+
+          .rsw-sudoku-section {
+            padding: 3.5rem 1rem;
+          }
+
+          .rsw-sudoku-title {
+            font-size: clamp(1.6rem, 7vw, 2.4rem);
           }
         }
 

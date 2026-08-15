@@ -602,27 +602,18 @@ const BuilderChapter = () => {
           will-change: opacity, transform, letter-spacing;
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 768px) {
           .builder-scroll-wrapper {
-            height: 360vh;
+            height: 300vh;
           }
 
-          /* Quote — full width, readable */
-          .builder-quote {
-            font-size: clamp(1.3rem, 6vw, 1.8rem);
-            width: 88vw;
-            text-align: center;
-            line-height: 1.45;
-            padding: 0 1rem;
+          .builder-annotation {
+            top: calc(56px + 12px);
+            left: 5vw;
+            font-size: 0.62rem;
+            letter-spacing: 0.16em;
           }
 
-          .builder-meta {
-            text-align: center;
-            font-size: 0.6rem;
-            letter-spacing: 0.18em;
-          }
-
-          /* Hide airplane container on mobile — prevents horizontal overflow edge artifacts */
           .airplane-container {
             display: none !important;
           }
@@ -633,43 +624,95 @@ const BuilderChapter = () => {
             max-width: 100vw;
           }
 
-          /* Diagrams — stacked vertically, centered */
+          /* Diagrams — perfectly proportioned for mobile viewport */
           .builder-diagrams-group {
+            position: absolute;
+            left: 50% !important;
+            top: calc(50% + 14px) !important;
+            transform: translate(-50%, -50%) !important;
             flex-direction: column !important;
-            gap: 2.5rem;
+            gap: 0.65rem !important;
             align-items: center;
-            width: 100vw;
-            left: 0 !important;
-            top: 50% !important;
-            transform: translateY(-50%) !important;
+            width: 92vw;
+            max-width: 380px;
+            padding: 0;
           }
 
           .builder-diagrams-row {
             flex-direction: column;
-            gap: 2.5rem;
-            align-items: center;
+            gap: 0.55rem;
+            width: 100%;
           }
 
-          .hydraulic-assembly,
-          .electrolysis-assembly {
-            position: static !important;
-            transform: scale(0.85) !important;
-            left: auto !important;
-            right: auto !important;
-            top: auto !important;
+          .workbench-card {
+            min-width: unset;
+            max-width: 100%;
+            width: 100%;
+            padding: 0.55rem 0.75rem 0.65rem;
+            gap: 0.35rem;
+            border-radius: 10px;
+            transform: none !important;
           }
 
-          /* Explanatory text — full width */
+          .card-header {
+            padding-bottom: 0.3rem;
+          }
+
+          .card-title {
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+          }
+
+          .card-badge {
+            font-size: 0.52rem;
+            padding: 0.1rem 0.4rem;
+          }
+
+          .card-canvas svg {
+            height: 95px !important;
+          }
+
+          /* Explanatory text — compact & readable */
           .builder-explanatory-block {
-            width: 88vw;
-            max-width: none;
-            padding: 0 1rem;
+            width: 90vw;
+            max-width: 380px;
+            padding: 0;
             text-align: center;
+            gap: 0.4rem;
+          }
+
+          .builder-tag {
+            font-size: 0.56rem;
+            letter-spacing: 0.14em;
+            padding: 0.25rem 0.65rem;
           }
 
           .builder-desc {
-            font-size: 0.82rem;
-            line-height: 1.65;
+            font-size: 0.76rem;
+            line-height: 1.45;
+          }
+
+          /* Closing Quote on mobile */
+          .builder-closing {
+            padding: 1.5rem;
+          }
+
+          .builder-closing-quote {
+            font-size: clamp(1.25rem, 5.5vw, 1.75rem);
+            width: 88vw;
+            text-align: center;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+          }
+
+          .builder-closing-meta {
+            font-size: 0.58rem;
+            letter-spacing: 0.16em;
+          }
+
+          .builder-quote-glow {
+            width: 90vw;
+            height: 240px;
           }
         }
       `}</style>

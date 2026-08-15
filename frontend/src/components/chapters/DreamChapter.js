@@ -42,9 +42,9 @@ const DreamChapter = () => {
           scrollTrigger: {
             trigger: wrapperRef.current,
             start: 'top top',
-            end: '+=280%',
+            end: '+=340%',
             pin: sceneRef.current,
-            scrub: 1.2,
+            scrub: 1.0,
             anticipatePin: 1,
           }
         });
@@ -56,10 +56,10 @@ const DreamChapter = () => {
           0
         )
 
-        // 10–50%: timeline track draws, milestones pop in
+        // 10–30%: timeline track draws, milestones pop in
         .fromTo(timelineTrackRef.current,
           { scaleX: 0, transformOrigin: 'left center' },
-          { scaleX: 1, ease: 'power2.inOut', duration: 1.5 },
+          { scaleX: 1, ease: 'power2.inOut', duration: 1.2 },
           0.3
         );
 
@@ -67,68 +67,79 @@ const DreamChapter = () => {
         milestonesRef.current.forEach((el, i) => {
           if (!el) return;
           tl.fromTo(el,
-            { opacity: 0, y: i % 2 === 0 ? -30 : 30, scale: 0.8 },
-            { opacity: 1, y: 0, scale: 1, ease: 'back.out(1.5)', duration: 0.4 },
-            0.6 + i * 0.3
+            { opacity: 0, y: i % 2 === 0 ? -25 : 25, scale: 0.8 },
+            { opacity: 1, y: 0, scale: 1, ease: 'back.out(1.5)', duration: 0.35 },
+            0.5 + i * 0.25
           );
         });
 
-        // === COLLAPSE MOMENT ===
-        // Timeline distorts
+        // === PHASE 2: COLLAPSE MOMENT ===
+        // Timeline distorts and clears
         tl.to(timelineTrackRef.current, {
           scaleY: 3,
           skewX: 5,
-          opacity: 0.3,
+          opacity: 0,
           ease: 'power3.in',
           duration: 0.4
-        }, 2.6)
+        }, 2.2)
         .to(milestonesRef.current.filter(Boolean), {
-          opacity: 0.1,
-          y: (i) => (i % 2 === 0 ? -15 : 15),
+          opacity: 0,
+          y: (i) => (i % 2 === 0 ? -20 : 20),
           duration: 0.4
-        }, 2.6)
+        }, 2.2)
 
-        // COLLAPSE text — held for significant scroll time
+        // COLLAPSE text ("THE PLAN DIDN'T WORK.") — held for significant scroll time
         .fromTo(collapseRef.current,
           { opacity: 0, scale: 1.08 },
           { opacity: 1, scale: 1, ease: 'power4.out', duration: 0.5 },
-          2.7
+          2.5
         )
-        .to({}, { duration: 1.0 }, 3.0) // ← silence — visitor sits in it
+        // Silence hold
+        .to({}, { duration: 1.0 }, 2.9)
 
-        // Then stillness text
-        .to(collapseRef.current, { opacity: 0, scale: 0.92, duration: 0.4 }, 4.1)
-        .fromTo(stillnessRef.current,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.5 },
-          4.2
-        )
-        .to({}, { duration: 0.5 }, 4.5) // brief pause
+        // Fade out collapse text
+        .to(collapseRef.current, {
+          opacity: 0,
+          scale: 0.92,
+          duration: 0.4,
+          ease: 'power2.in'
+        }, 3.9)
 
-        // Pivot: "ANOTHER WAY FORWARD"
-        .to(stillnessRef.current, { opacity: 0, duration: 0.3 }, 5.0)
+        // === PHASE 3: PIVOT ("SO I FOUND ANOTHER WAY FORWARD.") ===
         .fromTo(pivotRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, ease: 'power3.out', duration: 0.5 },
-          5.1
+          { opacity: 0, scale: 0.95, y: 25 },
+          { opacity: 1, scale: 1, y: 0, ease: 'power3.out', duration: 0.6 },
+          4.3
         )
+        // Dedicated reading hold for the pivot statement
+        .to({}, { duration: 1.2 }, 4.9)
+        .to(pivotRef.current, {
+          opacity: 0,
+          y: -20,
+          duration: 0.4,
+          ease: 'power2.in'
+        }, 6.1)
 
-        // FAST emerges
-        .to([timelineTrackRef.current, ...milestonesRef.current.filter(Boolean)],
-          { opacity: 0, duration: 0.3 },
-          5.7
-        )
-        .to(pivotRef.current, { opacity: 0, duration: 0.3 }, 5.8)
+        // === PHASE 4: FAST-NUCES EMERGES WITH A CLEAR HOLD ===
         .fromTo(fastRef.current,
-          { opacity: 0, scale: 0.8 },
-          { opacity: 1, scale: 1, ease: 'back.out(1.4)', duration: 0.7 },
-          5.9
+          { opacity: 0, scale: 0.85, y: 20 },
+          { opacity: 1, scale: 1, y: 0, ease: 'back.out(1.4)', duration: 0.7 },
+          6.4
         )
         .fromTo(fastLineRef.current,
-          { scaleX: 0, transformOrigin: 'left center' },
+          { scaleX: 0, transformOrigin: 'center center' },
           { scaleX: 1, ease: 'power2.inOut', duration: 0.6 },
-          6.0
-        );
+          6.6
+        )
+        // Dedicated hold so FAST-NUCES is fully seen and appreciated
+        .to({}, { duration: 1.2 }, 7.1)
+        // Seamless exit into Chapter 6
+        .to(fastRef.current, {
+          opacity: 0,
+          y: -25,
+          duration: 0.5,
+          ease: 'power2.in'
+        }, 8.3);
       });
     };
 
@@ -156,7 +167,7 @@ const DreamChapter = () => {
               key={i}
               ref={(el) => (milestonesRef.current[i] = el)}
               className="dream-milestone"
-              style={{ left: `${8 + i * 17}%`, top: i % 2 === 0 ? '30%' : '55%' }}
+              style={{ left: `${10 + i * 20}%`, top: i % 2 === 0 ? '30%' : '56%' }}
             >
               <div className="dream-node" style={{ background: m.color }} />
               <div
@@ -394,7 +405,39 @@ const DreamChapter = () => {
 
         @media (max-width: 768px) {
           .dream-scroll-wrapper {
-            height: 300vh;
+            height: 360vh;
+          }
+
+          /* Annotation text safely below mobile topbar */
+          .dream-annotation {
+            top: calc(56px + 12px);
+            left: 5vw;
+            font-size: 0.62rem;
+            letter-spacing: 0.16em;
+          }
+
+          .dream-timeline-container {
+            width: 96%;
+            left: 2%;
+          }
+
+          .dream-node {
+            width: 8px;
+            height: 8px;
+          }
+
+          .dream-connector {
+            height: 24px;
+          }
+
+          .dream-year {
+            font-size: 0.5rem;
+          }
+
+          .dream-ms-text {
+            font-size: 0.44rem;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
           }
 
           /* Big cinematic collapse text */
@@ -406,23 +449,27 @@ const DreamChapter = () => {
             line-height: 1.15;
           }
 
+          /* Pivot text */
+          .dream-pivot-text {
+            font-size: clamp(1.4rem, 6.5vw, 2.4rem);
+            white-space: normal;
+            text-align: center;
+            padding: 0 1rem;
+            line-height: 1.25;
+          }
+
           /* FAST section — stacked centered, prevents text clipping */
           .dream-fast-name {
-            font-size: clamp(1.8rem, 9vw, 3.5rem);
+            font-size: clamp(2rem, 9vw, 3.4rem);
             white-space: normal;
             word-break: break-word;
             text-align: center;
             max-width: 90vw;
           }
 
-          .dream-ms-text {
-            font-size: 0.5rem;
-            letter-spacing: 0.1em;
-          }
-
-          /* Hide overly busy background text elements on small screens */
-          .dream-bg-text {
-            display: none;
+          .dream-fast-sub {
+            font-size: 0.58rem;
+            letter-spacing: 0.14em;
           }
         }
       `}</style>

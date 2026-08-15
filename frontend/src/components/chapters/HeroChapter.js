@@ -391,14 +391,21 @@ const HeroChapter = () => {
         }
 
         @media (max-width: 768px) {
-          /* Hide airplane trail on mobile/tablet — too small to appreciate, wastes scroll */
+          /* Enable paper airplane flight on mobile */
           .hero-airplane-stage {
-            display: none;
+            display: block;
+            width: 100vw;
+            height: 100vh;
+          }
+
+          .hero-paper-plane svg {
+            width: 34px;
+            height: 34px;
           }
 
           /* Full-viewport centered name block */
           .hero-name-group {
-            top: 38%;
+            top: 36%;
             left: 50%;
             transform: translate(-50%, -50%);
             width: 92vw;
@@ -431,7 +438,7 @@ const HeroChapter = () => {
 
           /* Statement moves up — sits just below name group */
           .hero-statement {
-            top: 68%;
+            top: 66%;
             font-size: clamp(1.2rem, 5vw, 1.7rem);
             white-space: normal;
             width: 88vw;
@@ -452,7 +459,7 @@ const HeroChapter = () => {
           }
 
           .hero-scroll-wrapper {
-            height: 200vh;
+            height: 250vh;
           }
 
           .hero-scroll-cue {

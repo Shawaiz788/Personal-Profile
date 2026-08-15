@@ -547,26 +547,7 @@ const PersonalChapters = () => {
           color: rgba(212, 163, 89, 0.75);
         }
 
-        @media (max-width: 768px) {
-          .kumrat-gold-frame-portrait {
-            width: min(300px, 80vw);
-            height: 360px;
-          }
-          .kumrat-text-panel {
-            top: auto;
-            bottom: 4vh;
-            right: 50%;
-            transform: translateX(50%);
-            align-items: center;
-            text-align: center;
-            width: 90%;
-          }
-          .kumrat-text-quote {
-            border-left: none;
-            padding-left: 0;
-            font-size: 1.1rem;
-          }
-        }
+
 
         .kumrat-text-caption {
           font-size: 0.65rem;
@@ -816,16 +797,26 @@ const PersonalChapters = () => {
         }
 
         @media (max-width: 768px) {
-          .kumrat-scroll-wrapper { height: 260vh; }
+          .kumrat-scroll-wrapper { height: 280vh; }
           .uncertain-scroll-wrapper { height: 260vh; }
+
+          /* All chapter annotations safely below topbar */
+          .kumrat-annotation,
+          .uncertain-annotation,
+          .ch11-annotation {
+            top: calc(56px + 12px);
+            left: 5vw;
+            font-size: 0.62rem;
+            letter-spacing: 0.16em;
+          }
 
           .kumrat-scene {
             display: flex !important;
             flex-direction: column !important;
             align-items: center !important;
             justify-content: center !important;
-            gap: 1.25rem !important;
-            padding: 4rem 1rem 2rem 1rem !important;
+            gap: 0.85rem !important;
+            padding: 4.5rem 1rem 2rem 1rem !important;
           }
 
           .kumrat-photo-stage {
@@ -836,20 +827,20 @@ const PersonalChapters = () => {
             bottom: auto !important;
             transform: none !important;
             margin: 0 auto;
-            width: min(310px, 86vw) !important;
+            width: min(290px, 84vw) !important;
           }
 
           .kumrat-gold-frame-portrait {
             width: 100% !important;
-            height: clamp(250px, 42vh, 340px) !important;
+            height: clamp(240px, 38vh, 310px) !important;
           }
 
           /* Header meta inside gold frame — fit cleanly without truncation */
           .frame-meta-bar {
-            font-size: 0.55rem !important;
+            font-size: 0.52rem !important;
             letter-spacing: 0.05em !important;
             gap: 0.25rem;
-            padding: 0.25rem 0.5rem;
+            padding: 0.2rem 0.4rem;
           }
 
           .frame-meta-bar span {
@@ -866,59 +857,80 @@ const PersonalChapters = () => {
             right: auto !important;
             left: auto !important;
             transform: none !important;
-            margin-top: 0.75rem !important;
+            margin-top: 0.5rem !important;
             width: 90vw !important;
-            max-width: 480px !important;
+            max-width: 440px !important;
             align-items: center !important;
             text-align: center !important;
           }
 
           .kumrat-text-caption {
-            font-size: 0.6rem;
-            letter-spacing: 0.16em;
+            font-size: 0.58rem;
+            letter-spacing: 0.14em;
             text-align: center;
+            margin-bottom: 0.4rem;
           }
 
           .kumrat-text-quote {
             border-left: none !important;
             padding-left: 0 !important;
-            font-size: clamp(1.05rem, 4.2vw, 1.35rem) !important;
-            line-height: 1.5 !important;
+            font-size: clamp(0.95rem, 3.8vw, 1.25rem) !important;
+            line-height: 1.45 !important;
             text-align: center !important;
-            margin: 0 auto 0.75rem auto !important;
+            margin: 0 auto 0.5rem auto !important;
           }
 
-          /* Uncertainty words — dramatic, full width */
+          .kumrat-meta-details {
+            font-size: 0.58rem;
+            letter-spacing: 0.1em;
+          }
+
+          /* Uncertainty words */
           .uncertain-word {
-            font-size: clamp(1.8rem, 9vw, 3.5rem);
+            font-size: clamp(1.6rem, 8vw, 3rem);
             padding: 0 0.5rem;
           }
 
-          /* Purpose pillars — single column on mobile */
-          .purpose-pillars {
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
+          .uncertain-resolve-line1 {
+            font-size: clamp(1.3rem, 5.5vw, 2.2rem);
           }
 
-          .purpose-pillar {
-            width: 100%;
-            max-width: 280px;
+          .uncertain-resolve-line2 {
+            font-size: clamp(1.7rem, 8vw, 3rem);
           }
 
-          .purpose-quote {
-            font-size: clamp(1.2rem, 5vw, 1.7rem);
-            padding: 0 1rem;
+          .uncertain-resolve-sub {
+            font-size: 0.58rem;
+            letter-spacing: 0.16em;
           }
 
-          /* Future — clean on mobile */
-          .future-headline {
-            font-size: clamp(2.0rem, 9vw, 3.5rem);
+          /* Chapter 11 Horizon on mobile */
+          .ch11-horizon-section {
+            padding: 5rem 1rem 4rem 1rem;
           }
 
-          .future-body {
-            font-size: 0.9rem;
-            padding: 0 1rem;
+          .ch11-headline {
+            font-size: clamp(1.8rem, 8vw, 2.8rem);
+          }
+
+          .ch11-quote {
+            font-size: clamp(1.05rem, 4.5vw, 1.4rem);
+            padding: 0 0.5rem;
+          }
+
+          .ch11-pillars {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+          }
+
+          .ch11-pillar-card {
+            padding: 1.25rem;
+          }
+
+          .ch11-future-body {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            padding: 0 0.5rem;
           }
         }
       `}</style>

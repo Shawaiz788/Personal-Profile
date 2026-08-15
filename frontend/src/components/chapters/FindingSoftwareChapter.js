@@ -34,14 +34,14 @@ const FindingSoftwareChapter = () => {
           scrollTrigger: {
             trigger: wrapperRef.current,
             start: 'top top',
-            end: '+=220%',
+            end: '+=280%',
             pin: sceneRef.current,
-            scrub: 1.1,
+            scrub: 1.0,
             anticipatePin: 1,
           }
         });
 
-        // 0–25%: annotation + formula appears
+        // 0–20%: annotation + formula appears
         tl.fromTo(annotationRef.current,
           { opacity: 0, y: -10 },
           { opacity: 1, y: 0, ease: 'power2.out', duration: 0.4 },
@@ -53,44 +53,61 @@ const FindingSoftwareChapter = () => {
           0.2
         )
 
-        // 25–50%: code panel fades in, formula dims
-        .to(formulaRef.current, { opacity: 0.2, scale: 0.95, duration: 0.5 }, 1.2)
+        // 20–40%: formula fades out completely, code panel enters
+        .to(formulaRef.current, { opacity: 0, scale: 0.92, duration: 0.4 }, 1.2)
         .fromTo(codeRef.current,
-          { opacity: 0, x: 40 },
+          { opacity: 0, x: 35 },
           { opacity: 1, x: 0, ease: 'power3.out', duration: 0.7 },
           1.3
         )
 
-        // 50–80%: music player assembles
-        .to([formulaRef.current, codeRef.current], { opacity: 0, duration: 0.4 }, 2.2)
+        // 40–70%: code fades out completely, music player assembles & holds
+        .to(codeRef.current, { opacity: 0, duration: 0.4 }, 2.2)
         .fromTo(playerRef.current,
-          { opacity: 0, scale: 0.85, y: 30 },
-          { opacity: 1, scale: 1, y: 0, ease: 'back.out(1.4)', duration: 0.8 },
+          { opacity: 0, scale: 0.88, y: 30 },
+          { opacity: 1, scale: 1, y: 0, ease: 'back.out(1.4)', duration: 0.7 },
           2.4
         )
         .fromTo(playerArtRef.current,
           { scale: 0, rotate: -15 },
-          { scale: 1, rotate: 0, ease: 'back.out(1.7)', duration: 0.6 },
-          2.7
+          { scale: 1, rotate: 0, ease: 'back.out(1.7)', duration: 0.5 },
+          2.6
         )
         .fromTo(playerControlsRef.current.children,
           { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, stagger: 0.08, ease: 'power2.out', duration: 0.4 },
-          3.0
+          { opacity: 1, y: 0, stagger: 0.06, ease: 'power2.out', duration: 0.35 },
+          2.9
         )
         .fromTo(playerWaveRef.current.children,
           { scaleY: 0.1 },
-          { scaleY: 1, stagger: 0.04, ease: 'elastic.out(1, 0.5)', duration: 0.6 },
-          3.3
+          { scaleY: 1, stagger: 0.03, ease: 'elastic.out(1, 0.5)', duration: 0.5 },
+          3.1
         )
 
-        // 80–100%: player dims, closing phrase
-        .to(playerRef.current, { opacity: 0.1, scale: 0.92, duration: 0.5 }, 4.0)
+        // 70–100%: Player cleanly fades OUT completely (no overlap)
+        .to(playerRef.current, {
+          opacity: 0,
+          scale: 0.9,
+          y: -20,
+          duration: 0.5,
+          ease: 'power2.in'
+        }, 4.0)
+
+        // Closing phrase reveals in clean, empty center stage with hold
         .fromTo(closingRef.current,
-          { opacity: 0, y: 25 },
-          { opacity: 1, y: 0, ease: 'power3.out', duration: 0.8 },
-          4.1
-        );
+          { opacity: 0, scale: 0.92, y: 25 },
+          { opacity: 1, scale: 1, y: 0, ease: 'power3.out', duration: 0.7 },
+          4.4
+        )
+        // Dedicated reading hold buffer so it is never covered or rushed
+        .to({}, { duration: 1.2 }, 5.1)
+        // Seamless exit
+        .to(closingRef.current, {
+          opacity: 0,
+          y: -15,
+          duration: 0.5,
+          ease: 'power2.in'
+        }, 6.3);
       });
     };
 
@@ -542,32 +559,65 @@ const FindingSoftwareChapter = () => {
           color: rgba(107, 114, 128, 0.5);
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 768px) {
           .fsw-scroll-wrapper {
-            height: 260vh;
+            height: 320vh;
           }
 
-          /* Headlines wrap cleanly */
-          .fsw-headline,
-          .fsw-title {
-            font-size: clamp(1.6rem, 8vw, 2.4rem);
+          /* Annotation text safely below mobile topbar */
+          .fsw-annotation {
+            top: calc(56px + 12px);
+            left: 5vw;
+            font-size: 0.62rem;
+            letter-spacing: 0.16em;
+          }
+
+          /* Player scaled for mobile viewport */
+          .fsw-player {
+            width: min(370px, 90vw);
+            padding: 1.25rem 1.4rem;
+            gap: 0.75rem;
+          }
+
+          .fsw-player-art svg {
+            width: 64px;
+            height: 64px;
+          }
+
+          .fsw-player-track {
+            font-size: 1.1rem;
+          }
+
+          .fsw-waveform {
+            height: 32px;
+          }
+
+          /* Code block */
+          .fsw-code-panel {
+            width: min(380px, 90vw);
+          }
+
+          .fsw-code-body {
+            padding: 0.85rem 1rem;
+            font-size: 0.75rem;
+            line-height: 1.65;
+          }
+
+          /* Closing text — clean and centered */
+          .fsw-closing {
+            padding: 1.5rem;
+          }
+
+          .fsw-closing-text {
+            font-size: clamp(1.25rem, 6vw, 2.1rem);
             white-space: normal;
             text-align: center;
-            padding: 0 1.25rem;
-            line-height: 1.2;
+            line-height: 1.3;
+            width: 90vw;
+            margin-bottom: 1rem;
           }
 
-          /* Code / terminal blocks — touch-scrollable horizontally */
-          .fsw-code-block,
-          .fsw-terminal {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            max-width: 92vw;
-            font-size: 0.72rem;
-          }
-
-          /* Annotation text */
-          .fsw-annotation {
+          .fsw-closing-sub {
             font-size: 0.58rem;
             letter-spacing: 0.16em;
           }

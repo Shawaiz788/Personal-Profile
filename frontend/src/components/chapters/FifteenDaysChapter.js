@@ -552,9 +552,41 @@ const FifteenDaysChapter = () => {
             height: 300vh;
           }
 
+          /* Annotation text safely below mobile topbar */
+          .fifteen-annotation {
+            top: calc(56px + 12px);
+            left: 5vw;
+            font-size: 0.62rem;
+            letter-spacing: 0.16em;
+          }
+
           /* Day counter scale on mobile */
           .fifteen-day-num {
             font-size: clamp(3.2rem, 16vw, 6rem);
+          }
+
+          /* FAST text scales cleanly to fit mobile screen */
+          .fifteen-fast-text {
+            font-size: clamp(1.6rem, 8vw, 2.4rem);
+            letter-spacing: -0.02em;
+            text-align: center;
+            max-width: 90vw;
+          }
+
+          /* GPA text on mobile */
+          .fifteen-gpa-value {
+            font-size: clamp(2.2rem, 9vw, 3.2rem);
+          }
+
+          .fifteen-gpa-label {
+            font-size: 0.58rem;
+            letter-spacing: 0.16em;
+          }
+
+          .fifteen-gpa-sub {
+            font-size: 0.7rem;
+            max-width: 88vw;
+            line-height: 1.5;
           }
 
           .fifteen-inspector {
