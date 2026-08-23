@@ -12,7 +12,7 @@ import SudokuGame from '../../pages/SudokuGame';
  * Then remaining projects in a deliberate vertical layout
  * with distinct visual languages per category.
  */
-const RealSoftwareChapter = ({ onSelectProject }) => {
+const RealSoftwareChapter = ({ onSelectProject, onOpenSudokuPage }) => {
   const [activeModalProject, setActiveModalProject] = useState(null);
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -458,6 +458,15 @@ const RealSoftwareChapter = ({ onSelectProject }) => {
                     onClick={() => onSelectProject && onSelectProject(proj.id)}
                   >
                     ▶ Play in Browser
+                  </button>
+                )}
+                {proj.id === 'sudoku' && onOpenSudokuPage && (
+                  <button
+                    className="rsw-rest-btn font-mono"
+                    onClick={onOpenSudokuPage}
+                    title="Open dedicated shareable /sudoku page"
+                  >
+                    🔗 Direct Page (/sudoku)
                   </button>
                 )}
                 {proj.repo && (

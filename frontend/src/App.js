@@ -1,10 +1,29 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import './App.css';
 import './styles/design-system.css';
 import StoryContainer from './components/StoryContainer';
+import SudokuPage from './pages/SudokuPage';
 import { FiDownload, FiTerminal, FiChevronUp, FiMenu, FiX, FiBookOpen, FiCode, FiHeart, FiMail } from 'react-icons/fi';
 
+const getInitialRoute = () => {
+  if (typeof window === 'undefined') return 'home';
+  const path = window.location.pathname.toLowerCase();
+  const search = window.location.search.toLowerCase();
+  const hash = window.location.hash.toLowerCase();
+  if (
+    path === '/sudoku' ||
+    path.startsWith('/sudoku/') ||
+    path === '/games/sudoku' ||
+    search.includes('page=sudoku') ||
+    hash === '#sudoku'
+  ) {
+    return 'sudoku';
+  }
+  return 'home';
+};
+
 function App() {
+  const [currentRoute, setCurrentRoute] = useState(getInitialRoute);
   const [navScrolled, setNavScrolled] = useState(false);
   const [navExpandedByUser, setNavExpandedByUser] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -12,6 +31,23 @@ function App() {
     typeof window !== 'undefined' && window.innerWidth <= 768
   );
   const [activeTab, setActiveTab] = useState('story');
+
+  // Handle browser back/forward and path updates
+  const handleLocationChange = useCallback(() => {
+    setCurrentRoute(getInitialRoute());
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener('popstate', handleLocationChange);
+    return () => window.removeEventListener('popstate', handleLocationChange);
+  }, [handleLocationChange]);
+
+  const navigateTo = (newPath) => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', newPath);
+      setCurrentRoute(getInitialRoute());
+    }
+  };
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'dark');
@@ -68,6 +104,11 @@ function App() {
 
   // On desktop — collapse when scrolled & user hasn't expanded
   const isCollapsed = navScrolled && !navExpandedByUser;
+
+  // If visiting /sudoku directly or navigated there
+  if (currentRoute === 'sudoku') {
+    return <SudokuPage onNavigateHome={() => navigateTo('/')} />;
+  }
 
   return (
     <div className="App">
@@ -161,7 +202,7 @@ function App() {
       )}
 
       <main className="main-content--cinematic">
-        <StoryContainer theme="dark" />
+        <StoryContainer theme="dark" onNavigateToSudoku={() => navigateTo('/sudoku')} />
       </main>
 
       {/* ─── MOBILE BOTTOM TAB BAR — native app feel ─── */}

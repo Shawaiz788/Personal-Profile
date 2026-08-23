@@ -21,7 +21,15 @@
     <priority>0.80</priority>
   </url>
 
-  <!-- Playable Low-Level x86 Assembly Sudoku Project -->
+  <!-- Playable Low-Level x86 Assembly Sudoku Dedicated Page -->
+  <url>
+    <loc>https://shawaizalirehman.vercel.app/sudoku</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Playable Low-Level x86 Assembly Sudoku Project Direct Emulator -->
   <url>
     <loc>https://shawaizalirehman.vercel.app/sudoku-player.html</loc>
     <lastmod>2026-08-15</lastmod>

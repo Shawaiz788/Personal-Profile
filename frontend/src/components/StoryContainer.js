@@ -35,7 +35,7 @@ const chaptersMeta = [
  * ChapterIndicator tracks scroll progress.
  * Playable games open in a fixed overlay.
  */
-const StoryContainer = ({ theme }) => {
+const StoryContainer = ({ theme, onNavigateToSudoku }) => {
   const [currentChapter, setCurrentChapter] = useState(1);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activePlayable, setActivePlayable] = useState(null); // 'sudoku' | 'bingo' | null
@@ -109,7 +109,10 @@ const StoryContainer = ({ theme }) => {
       <BuildingAgainChapter />
 
       {/* Ch 09 — REAL SOFTWARE (Horizontal showcase) */}
-      <RealSoftwareChapter onSelectProject={(id) => setActivePlayable(id)} />
+      <RealSoftwareChapter
+        onSelectProject={(id) => setActivePlayable(id)}
+        onOpenSudokuPage={onNavigateToSudoku}
+      />
 
       {/* Ch 10–12 — PERSONAL (Kumrat + Uncertainty + Why I Build + Future) */}
       <PersonalChapters />
@@ -129,6 +132,17 @@ const StoryContainer = ({ theme }) => {
             >
               ← Back to Story
             </button>
+            {activePlayable === 'sudoku' && onNavigateToSudoku && (
+              <button
+                className="story-playable-direct font-mono"
+                onClick={() => {
+                  setActivePlayable(null);
+                  onNavigateToSudoku();
+                }}
+              >
+                Open Shareable URL (/sudoku) ↗
+              </button>
+            )}
           </div>
           <div className="story-playable-content">
             {activePlayable === 'sudoku' && <SudokuGame />}
@@ -159,6 +173,10 @@ const StoryContainer = ({ theme }) => {
         .story-playable-topbar {
           padding: 1.5rem 2rem;
           border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
         }
 
         .story-playable-back {
@@ -176,6 +194,23 @@ const StoryContainer = ({ theme }) => {
 
         .story-playable-back:hover {
           background: rgba(212, 163, 89, 0.14);
+        }
+
+        .story-playable-direct {
+          background: rgba(56, 189, 248, 0.1);
+          border: 1px solid rgba(56, 189, 248, 0.3);
+          color: #38bdf8;
+          padding: 0.5rem 1.1rem;
+          border-radius: 6px;
+          cursor: pointer;
+          font-size: 0.75rem;
+          letter-spacing: 0.08em;
+          transition: all 0.2s;
+        }
+
+        .story-playable-direct:hover {
+          background: rgba(56, 189, 248, 0.2);
+          border-color: #38bdf8;
         }
 
         .story-playable-content {
