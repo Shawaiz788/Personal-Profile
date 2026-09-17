@@ -1,5 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../../utils/gsap';
+import useEagerImage from '../../hooks/useEagerImage';
+import ASTRO_LQIP from '../../assets/astroLqip';
+
+const KUMRAT_PHOTO = '/assets/astro.webp';
+const KUMRAT_PHOTO_FALLBACK = '/assets/astro.jpg';
 
 /**
  * PersonalChapters — Kumrat + Uncertainty + Why I Build + Future
@@ -24,6 +29,12 @@ const PersonalChapters = () => {
   const resolveRef = useRef(null);
 
   const purposeRef = useRef(null);
+
+  // Warm the Kumrat photograph into cache while it is still ~2.5 viewports
+  // away, so the frame is already filled by the time the chapter is reached.
+  const [, kumratPhotoReady] = useEagerImage(KUMRAT_PHOTO, {
+    targetRef: kumratWrapperRef,
+  });
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -263,14 +274,22 @@ const PersonalChapters = () => {
               </div>
 
               {/* Real Portrait Photo */}
-              <div className="kumrat-portrait-photo-wrapper">
-                <img
-                  src="/assets/astro.png"
-                  alt="Kumrat Valley Astrophotography and Night Sky observation by Shawaiz Ali Rehman"
-                  className="kumrat-portrait-photo"
-                  loading="lazy"
-                  decoding="async"
-                />
+              <div
+                className={`kumrat-portrait-photo-wrapper${kumratPhotoReady ? ' is-ready' : ''}`}
+                style={{ backgroundImage: `url(${ASTRO_LQIP})` }}
+              >
+                <picture>
+                  <source srcSet={KUMRAT_PHOTO} type="image/webp" />
+                  <img
+                    src={KUMRAT_PHOTO_FALLBACK}
+                    alt="Kumrat Valley Astrophotography and Night Sky observation by Shawaiz Ali Rehman"
+                    className="kumrat-portrait-photo"
+                    width="1000"
+                    height="1500"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
 
               {/* Frame Footer Meta */}
@@ -493,6 +512,16 @@ const PersonalChapters = () => {
           overflow: hidden;
           border-radius: 4px;
           border: 1px solid rgba(212, 163, 89, 0.35);
+          /* LQIP paints here so the frame is never an empty hole */
+          background-size: cover;
+          background-position: center center;
+          background-repeat: no-repeat;
+        }
+
+        .kumrat-portrait-photo-wrapper picture {
+          display: block;
+          width: 100%;
+          height: 100%;
         }
 
         .kumrat-portrait-photo {
@@ -502,7 +531,14 @@ const PersonalChapters = () => {
           object-position: center center;
           display: block;
           filter: contrast(1.05) brightness(0.95);
-          transition: transform 0.8s ease;
+          transition: transform 0.8s ease, opacity 0.7s ease;
+          /* Held back until the preloader confirms the bytes are cached, so
+             the photo resolves in one clean fade instead of painting in bands */
+          opacity: 0;
+        }
+
+        .kumrat-portrait-photo-wrapper.is-ready .kumrat-portrait-photo {
+          opacity: 1;
         }
 
         .kumrat-portrait-photo:hover {
