@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { track } from '@vercel/analytics';
 import CinematicIntro from './chapters/CinematicIntro';
 import ChapterIndicator from './ChapterIndicator';
 import HeroChapter from './chapters/HeroChapter';
@@ -35,7 +36,7 @@ const chaptersMeta = [
  * ChapterIndicator tracks scroll progress.
  * Playable games open in a fixed overlay.
  */
-const StoryContainer = ({ theme, onNavigateToSudoku }) => {
+const StoryContainer = ({ theme, onNavigateToSudoku, onIntroComplete }) => {
   const [currentChapter, setCurrentChapter] = useState(1);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activePlayable, setActivePlayable] = useState(null); // 'sudoku' | 'bingo' | null
@@ -48,16 +49,43 @@ const StoryContainer = ({ theme, onNavigateToSudoku }) => {
     }
   }, []);
 
+  // Notify the parent once the intro has resolved — used to jump straight to
+  // a deep-linked section (e.g. /#projects) instead of always opening at top.
   useEffect(() => {
-    if (!introComplete) return;
+    if (introComplete && onIntroComplete) onIntroComplete();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [introComplete]);
+
+  // Scroll-depth analytics — answers "which chapter do people actually quit
+  // at?" for a 12-chapter story that has no other way to measure that.
+  // Each chapter and each 25% depth milestone fires at most once per visit.
+  const trackedChaptersRef = useRef(new Set());
+  const trackedDepthRef = useRef(new Set());
+
+  useEffect(() => {
+    if (!introComplete) return undefined;
 
     const handleScroll = () => {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (totalHeight <= 0) return;
 
       const progress = Math.min(1, Math.max(0, window.scrollY / totalHeight));
+      const chapter = Math.min(12, Math.max(1, Math.ceil(progress * 12)));
       setScrollProgress(progress);
-      setCurrentChapter(Math.min(12, Math.max(1, Math.ceil(progress * 12))));
+      setCurrentChapter(chapter);
+
+      if (!trackedChaptersRef.current.has(chapter)) {
+        trackedChaptersRef.current.add(chapter);
+        const meta = chaptersMeta[chapter - 1];
+        track('chapter_reached', { chapter, title: meta ? meta.title : `Chapter ${chapter}` });
+      }
+
+      [25, 50, 75, 100].forEach((milestone) => {
+        if (progress * 100 >= milestone && !trackedDepthRef.current.has(milestone)) {
+          trackedDepthRef.current.add(milestone);
+          track('scroll_depth', { percent: milestone });
+        }
+      });
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });

@@ -167,6 +167,29 @@
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
 }
 
+/* Quick View / Full Story toggle — desktop nav */
+.nav-viewmode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 0.45rem 0.9rem;
+  border-radius: 99px;
+  background: rgba(212, 163, 89, 0.1);
+  color: var(--accent-gold, #d4a359);
+  border: 1px solid rgba(212, 163, 89, 0.35);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-viewmode-btn:hover {
+  background: rgba(212, 163, 89, 0.22);
+  border-color: rgba(212, 163, 89, 0.6);
+}
+
 .nav-collapsed-btn {
   display: flex;
   align-items: center;
@@ -471,6 +494,29 @@
 .mobile-resume-btn:hover {
   background: rgba(212, 163, 89, 0.25);
   border-color: rgba(212, 163, 89, 0.7);
+}
+
+.mobile-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mobile-viewmode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: rgba(212, 163, 89, 0.1);
+  border: 1px solid rgba(212, 163, 89, 0.35);
+  color: var(--accent-gold, #d4a359);
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.mobile-viewmode-btn:active {
+  background: rgba(212, 163, 89, 0.25);
 }
 
 /* ── Mobile Bottom Tab Bar ── */

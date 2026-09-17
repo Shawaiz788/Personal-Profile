@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import './App.css';
 import './styles/design-system.css';
 import StoryContainer from './components/StoryContainer';
+import QuickView from './components/QuickView';
 import SudokuPage from './pages/SudokuPage';
-import { FiDownload, FiTerminal, FiChevronUp, FiMenu, FiX, FiBookOpen, FiCode, FiHeart, FiMail } from 'react-icons/fi';
+import { FiDownload, FiTerminal, FiChevronUp, FiMenu, FiX, FiBookOpen, FiCode, FiHeart, FiMail, FiZap, FiFilm } from 'react-icons/fi';
 
 const getInitialRoute = () => {
   if (typeof window === 'undefined') return 'home';
@@ -22,6 +23,21 @@ const getInitialRoute = () => {
   return 'home';
 };
 
+// Quick View — a condensed, single-screen recruiter mode alongside the full
+// cinematic story. Shareable via /?view=quick, and remembered for the
+// session so a reload doesn't dump the visitor back into the intro.
+const getInitialViewMode = () => {
+  if (typeof window === 'undefined') return 'story';
+  const search = window.location.search.toLowerCase();
+  if (search.includes('view=quick')) return 'quick';
+  if (search.includes('view=story')) return 'story';
+  try {
+    const saved = sessionStorage.getItem('view_mode');
+    if (saved === 'quick' || saved === 'story') return saved;
+  } catch (e) { /* sessionStorage unavailable — fall through to default */ }
+  return 'story';
+};
+
 function App() {
   const [currentRoute, setCurrentRoute] = useState(getInitialRoute);
   const [navScrolled, setNavScrolled] = useState(false);
@@ -31,6 +47,41 @@ function App() {
     typeof window !== 'undefined' && window.innerWidth <= 768
   );
   const [activeTab, setActiveTab] = useState('story');
+  const [viewMode, setViewMode] = useState(getInitialViewMode);
+  const lastHashRef = useRef(null);
+
+  const toggleViewMode = () => {
+    setViewMode((prev) => {
+      const next = prev === 'story' ? 'quick' : 'story';
+      try { sessionStorage.setItem('view_mode', next); } catch (e) { /* ignore */ }
+      if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href);
+        url.searchParams.set('view', next);
+        window.history.replaceState(null, '', url.pathname + url.search + window.location.hash);
+      }
+      return next;
+    });
+  };
+
+  // Deep-linkable sections — the same four the nav and bottom tab bar
+  // already jump between. Keeps the URL in sync with scroll position so a
+  // link like /#projects lands the visitor straight on that section instead
+  // of always starting from the top.
+  const TAB_TO_ID = {
+    story: 'section-hero',
+    projects: 'section-projects',
+    personal: 'section-personal',
+    contact: 'section-contact',
+  };
+
+  const syncHash = (tab) => {
+    if (typeof window === 'undefined' || lastHashRef.current === tab) return;
+    lastHashRef.current = tab;
+    const newHash = `#${tab}`;
+    if (window.location.hash !== newHash) {
+      window.history.replaceState(null, '', newHash);
+    }
+  };
 
   // Handle browser back/forward and path updates
   const handleLocationChange = useCallback(() => {
@@ -65,26 +116,31 @@ function App() {
         setNavExpandedByUser(false);
       }
 
-      // Update active bottom tab based on scroll position
-      const sections = [
-        { id: 'section-hero', tab: 'story' },
-        { id: 'section-projects', tab: 'projects' },
-        { id: 'section-personal', tab: 'personal' },
-        { id: 'section-contact', tab: 'contact' },
-      ];
-      let current = 'story';
-      for (const s of sections) {
-        const el = document.getElementById(s.id);
-        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.6) {
-          current = s.tab;
+      // Update active bottom tab based on scroll position — these section
+      // ids only exist in the full story, not in Quick View.
+      if (viewMode === 'story') {
+        const sections = [
+          { id: 'section-hero', tab: 'story' },
+          { id: 'section-projects', tab: 'projects' },
+          { id: 'section-personal', tab: 'personal' },
+          { id: 'section-contact', tab: 'contact' },
+        ];
+        let current = 'story';
+        for (const s of sections) {
+          const el = document.getElementById(s.id);
+          if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.6) {
+            current = s.tab;
+          }
         }
+        setActiveTab(current);
+        syncHash(current);
       }
-      setActiveTab(current);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [viewMode]);
 
   // Track viewport width
   useEffect(() => {
@@ -93,14 +149,72 @@ function App() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  // Keyboard navigation — J/K or Arrow Down/Up jump between the four major
+  // sections, mirroring the mobile bottom tab bar. Only active on the home
+  // route: the standalone Sudoku page and the embedded playable games (which
+  // may use arrow keys of their own) are left alone, and any typing in a
+  // form field is never intercepted.
+  useEffect(() => {
+    if (currentRoute !== 'home' || viewMode !== 'story') return undefined;
+
+    const SECTION_ORDER = ['story', 'projects', 'personal', 'contact'];
+
+    const handleKeyDown = (e) => {
+      const target = e.target;
+      const isEditable =
+        target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+      if (isEditable) return;
+
+      let direction = 0;
+      if (e.key === 'ArrowDown' || e.key === 'j' || e.key === 'J') direction = 1;
+      else if (e.key === 'ArrowUp' || e.key === 'k' || e.key === 'K') direction = -1;
+      else return;
+
+      e.preventDefault();
+      const idx = SECTION_ORDER.indexOf(activeTab);
+      const nextIdx = Math.min(SECTION_ORDER.length - 1, Math.max(0, idx + direction));
+      const nextTab = SECTION_ORDER[nextIdx];
+      scrollToSection(TAB_TO_ID[nextTab], nextTab);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentRoute, activeTab, viewMode]);
+
   // Scroll to section by id
   const scrollToSection = (id, tab) => {
-    if (tab) setActiveTab(tab);
+    if (tab) {
+      setActiveTab(tab);
+      syncHash(tab);
+    }
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
+
+  // On first load — jump straight to a deep-linked section (e.g. a shared
+  // /#projects link) once the intro overlay has resolved and the story's
+  // pinned sections have their final layout. Runs once, after the intro.
+  const handleIntroComplete = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    const hash = window.location.hash.replace('#', '');
+    const id = TAB_TO_ID[hash];
+    if (!id) return;
+    // Two rAFs so ScrollTrigger's pin spacers (added on mount) have settled.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'auto', block: 'start' });
+          setActiveTab(hash);
+          lastHashRef.current = hash;
+        }
+      });
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // On desktop — collapse when scrolled & user hasn't expanded
   const isCollapsed = navScrolled && !navExpandedByUser;
@@ -136,22 +250,34 @@ function App() {
             <div className="nav-right-wrapper">
               {/* Expanded items */}
               <div className={`nav-right-group${isCollapsed ? ' nav-right-group--hidden' : ''}`}>
-                <ul className="nav-menu">
-                  <li><button onClick={(e) => { e.stopPropagation(); scrollToSection('section-hero'); }}>Story</button></li>
-                  <li><button onClick={(e) => { e.stopPropagation(); scrollToSection('section-projects'); }}>Projects</button></li>
-                  <li><button onClick={(e) => { e.stopPropagation(); scrollToSection('section-personal'); }}>Personal</button></li>
-                  <li><button onClick={(e) => { e.stopPropagation(); scrollToSection('section-contact'); }}>Contact</button></li>
-                </ul>
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nav-resume-btn font-mono"
-                  onClick={(e) => e.stopPropagation()}
+                {viewMode === 'story' && (
+                  <ul className="nav-menu">
+                    <li><button onClick={(e) => { e.stopPropagation(); scrollToSection('section-hero'); }}>Story</button></li>
+                    <li><button onClick={(e) => { e.stopPropagation(); scrollToSection('section-projects'); }}>Projects</button></li>
+                    <li><button onClick={(e) => { e.stopPropagation(); scrollToSection('section-personal'); }}>Personal</button></li>
+                    <li><button onClick={(e) => { e.stopPropagation(); scrollToSection('section-contact'); }}>Contact</button></li>
+                  </ul>
+                )}
+                <button
+                  className="nav-viewmode-btn font-mono"
+                  onClick={(e) => { e.stopPropagation(); toggleViewMode(); }}
+                  title={viewMode === 'story' ? 'Switch to condensed recruiter view' : 'Switch to full cinematic story'}
                 >
-                  <FiDownload />
-                  <span>Resume</span>
-                </a>
+                  {viewMode === 'story' ? <FiZap /> : <FiFilm />}
+                  <span>{viewMode === 'story' ? 'Quick View' : 'Full Story'}</span>
+                </button>
+                {viewMode === 'story' && (
+                  <a
+                    href="/resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="nav-resume-btn font-mono"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <FiDownload />
+                    <span>Resume</span>
+                  </a>
+                )}
                 {navScrolled && (
                   <button
                     className="nav-close-btn"
@@ -188,25 +314,45 @@ function App() {
               <FiTerminal className="logo-icon" />
               <span className="logo-text"><span className="logo-gold">Shawaiz</span> Ali</span>
             </div>
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mobile-resume-btn font-mono"
-            >
-              <FiDownload size={14} />
-              <span>CV</span>
-            </a>
+            <div className="mobile-topbar-actions">
+              <button
+                className="mobile-viewmode-btn font-mono"
+                onClick={toggleViewMode}
+                title={viewMode === 'story' ? 'Switch to condensed recruiter view' : 'Switch to full cinematic story'}
+              >
+                {viewMode === 'story' ? <FiZap size={14} /> : <FiFilm size={14} />}
+              </button>
+              {viewMode === 'story' && (
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mobile-resume-btn font-mono"
+                >
+                  <FiDownload size={14} />
+                  <span>CV</span>
+                </a>
+              )}
+            </div>
           </div>
         </div>
       )}
 
       <main className="main-content--cinematic">
-        <StoryContainer theme="dark" onNavigateToSudoku={() => navigateTo('/sudoku')} />
+        {viewMode === 'quick' ? (
+          <QuickView onSwitchToStory={toggleViewMode} />
+        ) : (
+          <StoryContainer
+            theme="dark"
+            onNavigateToSudoku={() => navigateTo('/sudoku')}
+            onIntroComplete={handleIntroComplete}
+          />
+        )}
       </main>
 
-      {/* ─── MOBILE BOTTOM TAB BAR — native app feel ─── */}
-      {isMobile && (
+      {/* ─── MOBILE BOTTOM TAB BAR — native app feel (story mode only; Quick
+          View is a plain single page with its own back-to-story button) ─── */}
+      {isMobile && viewMode === 'story' && (
         <nav className="mobile-bottom-nav" aria-label="Mobile Navigation">
           <button
             className={`mobile-tab${activeTab === 'story' ? ' mobile-tab--active' : ''}`}
