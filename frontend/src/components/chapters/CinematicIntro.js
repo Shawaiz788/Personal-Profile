@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { gsap } from '../../utils/gsap';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { gsap, prefersReducedMotion } from '../../utils/gsap';
 
 /**
  * CinematicIntro — 4-Phase Opening Sequence
@@ -9,7 +9,10 @@ import { gsap } from '../../utils/gsap';
  * Phase 3: Main title emerges from beneath a clip-path reveal.
  * Phase 4: "SCROLL" prompt pulses. Overlay dissolves, revealing the hero.
  *
- * Plays once per session (sessionStorage flag).
+ * Plays once per session (sessionStorage flag). Respects
+ * prefers-reduced-motion (skips straight through) and offers a visible
+ * "Skip intro" control plus an Escape-key shortcut, since the sequence
+ * locks page scroll for several seconds and previously had no way out.
  */
 const CinematicIntro = ({ onComplete }) => {
   const overlayRef = useRef(null);
@@ -18,8 +21,22 @@ const CinematicIntro = ({ onComplete }) => {
   const titleRef = useRef(null);
   const scrollPromptRef = useRef(null);
   const [done, setDone] = useState(false);
+  const finishRef = useRef(null);
+
+  const handleSkip = useCallback(() => {
+    if (finishRef.current) finishRef.current();
+  }, []);
 
   useEffect(() => {
+    // Reduced-motion visitors get the story immediately — no locked scroll,
+    // no multi-second sequence to sit through.
+    if (prefersReducedMotion()) {
+      sessionStorage.setItem('intro_played', '1');
+      setDone(true);
+      if (onComplete) onComplete();
+      return undefined;
+    }
+
     // Disable scrolling while splash screen is active
     document.body.style.overflow = 'hidden';
     document.documentElement.style.overflow = 'hidden';
@@ -30,8 +47,16 @@ const CinematicIntro = ({ onComplete }) => {
       document.documentElement.style.overflow = '';
       setDone(true);
       if (onComplete) onComplete();
-      return;
+      return undefined;
     }
+
+    const finish = () => {
+      sessionStorage.setItem('intro_played', '1');
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+      setDone(true);
+      if (onComplete) onComplete();
+    };
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -51,6 +76,18 @@ const CinematicIntro = ({ onComplete }) => {
           });
         }
       });
+
+      // Skip control (button click or Escape key) jumps straight to the
+      // fade-out instead of leaving the visitor stuck watching it play out.
+      finishRef.current = () => {
+        tl.kill();
+        gsap.to(overlayRef.current, {
+          opacity: 0,
+          duration: 0.4,
+          ease: 'power2.inOut',
+          onComplete: finish,
+        });
+      };
 
       // Phase 1 — identifier appears (chars already placed, just fade in with stagger)
       tl.set(overlayRef.current, { opacity: 1 })
@@ -85,7 +122,13 @@ const CinematicIntro = ({ onComplete }) => {
         .to({}, { duration: 1.2 }, 3.8);
     });
 
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && finishRef.current) finishRef.current();
+    };
+    window.addEventListener('keydown', onKeyDown);
+
     return () => {
+      window.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
       ctx.revert();
@@ -105,8 +148,24 @@ const CinematicIntro = ({ onComplete }) => {
     ));
 
   return (
-    <div ref={overlayRef} className="ci-overlay" aria-hidden="true">
-      <div className="ci-inner">
+    <div
+      ref={overlayRef}
+      className="ci-overlay"
+      role="region"
+      aria-label={`Intro animation: ${NAME}, ${ROLE}`}
+    >
+      <button
+        type="button"
+        className="ci-skip-btn font-mono"
+        onClick={handleSkip}
+        aria-label="Skip intro animation"
+      >
+        Skip Intro
+      </button>
+
+      {/* Character-by-character spans below are purely decorative timing —
+          the accessible name is already announced via the region's aria-label */}
+      <div className="ci-inner" aria-hidden="true">
         {/* Phase 1 + 2 — identifier block */}
         <div ref={identifierRef} className="ci-identifier font-mono">
           <div className="ci-name">{renderChars(NAME)}</div>
@@ -137,6 +196,30 @@ const CinematicIntro = ({ onComplete }) => {
           align-items: center;
           justify-content: center;
           opacity: 1;
+        }
+
+        .ci-skip-btn {
+          position: absolute;
+          top: 1.5rem;
+          right: 1.5rem;
+          z-index: 10000;
+          background: transparent;
+          border: 1px solid rgba(212, 163, 89, 0.35);
+          color: rgba(243, 244, 246, 0.75);
+          font-size: 0.7rem;
+          letter-spacing: 0.1em;
+          padding: 0.5rem 1rem;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+
+        .ci-skip-btn:hover,
+        .ci-skip-btn:focus-visible {
+          border-color: #d4a359;
+          color: #d4a359;
+          background: rgba(212, 163, 89, 0.08);
+          outline: none;
         }
 
         .ci-inner {

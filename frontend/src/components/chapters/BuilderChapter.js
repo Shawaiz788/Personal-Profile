@@ -28,7 +28,16 @@ const BuilderChapter = () => {
   const contrailRef = useRef(null);
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion()) {
+      // These three elements default to opacity:0 in CSS and are only ever
+      // revealed by the GSAP timeline below — without it they'd stay
+      // permanently invisible to reduced-motion visitors. Snap them straight
+      // to their final, readable state instead.
+      if (explanatoryRef.current) explanatoryRef.current.style.opacity = '1';
+      if (quoteRef.current) quoteRef.current.style.opacity = '1';
+      if (metaRef.current) metaRef.current.style.opacity = '1';
+      return;
+    }
 
     let ctx;
     const setup = () => {
