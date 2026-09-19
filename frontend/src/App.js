@@ -320,7 +320,8 @@ function App() {
                 onClick={toggleViewMode}
                 title={viewMode === 'story' ? 'Switch to condensed recruiter view' : 'Switch to full cinematic story'}
               >
-                {viewMode === 'story' ? <FiZap size={14} /> : <FiFilm size={14} />}
+                {viewMode === 'story' ? <FiZap size={13} /> : <FiFilm size={13} />}
+                <span>{viewMode === 'story' ? 'Quick' : 'Story'}</span>
               </button>
               {viewMode === 'story' && (
                 <a
