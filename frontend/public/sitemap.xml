@@ -29,20 +29,4 @@
     <priority>0.85</priority>
   </url>
 
-  <!-- Playable Low-Level x86 Assembly Sudoku Project Direct Emulator -->
-  <url>
-    <loc>https://shawaizalirehman.vercel.app/sudoku-player.html</loc>
-    <lastmod>2026-08-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
-  </url>
-
-  <!-- Playable C++ Bingo Game Project -->
-  <url>
-    <loc>https://shawaizalirehman.vercel.app/bingo-emulator.html</loc>
-    <lastmod>2026-08-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
-  </url>
-
 </urlset>

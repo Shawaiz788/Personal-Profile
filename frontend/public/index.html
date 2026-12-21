@@ -1,16 +1,30 @@
 <!DOCTYPE html>
 <html lang="en" prefix="og: https://ogp.me/ns# profile: https://ogp.me/ns/profile#">
   <head>
+
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#080a0f" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#f7f6f1" />
+    <meta name="color-scheme" content="light" />
+    <script>
+      // Restore the saved palette before the first paint, even on a slow connection.
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch {
+        // Storage may be blocked. The default is light.
+      }
+    </script>
+    <style>
+      html[data-theme="dark"] { background: #191b1d; color-scheme: dark; }
+    </style>
 
     <!-- Search Engine Indexing & Title -->
     <title>Shawaiz Ali Rehman | Mobile &amp; Software Engineer Portfolio</title>
     <meta
       name="description"
-      content="Official portfolio of Shawaiz Ali Rehman — Mobile &amp; Software Engineer specializing in React Native, Android Java, AI healthcare transformers, and low-level software engineering."
+      content="Shawaiz Ali Rehman, a mobile and software engineer in Lahore. Explore Android and React Native projects, watch walkthroughs and play my games."
     />
     <meta
       name="keywords"
@@ -36,7 +50,7 @@
       content="Explore mobile applications (React Native, Android Java), AI systems, and software engineering projects by Shawaiz Ali Rehman."
     />
     <meta property="og:url" content="https://shawaizalirehman.vercel.app/" />
-    <meta property="og:image" content="https://shawaizalirehman.vercel.app/og-image.png" />
+    <meta property="og:image" content="https://shawaizalirehman.vercel.app/flight.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Shawaiz Ali Rehman — Mobile &amp; Software Engineer Portfolio" />
@@ -52,19 +66,14 @@
       name="twitter:description"
       content="Computer Science student at FAST-NUCES (GPA 3.89) specializing in Mobile App Development (React Native &amp; Android Java) and software engineering."
     />
-    <meta name="twitter:image" content="https://shawaizalirehman.vercel.app/og-image.png" />
+    <meta name="twitter:image" content="https://shawaizalirehman.vercel.app/flight.png" />
     <meta name="twitter:image:alt" content="Shawaiz Ali Rehman Portfolio Preview" />
     <meta name="twitter:creator" content="@Shawaiz788" />
     <meta name="twitter:site" content="@Shawaiz788" />
 
-    <!-- Performance & Preconnects -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-
     <!-- Icons & Manifest -->
     <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
-    <link rel="alternate icon" href="%PUBLIC_URL%/favicon.ico" />
+
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/favicon.svg" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
@@ -90,7 +99,7 @@
           "description": "Mobile and Software Engineer specializing in React Native, Android Java, AI healthcare transformers, and low-level software systems.",
           "url": "https://shawaizalirehman.vercel.app/",
           "email": "shawaizali788@gmail.com",
-          "image": "https://shawaizalirehman.vercel.app/og-image.png",
+          "image": "https://shawaizalirehman.vercel.app/flight.png",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Lahore",
@@ -221,7 +230,7 @@
                 "applicationCategory": "GameApplication",
                 "operatingSystem": "Web / DOS",
                 "description": "Playable Sudoku puzzle game powered by a low-level x86 Assembly solver engine running in-browser via js-dos.",
-                "url": "https://shawaizalirehman.vercel.app/sudoku-player.html",
+                "url": "https://shawaizalirehman.vercel.app/sudoku",
                 "author": {
                   "@id": "https://shawaizalirehman.vercel.app/#person"
                 }
@@ -236,7 +245,7 @@
   <body>
     <noscript>
       <div style="background:#080a0f;color:#e2e8f0;font-family:sans-serif;padding:30px;text-align:center;min-height:100vh;">
-        <h1 style="color:#d4a359;">Shawaiz Ali Rehman</h1>
+        <h1 style="color:#ff8751;">Shawaiz Ali Rehman</h1>
         <p style="font-size:18px;margin:16px 0;">Mobile &amp; Software Engineer — Specializing in React Native, Android Java, AI Healthcare Models, and Systems Programming.</p>
         <p>Please enable JavaScript to experience the full interactive story, video demos, and playable games.</p>
         <div style="margin-top:24px;">

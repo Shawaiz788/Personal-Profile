@@ -1,0 +1,71 @@
+.mast:after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--signal);
+  content: '';
+  transform-origin: left;
+  transform: scaleX(var(--depth, 0));
+}
+[data-scene] {
+  --p: 0;
+}
+.pin {
+  position: sticky;
+  top: var(--bar);
+  align-self: start;
+  min-height: calc(100svh - var(--bar));
+  display: grid;
+  align-content: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .hero {
+    overflow: clip;
+  }
+  .aircraft img {
+    transform: translate(
+        calc((var(--p) - 0.5) * -7%),
+        calc((var(--p) - 0.5) * -28%)
+      )
+      rotate(calc((var(--p) - 0.5) * -6deg));
+  }
+  .hero h1 {
+    transform-origin: bottom left;
+    transform: scale(calc(1.04 - var(--p) * 0.08));
+  }
+  .hero h1 br + span {
+    display: inline-block;
+    transform: translateX(calc((var(--p) - 0.5) * 6vw));
+  }
+  .hero h1 br + span:last-child {
+    transform: translateX(calc((var(--p) - 0.5) * 12vw));
+  }
+  .hero h1 {
+    opacity: clamp(0.4, calc(2 - 1.6 * var(--p)), 1);
+  }
+  .reveal {
+    --inset: max(0, 0.46 - var(--p));
+    clip-path: inset(calc(var(--inset) * 24%) calc(var(--inset) * 18%));
+  }
+  .pan {
+    --slide: clamp(0, (var(--p) - 0.32) * 2.4, 1);
+    transform: translateX(calc(var(--slide) * -1 * var(--travel)));
+  }
+}
+@media (max-width: 760px),
+  (max-height: 570px),
+  (prefers-reduced-motion: reduce) {
+  .pin {
+    position: relative;
+    top: auto;
+    min-height: 0;
+  }
+  .pan {
+    transform: none;
+  }
+}

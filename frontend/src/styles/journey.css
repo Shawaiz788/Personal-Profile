@@ -1,0 +1,233 @@
+.bench h2 {
+  max-width: 16ch;
+  margin: 36px 0 7vw;
+}
+.bench figure {
+  text-align: center;
+  padding: 5% 0 7%;
+}
+.bench svg {
+  width: 94%;
+  margin: 5% 0;
+}
+.discovery {
+  align-items: start;
+}
+.instrument {
+  container-type: inline-size;
+  width: min(100%, 38svh, 360px);
+  margin: auto;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 38px 24px;
+  border-radius: 36px;
+  border: 6px double var(--ink);
+  box-shadow: 0 0 0 1px #888;
+  text-align: center;
+}
+.instrument output {
+  font-size: 64px;
+  font-size: min(43cqi, 116px);
+  white-space: nowrap;
+  display: block;
+  letter-spacing: -0.08em;
+  line-height: 1;
+  margin: 44px 0;
+}
+.sound {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 28px;
+}
+.sound i {
+  flex: 1;
+  background: var(--signal);
+  transition: height 0.2s;
+}
+.instrument input {
+  width: 100%;
+  accent-color: var(--ink);
+  cursor: pointer;
+  margin: 0 0 25px;
+}
+.instrument code {
+  font: 14px var(--mono);
+}
+.dream .split {
+  align-items: start;
+}
+.dream ol {
+  list-style: none;
+  padding: 0;
+}
+.dream li {
+  padding: 12vh 0;
+  position: relative;
+}
+.dream li:before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--signal);
+  transform-origin: left;
+  transform: scaleX(min(1, calc(var(--p) * 2 + 0.15)));
+}
+.silence {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 86svh;
+  text-align: center;
+  background: var(--muted);
+}
+.fast > .stack {
+  max-width: 1100px;
+  margin: auto;
+  text-align: center;
+}
+.fast > .stack p {
+  margin-inline: auto;
+}
+.fast small {
+  font-size: 0.45em;
+  letter-spacing: -0.05em;
+}
+.countdown {
+  height: 235svh;
+  background: var(--signal);
+  color: #141310;
+}
+.countdown .pin {
+  justify-items: center;
+}
+.days {
+  counter-reset: days var(--remaining, 15);
+  font-size: min(32vw, 44svh);
+  letter-spacing: -0.075em;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.days:before {
+  content: counter(days, decimal-leading-zero);
+  margin-right: 0.08em;
+}
+.days:after {
+  content: 'DAYS';
+  font: 600 16px var(--mono);
+  letter-spacing: 0.1em;
+}
+[data-step='14'] .days:after {
+  content: 'DAY';
+}
+.countdown[data-step='15'] .days:before {
+  content: 'FAST';
+  font-size: 0.7em;
+}
+.countdown[data-step='15'] .days:after {
+  content: none;
+}
+.meter {
+  width: min(72vw, 660px);
+  height: 18px;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 5.8%,
+    transparent 5.8% 6.666%
+  );
+  margin: 4vh auto;
+  clip-path: inset(0 0 0 calc(var(--p) * 94%));
+}
+.count-copy {
+  min-height: 8em;
+  text-align: center;
+}
+.count-copy p {
+  margin: 0;
+  display: none;
+  font-weight: 560;
+}
+[data-step='0'] .count-copy p:nth-child(1),
+[data-step='1'] .count-copy p:nth-child(1),
+[data-step='2'] .count-copy p:nth-child(1),
+[data-step='3'] .count-copy p:nth-child(1),
+[data-step='4'] .count-copy p:nth-child(1),
+[data-step='5'] .count-copy p:nth-child(2),
+[data-step='6'] .count-copy p:nth-child(2),
+[data-step='7'] .count-copy p:nth-child(2),
+[data-step='8'] .count-copy p:nth-child(2),
+[data-step='9'] .count-copy p:nth-child(2),
+[data-step='10'] .count-copy p:nth-child(3),
+[data-step='11'] .count-copy p:nth-child(3),
+[data-step='12'] .count-copy p:nth-child(3),
+[data-step='13'] .count-copy p:nth-child(3),
+[data-step='14'] .count-copy p:nth-child(3),
+[data-step='15'] .count-copy p:nth-child(4) {
+  display: block;
+}
+.building .wrap {
+  padding-bottom: 4vw;
+}
+.rail {
+  overflow: clip;
+  padding: 0 0 8vw;
+}
+.pan {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  --travel: calc(100% - 90vw);
+  margin-left: 5vw;
+  gap: 4vw;
+  font-size: 8vw;
+  letter-spacing: -0.07em;
+}
+.pan span + span:before {
+  content: '↗';
+  font-size: 0.58em;
+  vertical-align: middle;
+  color: var(--signal);
+  margin-right: 4vw;
+}
+@media (max-width: 760px),
+  (max-height: 570px),
+  (prefers-reduced-motion: reduce) {
+  .instrument {
+    width: min(100%, 310px);
+  }
+  .dream li {
+    padding: 36px 0;
+  }
+  .countdown {
+    height: auto;
+    padding: 56px var(--edge);
+  }
+  .countdown[data-step] .days:before,
+  .countdown[data-step='15'] .days:before {
+    content: '15';
+    font-size: inherit;
+  }
+  .countdown[data-step] .days:after {
+    content: 'DAYS';
+  }
+  .count-copy p {
+    display: block;
+    margin: 24px auto 0;
+  }
+  .count-copy p:last-child {
+    font-size: 2em;
+    letter-spacing: -0.05em;
+  }
+  .pan {
+    width: auto;
+    flex-wrap: wrap;
+    line-height: 1.1;
+    font-size: clamp(28px, 6vw, 52px);
+  }
+  .rail {
+    padding: 24px 5vw 72px 0;
+  }
+}

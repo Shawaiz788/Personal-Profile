@@ -1,286 +1,193 @@
-import React from 'react';
-
-/**
- * ProjectDemoModal — Editorial documentary case study modal overlay.
- * Displays video demos inside device frames, key architecture highlights,
- * technology badges, and repository/download links.
- */
-const ProjectDemoModal = ({ project, onClose, onPlay }) => {
-  if (!project) return null;
-
-  const isVideo = project.videoUrl;
-
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { FiX, FiArrowUpRight, FiDownload } from 'react-icons/fi';
+import '../styles/games.css';
+import { Music } from './Exhibits';
+const Bingo = lazy(() => import('../pages/BingoGame'));
+const Sudoku = lazy(() => import('../pages/SudokuGame'));
+export function Sources({ project: p }) {
   return (
-    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="modal-editorial-card editorial-card technical" onClick={(e) => e.stopPropagation()}>
-        {/* Modal Header */}
-        <div className="modal-header">
-          <div className="modal-title-group">
-            <span className="font-mono modal-type-chip">
-              {project.flagship ? 'FLAGSHIP CASE STUDY' : 'PROJECT ARTIFACT'}
-            </span>
-            <h2 className="font-display modal-title">{project.title}</h2>
-            <span className="font-mono modal-tagline">{project.tagline}</span>
-          </div>
-          <button className="modal-close-btn font-mono" onClick={onClose} aria-label="Close modal">
-            ✕
-          </button>
+    <>
+      {p.repo && (
+        <a className="link" href={p.repo} target="_blank" rel="noreferrer">
+          GitHub <FiArrowUpRight />
+        </a>
+      )}
+      {p.downloadLink && (
+        <a className="link" href={p.downloadLink} download>
+          {p.downloadLabel} <FiDownload />
+        </a>
+      )}
+    </>
+  );
+}
+const poster = { kaam: 30, camera: 43, tv: 0 };
+const pipeline = ['Question', 'NLP', 'BERT', 'Medical QA', 'Response'];
+const explanations = [
+  'Start with a question in ordinary language.',
+  'Prepare the text for the model.',
+  'Use the fine-tuned transformer to interpret the question in context.',
+  'Apply the question-answering model to the medical query.',
+  'Return the result to the app. This was a research project.',
+];
+function Experiment({ id }) {
+  const [selection, choose] = useState(0);
+  const [answer, setAnswer] = useState('');
+  const [booked, book] = useState([]);
+  if (id === 'neem-bert-hakeem')
+    return (
+      <div className="stack">
+        <div className="filters">
+          {pipeline.map((s, i) => (
+            <button
+              key={s}
+              aria-pressed={i === selection}
+              onClick={() => choose(i)}
+            >
+              {s}
+            </button>
+          ))}
         </div>
-
-        {/* Modal Body */}
-        <div className="modal-body">
-          {isVideo ? (
-            <div className="video-preview-wrapper">
-              <div className="device-frame">
-                <div className="device-notch" />
-                <video
-                  className="demo-video-player"
-                  src={project.videoUrl}
-                  controls
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                />
-              </div>
-            </div>
-          ) : null}
-
-          <div className="showcase-content">
-            <p className="font-body modal-description">{project.desc || project.description}</p>
-
-            {project.highlights && project.highlights.length > 0 && (
-              <div className="highlights-box">
-                <h4 className="font-mono highlights-title">KEY ARCHITECTURE & FEATURES</h4>
-                <ul className="highlights-list">
-                  {project.highlights.map((item, idx) => (
-                    <li key={idx} className="font-body">{item}</li>
-                  ))}
-                </ul>
-              </div>
+        <p>{explanations[selection]}</p>
+      </div>
+    );
+  if (id === 'friendsly')
+    return (
+      <div className="stack">
+        <div className="radar">
+          <span style={{ width: 30 + selection * 30 + '%' }} />
+          {['Music', 'Travel', 'Code'].map((t, i) => (
+            <b key={t} style={{ opacity: i <= selection ? 1 : 0.3 }}>
+              {t}
+            </b>
+          ))}
+        </div>
+        <label>
+          Sample matching radius{' '}
+          <input
+            type="range"
+            min="0"
+            max="2"
+            value={selection}
+            onChange={(e) => choose(+e.target.value)}
+          />
+        </label>
+        <p>
+          Widen the circle to include more shared interests. This illustration
+          uses no location data.
+        </p>
+      </div>
+    );
+  if (id === 'codeack')
+    return (
+      <div className="stack">
+        <h3>Sample test</h3>
+        <code>sum([3, 5, 8])</code>
+        <label>
+          {' '}
+          Your output{' '}
+          <input type="number" onChange={(e) => setAnswer(e.target.value)} />
+        </label>
+        <p role="status">
+          {answer === ''
+            ? 'Enter the sum to test your answer.'
+            : Number(answer) === 16
+              ? 'Passed · 1 of 1'
+              : 'Failed · expected 16'}
+        </p>
+      </div>
+    );
+  if (id === 'restaurant')
+    return (
+      <div className="stack">
+        <h3>Table for two</h3>
+        <p>Try a sample reservation. Each booked slot becomes unavailable.</p>
+        <div className="actions">
+          {['6 pm', '7 pm', '8 pm'].map((t) => (
+            <button
+              className="btn"
+              key={t}
+              disabled={booked.includes(t)}
+              onClick={() => book([...booked, t])}
+            >
+              {t} {booked.includes(t) ? '· Booked' : ''}
+            </button>
+          ))}
+        </div>
+        <button className="link" onClick={() => book([])}>
+          Reset availability
+        </button>
+      </div>
+    );
+  return null;
+}
+export default function ProjectDemoModal({ project: p, onClose }) {
+  const dialog = useRef(null);
+  useEffect(() => {
+    const el = dialog.current;
+    el.showModal();
+    return () => el.close();
+  }, []);
+  const Game = p.id === 'bingo' ? Bingo : Sudoku;
+  return (
+    <dialog ref={dialog} aria-labelledby="case-title" onCancel={onClose}>
+      <div className="dialog-head">
+        <div className="mono">Shawaiz Ali Rehman &nbsp; / &nbsp; Work</div>
+        <button onClick={onClose} aria-label="Close">
+          <FiX />
+        </button>
+      </div>
+      <div className={'presentation ' + (p.playable ? 'game' : 'split')}>
+        <div className="stack">
+          <h2 id="case-title">{p.title}</h2>
+          <p>{p.desc}</p>
+          {p.highlights && (
+            <ul>
+              {p.highlights.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          )}
+          <div className="mono">{p.tech.join(' / ')}</div>
+          <div className="actions">
+            {p.id !== 'sudoku' && <Sources project={p} />}
+            {p.id === 'sudoku' && (
+              <a className="link" href="/sudoku">
+                Standalone game ↗
+              </a>
+            )}
+            {p.videoUrl && (
+              <a
+                className="link"
+                href={p.videoUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Original video ↗
+              </a>
             )}
           </div>
-
-          {/* Tech Stack Chips */}
-          <div className="modal-tech-stack">
-            <h4 className="font-mono tech-title">TECHNOLOGY STACK</h4>
-            <div className="tech-chips-row">
-              {project.tech ? project.tech.map((t) => (
-                <span key={t} className="tech-badge font-mono">{t}</span>
-              )) : project.technologies?.map((t) => (
-                <span key={t} className="tech-badge font-mono">{t}</span>
-              ))}
-            </div>
-          </div>
         </div>
-
-        {/* Modal Footer */}
-        <div className="modal-footer">
-          {project.playable ? (
-            <button
-              className="btn-editorial btn-editorial-primary"
-              onClick={() => {
-                onClose();
-                onPlay();
-              }}
-            >
-              Play in Browser
-            </button>
-          ) : project.repo ? (
-            <a
-              href={project.repo}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-editorial btn-editorial-primary"
-            >
-              View Repository
-            </a>
-          ) : null}
-          <button className="btn-editorial btn-editorial-secondary" onClick={onClose}>
-            Close Preview
-          </button>
-        </div>
+        {p.videoUrl ? (
+          <video
+            controls
+            autoPlay
+            muted
+            playsInline
+            poster={'/assets/' + p.visual + poster[p.visual] + '.webp'}
+            className={p.visual}
+            src={'/assets/' + p.visual + '.mp4'}
+            aria-label={p.title + ' walkthrough'}
+          />
+        ) : p.visual === 'audio' ? (
+          <Music playerOnly />
+        ) : p.playable ? (
+          <Suspense fallback="Loading game…">
+            <Game />
+          </Suspense>
+        ) : (
+          <Experiment id={p.id} />
+        )}
       </div>
-
-      <style jsx>{`
-        .modal-backdrop {
-          position: fixed;
-          inset: 0;
-          background: rgba(4, 6, 10, 0.85);
-          backdrop-filter: blur(10px);
-          z-index: var(--z-modal, 2000);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: var(--space-4);
-          animation: fadeIn 0.25s ease-out;
-        }
-
-        .modal-editorial-card {
-          width: 100%;
-          max-width: 680px;
-          max-height: 90vh;
-          overflow-y: auto;
-          background: var(--bg-surface);
-          border: 1px solid var(--border-medium);
-          padding: var(--space-6);
-          display: flex;
-          flex-direction: column;
-          gap: var(--space-5);
-        }
-
-        .modal-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: flex-start;
-          padding-bottom: var(--space-4);
-          border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .modal-title-group {
-          display: flex;
-          flex-direction: column;
-          gap: var(--space-1);
-        }
-
-        .modal-type-chip {
-          font-size: 0.72rem;
-          color: var(--accent-gold);
-          letter-spacing: 0.12em;
-        }
-
-        .modal-title {
-          font-size: 1.5rem;
-          color: var(--text-main);
-        }
-
-        .modal-tagline {
-          font-size: 0.8rem;
-          color: var(--accent-blue);
-        }
-
-        .modal-close-btn {
-          background: rgba(255, 255, 255, 0.05);
-          border: 1px solid var(--border-medium);
-          color: var(--text-muted);
-          width: 32px;
-          height: 32px;
-          border-radius: 50%;
-          cursor: pointer;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 0.9rem;
-          transition: all 0.2s ease;
-        }
-
-        .modal-close-btn:hover {
-          color: var(--accent-red);
-          border-color: var(--accent-red);
-        }
-
-        .modal-body {
-          display: flex;
-          flex-direction: column;
-          gap: var(--space-5);
-        }
-
-        .video-preview-wrapper {
-          display: flex;
-          justify-content: center;
-        }
-
-        .device-frame {
-          position: relative;
-          width: 260px;
-          background: #000;
-          border: 8px solid #1e293b;
-          border-radius: 32px;
-          overflow: hidden;
-          box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-        }
-
-        .device-notch {
-          position: absolute;
-          top: 0;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 100px;
-          height: 16px;
-          background: #1e293b;
-          border-bottom-left-radius: 10px;
-          border-bottom-right-radius: 10px;
-          z-index: 10;
-        }
-
-        .demo-video-player {
-          width: 100%;
-          height: 440px;
-          object-fit: cover;
-          display: block;
-        }
-
-        .modal-description {
-          color: var(--text-muted);
-          font-size: 0.95rem;
-          line-height: var(--line-height-body);
-        }
-
-        .highlights-box {
-          background: rgba(0, 0, 0, 0.25);
-          padding: var(--space-4);
-          border-radius: 10px;
-          border: 1px solid var(--border-subtle);
-          margin-top: var(--space-3);
-        }
-
-        .highlights-title {
-          font-size: 0.72rem;
-          color: var(--accent-gold);
-          letter-spacing: 0.12em;
-          margin-bottom: var(--space-3);
-        }
-
-        .highlights-list {
-          padding-left: var(--space-4);
-          display: flex;
-          flex-direction: column;
-          gap: var(--space-2);
-        }
-
-        .highlights-list li {
-          color: var(--text-main);
-          font-size: 0.875rem;
-        }
-
-        .tech-title {
-          font-size: 0.72rem;
-          color: var(--text-dim);
-          letter-spacing: 0.12em;
-          margin-bottom: var(--space-2);
-        }
-
-        .tech-chips-row {
-          display: flex;
-          flex-wrap: wrap;
-          gap: var(--space-2);
-        }
-
-        .modal-footer {
-          display: flex;
-          justify-content: flex-end;
-          gap: var(--space-3);
-          padding-top: var(--space-4);
-          border-top: 1px solid var(--border-subtle);
-        }
-
-        @keyframes fadeIn {
-          from { opacity: 0; transform: scale(0.97); }
-          to { opacity: 1; transform: scale(1); }
-        }
-      `}</style>
-    </div>
+    </dialog>
   );
-};
-
-export default ProjectDemoModal;
+}

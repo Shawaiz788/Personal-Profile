@@ -4,8 +4,8 @@
   "description": "Mobile and Software Engineer specializing in React Native, Android Java, AI healthcare transformers, and low-level software engineering.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080a0f",
-  "theme_color": "#080a0f",
+  "background_color": "#f7f6f1",
+  "theme_color": "#f7f6f1",
   "icons": [
     {
       "src": "/favicon.svg",

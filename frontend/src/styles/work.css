@@ -1,0 +1,593 @@
+.overview {
+  padding-top: 6vw;
+}
+.overview h2 {
+  font-size: 4.6vw;
+}
+#directory {
+  margin-top: 6vw;
+  scroll-margin-top: 28px;
+}
+.search,
+.record,
+.record button,
+.filters,
+.case-head,
+.flow figcaption,
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.search label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.search input {
+  border: none;
+  width: min(26vw, 375px);
+}
+.search sup {
+  font: 14px var(--mono);
+  letter-spacing: 0;
+}
+.filters {
+  justify-content: start;
+  gap: 0 22px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+.filters button,
+.case-head a {
+  min-height: 44px;
+  font-size: 15px;
+}
+.filters button[aria-pressed='true'],
+.filters button:hover {
+  box-shadow: inset 0 -3px var(--signal);
+}
+.record {
+  border-top: 1px solid var(--rule);
+  transition: background 0.25s;
+}
+.record:hover {
+  background: var(--muted);
+}
+.record button {
+  flex: 1;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr 1fr 100px;
+  gap: 16px;
+  padding: 22px 0;
+}
+.record strong {
+  font-size: clamp(19px, 1.8vw, 34px);
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.record a,
+.record small {
+  font-size: 14px;
+}
+.record > a {
+  width: 154px;
+  justify-content: end;
+  text-align: right;
+  border: none;
+  padding: 10px 0;
+}
+.record span {
+  color: var(--graphite);
+}
+.record svg {
+  font-size: 18px;
+}
+.record button:hover svg,
+.record a:hover svg {
+  color: var(--signal);
+}
+.exhibit {
+  padding-block: 6vw;
+}
+.case-head {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
+  margin-bottom: 4vw;
+}
+.exhibit h3,
+#play h2 {
+  font-size: clamp(42px, 6.6vw, 122px);
+  margin-bottom: 40px;
+}
+#play h2 {
+  max-width: 18ch;
+}
+.exhibit h4 {
+  font-size: clamp(32px, 4vw, 72px);
+}
+.exhibit > .actions {
+  margin-top: 42px;
+}
+.flow {
+  align-items: start;
+  margin-top: 48px;
+}
+.flow figure {
+  max-width: min(100%, 68svh);
+  margin: auto;
+}
+.pair {
+  display: grid;
+}
+.pair img {
+  width: 100%;
+  height: auto;
+  grid-area: 1/1;
+  opacity: 0;
+  transition: opacity 0.4s;
+  border-radius: 4%;
+}
+.pair .show {
+  opacity: 1;
+}
+.flow figcaption {
+  margin-top: 20px;
+  gap: 24px;
+}
+.flow figcaption span {
+  flex: 1;
+  height: 2px;
+  background: var(--signal);
+  transform-origin: left;
+  animation: connect 0.6s var(--ease);
+}
+@keyframes connect {
+  from {
+    transform: scaleX(0);
+  }
+}
+.step {
+  min-height: 56vh;
+  display: grid;
+  align-content: center;
+  gap: 22px;
+}
+.step button {
+  font-size: clamp(30px, 3.2vw, 66px);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  text-align: left;
+}
+.step button[aria-pressed='true'] {
+  color: #ff8751;
+}
+.step img {
+  display: none;
+}
+.player {
+  padding: 36px 24px;
+  max-width: 310px;
+  margin: auto;
+  border-radius: 34px;
+  text-align: center;
+}
+.player strong {
+  font-size: 26px;
+}
+.cover {
+  aspect-ratio: 1;
+  overflow: hidden;
+  margin: 24px auto;
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+.track1 img {
+  transform: scale(2);
+  filter: grayscale(1);
+}
+.track2 {
+  background: var(--cell);
+}
+.track2 img {
+  object-fit: contain;
+}
+.player input,
+.viewfinder input,
+.presentation input {
+  accent-color: var(--signal);
+}
+.player input {
+  width: 100%;
+}
+.player .actions,
+.television .actions {
+  justify-content: center;
+}
+.player button,
+.television .actions button,
+.viewfinder button,
+.dialog-head button {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  font-size: 19px;
+}
+.viewfinder {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  padding: 24px;
+  background: black;
+}
+.viewfinder img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  transform: scale(var(--zoom, clamp(1, calc(var(--p) * 8 - 2.8), 5)));
+  filter: brightness(var(--brightness));
+  transition: transform 0.25s;
+}
+.viewfinder label,
+.zoom,
+.torch {
+  background: #101010de;
+  padding: 6px 12px;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.viewfinder label {
+  position: absolute;
+  top: 16px;
+  left: 14px;
+  font-size: 13px;
+}
+.viewfinder input {
+  width: 100px;
+}
+.zoom button {
+  font-size: 16px;
+}
+.torch {
+  position: absolute;
+  top: 22px;
+  right: 14px;
+}
+.viewfinder [aria-pressed='true'] {
+  background: var(--chalk);
+  color: var(--charcoal);
+}
+.television {
+  border: 6px solid #383935;
+  border-radius: 12px;
+  padding: 4vw;
+  text-align: center;
+  max-width: 960px;
+  margin: 56px auto;
+  background: #121311;
+}
+.channels {
+  display: flex;
+  gap: 2vw;
+  margin: 5vw auto;
+}
+.channels button {
+  flex: 1;
+  aspect-ratio: 1.3;
+  background: #343530;
+  font-size: clamp(13px, 1.75vw, 24px);
+  transition: transform var(--speed);
+}
+.channels button[aria-pressed='true'] {
+  background: #ff7848;
+  color: var(--charcoal);
+  transform: scale(1.06);
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+.skills details {
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+}
+.skills summary {
+  font-size: clamp(23px, 2.8vw, 48px);
+  letter-spacing: -0.04em;
+  list-style: none;
+}
+.skills summary:after {
+  content: '+';
+  float: right;
+}
+.skills [open] summary:after {
+  content: '−';
+}
+.skills p {
+  margin: 16px 0;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  border: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+  padding: 12px var(--edge);
+  border-bottom: 1px solid var(--rule);
+}
+.presentation {
+  padding: 5vh var(--edge);
+  min-height: 80vh;
+}
+.presentation h2 {
+  font-size: clamp(35px, 4.5vw, 92px);
+}
+.presentation li {
+  padding-bottom: 12px;
+}
+.presentation video {
+  max-height: 72svh;
+  margin: auto;
+  border-radius: 12px;
+  background: black;
+}
+.presentation video.camera {
+  border-radius: 28px;
+  border: 6px solid #20201d;
+}
+.radar {
+  width: min(100%, 360px);
+  aspect-ratio: 1;
+  position: relative;
+  background: var(--muted);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.radar span {
+  aspect-ratio: 1;
+  background: #f4532035;
+  border: 1px solid var(--signal);
+  border-radius: 50%;
+  transition: width var(--speed);
+}
+.radar b {
+  position: absolute;
+}
+.radar b:nth-child(3) {
+  top: 27%;
+  left: 28%;
+}
+.radar b:last-child {
+  bottom: 16%;
+  right: 24%;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 900px) {
+  .record button {
+    grid-template-columns: 1fr 72px;
+    gap: 4px;
+  }
+  .record span {
+    grid-row: 2;
+    font-size: 14px;
+  }
+  .record > a {
+    width: 120px;
+  }
+}
+@media (max-width: 760px),
+  (max-height: 570px),
+  (prefers-reduced-motion: reduce) {
+  .flow {
+    grid-template-columns: 1fr;
+  }
+  .flow .pin {
+    display: none;
+  }
+  .step {
+    min-height: 0;
+    padding: 28px 0;
+  }
+  .step img {
+    display: block;
+    width: min(100%, 370px);
+    height: auto;
+    margin: auto;
+  }
+  .step button {
+    color: white !important;
+  }
+}
+@media (max-width: 760px) {
+  .overview,
+  .exhibit {
+    padding-block: 62px;
+  }
+  .overview h2 {
+    font-size: 42px;
+  }
+  #directory {
+    margin-top: 68px;
+  }
+  .search {
+    display: block;
+  }
+  .search input {
+    width: 100%;
+  }
+  .search label {
+    margin-top: 16px;
+  }
+  .filters {
+    gap: 0 18px;
+  }
+  .filters button {
+    font-size: 14px;
+  }
+  .record {
+    display: block;
+    padding: 16px 0;
+  }
+  .record button {
+    padding: 0;
+    width: 100%;
+  }
+  .record small {
+    text-align: right;
+  }
+  .record > a {
+    width: auto;
+    display: inline-flex;
+    font-size: 13px;
+    min-height: 44px;
+    padding-bottom: 0;
+  }
+  .case-head {
+    margin-bottom: 34px;
+  }
+  .exhibit h3 {
+    font-size: clamp(36px, 10vw, 64px);
+  }
+  .viewfinder {
+    padding: 12px;
+  }
+  .zoom {
+    gap: 2px;
+  }
+  .viewfinder input {
+    width: 68px;
+  }
+  .presentation video {
+    max-height: 55svh;
+    grid-row: 1;
+  }
+}
+@media (hover: hover) {
+  .record button strong {
+    transition: transform var(--speed) var(--ease);
+  }
+  .record:hover strong {
+    transform: translateX(10px);
+  }
+}
+
+@media (max-width: 760px) {
+  .step button {
+    text-align: left;
+  }
+  .case-head a {
+    display: flex;
+    align-items: center;
+  }
+}
+@media (max-width: 760px) {
+  .overview {
+    padding-top: 36px;
+  }
+  .overview h2 {
+    font-size: clamp(30px, 8vw, 44px);
+  }
+  .overview .split {
+    gap: 28px;
+  }
+  .overview .stack > * + * {
+    margin-top: 16px;
+  }
+  .overview .actions {
+    gap: 14px;
+  }
+  .overview .link {
+    gap: 5px;
+  }
+  #directory {
+    margin-top: 46px;
+  }
+  .overview p {
+    font-size: 16px;
+  }
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 2.1vw;
+  overflow: hidden;
+}
+.feature h3 {
+  font-size: clamp(24px, 2.65vw, 52px);
+  margin: 16px 0;
+}
+.feature p {
+  font-size: clamp(15px, 1.14vw, 21px);
+}
+.feature .link {
+  margin-top: 16px;
+}
+.feature img {
+  width: 100%;
+  height: auto;
+  border-radius: 5%;
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .feature {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 26px;
+  }
+  .feature img {
+    width: 160px;
+  }
+}
+@media (max-width: 760px) {
+  .feature {
+    padding: 20px;
+    grid-template-columns: 1fr 36%;
+    gap: 10px;
+  }
+  .feature p {
+    font-size: 14px;
+  }
+  .feature .mono {
+    font-size: 10px;
+  }
+  .feature h3 {
+    margin: 10px 0;
+  }
+  .feature .link {
+    margin-top: 8px;
+  }
+}

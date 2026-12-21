@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 const STORAGE_KEYS = {
   game: 'portfolio-bingo-active-game',
   scores: 'portfolio-bingo-high-scores',
-  history: 'portfolio-bingo-history'
+  history: 'portfolio-bingo-history',
 };
 
 const BINGO_WORD = 'BINGO';
@@ -82,7 +82,9 @@ function createBoard(size) {
 
 function createMarkedBoards(players, calledNumbers) {
   const calledSet = new Set(calledNumbers);
-  return players.map((player) => player.board.map((row) => row.map((value) => calledSet.has(value))));
+  return players.map((player) =>
+    player.board.map((row) => row.map((value) => calledSet.has(value))),
+  );
 }
 
 function countPatterns(markedBoard, size) {
@@ -159,8 +161,8 @@ function deriveGameState(baseGame, calledNumbers) {
       ...moveHistory,
       {
         number,
-        playerIndex: currentTurn
-      }
+        playerIndex: currentTurn,
+      },
     ];
 
     if (patterns[currentTurn] >= BINGO_WORD.length) {
@@ -180,14 +182,16 @@ function deriveGameState(baseGame, calledNumbers) {
     marks,
     patterns,
     moveHistory,
-    lastCalledNumber: filteredCalls.length ? filteredCalls[filteredCalls.length - 1] : null
+    lastCalledNumber: filteredCalls.length
+      ? filteredCalls[filteredCalls.length - 1]
+      : null,
   };
 }
 
 function createFreshGame(setup) {
   const size = clampSize(setup.size);
-  const playerOne = normalizeName(setup.playerOne, 'Player 1');
-  const playerTwo = normalizeName(setup.playerTwo, 'Player 2');
+  const playerOne = normalizeName(setup.playerOne, 'Player One');
+  const playerTwo = normalizeName(setup.playerTwo, 'Player Two');
   const baseGame = {
     gameId: `BINGO-${String(Date.now()).slice(-6)}`,
     size,
@@ -196,13 +200,13 @@ function createFreshGame(setup) {
     players: [
       {
         name: playerOne,
-        board: createBoard(size)
+        board: createBoard(size),
       },
       {
         name: playerTwo,
-        board: createBoard(size)
-      }
-    ]
+        board: createBoard(size),
+      },
+    ],
   };
 
   return deriveGameState(baseGame, []);
@@ -241,16 +245,21 @@ function mergeHistory(entries, game) {
       winner: winnerName,
       loser: loserName,
       totalCalls: game.calledNumbers.length,
-      finishedAt: new Date().toISOString()
+      finishedAt: new Date().toISOString(),
     },
-    ...entries
+    ...entries,
   ].slice(0, MAX_HISTORY);
 }
 
 function getInitialGame() {
   const storedGame = readStorage(STORAGE_KEYS.game, null);
 
-  if (!storedGame || !storedGame.players || storedGame.players.length !== 2 || !storedGame.size) {
+  if (
+    !storedGame ||
+    !storedGame.players ||
+    storedGame.players.length !== 2 ||
+    !storedGame.size
+  ) {
     return null;
   }
 
@@ -272,24 +281,28 @@ function BingoGame() {
       return {
         size: storedGame.size,
         playerOne: storedGame.players[0].name,
-        playerTwo: storedGame.players[1].name
+        playerTwo: storedGame.players[1].name,
       };
     }
 
     return {
       size: 5,
-      playerOne: 'Player 1',
-      playerTwo: 'Player 2'
+      playerOne: 'Player One',
+      playerTwo: 'Player Two',
     };
   });
-  const [highScores, setHighScores] = useState(() => readStorage(STORAGE_KEYS.scores, []));
-  const [history, setHistory] = useState(() => readStorage(STORAGE_KEYS.history, []));
+  const [highScores, setHighScores] = useState(() =>
+    readStorage(STORAGE_KEYS.scores, []),
+  );
+  const [history, setHistory] = useState(() =>
+    readStorage(STORAGE_KEYS.history, []),
+  );
   const [selectedNumber, setSelectedNumber] = useState(null);
-  const [notice, setNotice] = useState(() => (
+  const [notice, setNotice] = useState(() =>
     getInitialGame()
       ? 'Saved Bingo match restored. Continue from the current turn or start a fresh game.'
-      : 'The original WASM terminal build is not browser-safe in this repo, so this page now runs a native browser edition of the same two-player Bingo rules.'
-  ));
+      : 'Take turns calling numbers. Each call marks both boards. Complete five lines to win.',
+  );
 
   useEffect(() => {
     if (game && game.status === 'active') {
@@ -316,7 +329,7 @@ function BingoGame() {
     setSetup({
       size: game.size,
       playerOne: game.players[0].name,
-      playerTwo: game.players[1].name
+      playerTwo: game.players[1].name,
     });
   }, [game]);
 
@@ -326,7 +339,10 @@ function BingoGame() {
       return;
     }
 
-    if (selectedNumber !== null && game.calledNumbers.includes(selectedNumber)) {
+    if (
+      selectedNumber !== null &&
+      game.calledNumbers.includes(selectedNumber)
+    ) {
       setSelectedNumber(null);
     }
   }, [game, selectedNumber]);
@@ -337,28 +353,42 @@ function BingoGame() {
     }
 
     window.requestAnimationFrame(() => {
-      boardSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      boardSectionRef.current.scrollIntoView({
+        behavior: 'auto',
+        block: 'start',
+      });
     });
     shouldScrollToBoardRef.current = false;
   }, [game]);
 
   const currentPlayer = game ? game.players[game.currentTurn] : null;
-  const displayPlayerIndex = game ? (game.status === 'finished' ? game.winnerIndex : game.currentTurn) : null;
-  const displayPlayer = game && displayPlayerIndex !== null ? game.players[displayPlayerIndex] : null;
-  const displayMarks = game && displayPlayerIndex !== null ? game.marks[displayPlayerIndex] : null;
-  const recentCalls = game ? game.calledNumbers.slice().reverse().slice(0, 12) : [];
+  const displayPlayerIndex = game
+    ? game.status === 'finished'
+      ? game.winnerIndex
+      : game.currentTurn
+    : null;
+  const displayPlayer =
+    game && displayPlayerIndex !== null
+      ? game.players[displayPlayerIndex]
+      : null;
+  const displayMarks =
+    game && displayPlayerIndex !== null ? game.marks[displayPlayerIndex] : null;
+  const recentCalls = game
+    ? game.calledNumbers.slice().reverse().slice(0, 12)
+    : [];
 
   const handleSetupChange = (field) => (event) => {
-    const nextValue = field === 'size' ? clampSize(event.target.value) : event.target.value;
+    const nextValue =
+      field === 'size' ? clampSize(event.target.value) : event.target.value;
     setSetup((currentSetup) => ({
       ...currentSetup,
-      [field]: nextValue
+      [field]: nextValue,
     }));
   };
 
   const handleStartGame = () => {
-    const playerOne = normalizeName(setup.playerOne, 'Player 1');
-    const playerTwo = normalizeName(setup.playerTwo, 'Player 2');
+    const playerOne = normalizeName(setup.playerOne, 'Player One');
+    const playerTwo = normalizeName(setup.playerTwo, 'Player Two');
 
     if (!isValidName(playerOne) || !isValidName(playerTwo)) {
       setNotice('Player names can only contain letters and spaces.');
@@ -366,20 +396,24 @@ function BingoGame() {
     }
 
     if (playerOne.toLowerCase() === playerTwo.toLowerCase()) {
-      setNotice('Use different player names so score tracking and turns stay clear.');
+      setNotice(
+        'Use different player names so score tracking and turns stay clear.',
+      );
       return;
     }
 
     const nextGame = createFreshGame({
       size: setup.size,
       playerOne,
-      playerTwo
+      playerTwo,
     });
 
     shouldScrollToBoardRef.current = true;
     setGame(nextGame);
     setSelectedNumber(null);
-    setNotice(`Game ${nextGame.gameId} is ready. ${nextGame.players[nextGame.currentTurn].name} starts.`);
+    setNotice(
+      `Game ${nextGame.gameId} is ready. ${nextGame.players[nextGame.currentTurn].name} starts.`,
+    );
   };
 
   const handleConfirmSelection = () => {
@@ -397,21 +431,30 @@ function BingoGame() {
       return;
     }
 
-    const nextState = deriveGameState(game, [...game.calledNumbers, selectedNumber]);
+    const nextState = deriveGameState(game, [
+      ...game.calledNumbers,
+      selectedNumber,
+    ]);
 
     if (nextState.status === 'finished') {
       const winnerName = nextState.players[nextState.winnerIndex].name;
       setGame(nextState);
-      setHighScores((currentScores) => mergeHighScores(currentScores, winnerName));
+      setHighScores((currentScores) =>
+        mergeHighScores(currentScores, winnerName),
+      );
       setHistory((currentHistory) => mergeHistory(currentHistory, nextState));
       setSelectedNumber(null);
-      setNotice(`${winnerName} completed ${BINGO_WORD} and wins game ${nextState.gameId}.`);
+      setNotice(
+        `${winnerName} completed ${BINGO_WORD} and wins game ${nextState.gameId}.`,
+      );
       return;
     }
 
     setGame(nextState);
     setSelectedNumber(null);
-    setNotice(`${selectedNumber} marked on both boards. ${nextState.players[nextState.currentTurn].name} is up next.`);
+    setNotice(
+      `${selectedNumber} marked on both boards. ${nextState.players[nextState.currentTurn].name} is up next.`,
+    );
   };
 
   const handleSelectNumber = (value) => {
@@ -420,7 +463,9 @@ function BingoGame() {
     }
 
     setSelectedNumber(value);
-    setNotice(`${currentPlayer.name} selected ${value}. Press confirm to lock in the move.`);
+    setNotice(
+      `${currentPlayer.name} selected ${value}. Press confirm to lock in the move.`,
+    );
   };
 
   const handleUndo = () => {
@@ -442,338 +487,108 @@ function BingoGame() {
   };
 
   return (
-    <div style={{ maxWidth: 1180, margin: '0 auto', padding: '24px 24px 56px', color: '#f3efe6' }}>
-      <section style={{
-        background: 'linear-gradient(140deg, rgba(255,184,0,0.18), rgba(14,16,24,0.95) 48%, rgba(214,64,69,0.25))',
-        border: '1px solid rgba(255,255,255,0.08)',
-        borderRadius: 24,
-        padding: '28px 28px 24px',
-        boxShadow: '0 24px 60px rgba(0,0,0,0.35)'
-      }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between', alignItems: 'flex-start' }}>
-          <div style={{ flex: '1 1 420px' }}>
-            <div style={{ color: '#ffd166', fontSize: '0.84rem', textTransform: 'uppercase', letterSpacing: '0.22em', marginBottom: 10 }}>
-              Playable Portfolio Project
-            </div>
-            <h2 style={{ margin: 0, fontSize: 'clamp(2rem, 4vw, 3.2rem)', lineHeight: 1.05, color: '#fff4d6' }}>
-              Bingo Game
-            </h2>
-            <p style={{ margin: '14px 0 0', maxWidth: 720, color: 'rgba(255,248,230,0.82)', lineHeight: 1.7 }}>
-              This browser edition keeps the original two-player Bingo rules from the C++ project: both boards contain every number once, players alternate picks, and the current player wins by completing five lines.
-            </p>
-          </div>
-          <div style={{
-            minWidth: 220,
-            padding: '16px 18px',
-            borderRadius: 18,
-            background: 'rgba(0,0,0,0.28)',
-            border: '1px solid rgba(255,255,255,0.08)'
-          }}>
-            <div style={{ color: '#ffcf6e', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.18em', marginBottom: 8 }}>
-              Match Status
-            </div>
-            <div style={{ fontSize: '1.15rem', fontWeight: 700, color: '#fff' }}>
-              {game ? `Game ${game.gameId}` : 'No active game'}
-            </div>
-            <div style={{ marginTop: 8, color: 'rgba(255,255,255,0.74)', lineHeight: 1.6 }}>
-              {game
-                ? game.status === 'finished'
-                  ? `${game.players[game.winnerIndex].name} won after ${game.calledNumbers.length} calls.`
-                  : `${currentPlayer.name} to move.`
-                : 'Create a match and start calling numbers.'}
-            </div>
-          </div>
+    <div className="puzzle stack">
+      <details open={!game}>
+        <summary>New match</summary>
+        <div className="setup">
+          <label>
+            Board size
+            <input
+              type="number"
+              min={MIN_SIZE}
+              max={MAX_SIZE}
+              value={setup.size}
+              onChange={handleSetupChange('size')}
+            />
+          </label>
+          <label>
+            Player one
+            <input
+              value={setup.playerOne}
+              onChange={handleSetupChange('playerOne')}
+            />
+          </label>
+          <label>
+            Player two
+            <input
+              value={setup.playerTwo}
+              onChange={handleSetupChange('playerTwo')}
+            />
+          </label>
+          <button className="btn" onClick={handleStartGame}>
+            Start new game
+          </button>
         </div>
-
-        <div style={{
-          marginTop: 22,
-          padding: '14px 16px',
-          borderRadius: 16,
-          background: 'rgba(6,8,14,0.7)',
-          border: '1px solid rgba(255,209,102,0.18)',
-          color: '#fff1c9',
-          lineHeight: 1.6
-        }}>
-          {notice}
-        </div>
-      </section>
-
-      <section style={{ marginTop: 24 }}>
-        <div style={{
-          background: 'rgba(11,14,22,0.92)',
-          borderRadius: 22,
-          padding: 22,
-          border: '1px solid rgba(255,255,255,0.06)'
-        }}>
-          <h3 style={{ margin: '0 0 16px', color: '#ffe08a' }}>New Match</h3>
-          <label style={{ display: 'block', color: 'rgba(255,255,255,0.7)', marginBottom: 6 }}>Board Size</label>
-          <input
-            type="number"
-            min={MIN_SIZE}
-            max={MAX_SIZE}
-            value={setup.size}
-            onChange={handleSetupChange('size')}
-            style={{ width: '100%', marginBottom: 14, padding: '12px 14px', borderRadius: 12, border: '1px solid rgba(255,255,255,0.12)', background: '#101522', color: '#fff' }}
-          />
-          <label style={{ display: 'block', color: 'rgba(255,255,255,0.7)', marginBottom: 6 }}>Player 1</label>
-          <input
-            type="text"
-            value={setup.playerOne}
-            onChange={handleSetupChange('playerOne')}
-            style={{ width: '100%', marginBottom: 14, padding: '12px 14px', borderRadius: 12, border: '1px solid rgba(255,255,255,0.12)', background: '#101522', color: '#fff' }}
-          />
-          <label style={{ display: 'block', color: 'rgba(255,255,255,0.7)', marginBottom: 6 }}>Player 2</label>
-          <input
-            type="text"
-            value={setup.playerTwo}
-            onChange={handleSetupChange('playerTwo')}
-            style={{ width: '100%', marginBottom: 18, padding: '12px 14px', borderRadius: 12, border: '1px solid rgba(255,255,255,0.12)', background: '#101522', color: '#fff' }}
-          />
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+      </details>
+      <div role="status" ref={boardSectionRef}>
+        {notice}
+      </div>
+      {game && (
+        <>
+          <h3>
+            {displayPlayer.name} &middot;{' '}
+            {getLetterProgress(game.patterns[displayPlayerIndex])}
+          </h3>
+          <div
+            className="board"
+            style={{ gridTemplateColumns: 'repeat(' + game.size + ',1fr)' }}
+          >
+            {displayPlayer.board.flatMap((row, r) =>
+              row.map((value, c) => (
+                <button
+                  key={value}
+                  aria-pressed={selectedNumber === value}
+                  onClick={() => handleSelectNumber(value)}
+                  disabled={displayMarks[r][c] || game.status !== 'active'}
+                >
+                  {displayMarks[r][c] ? '\u00d7' : value}
+                </button>
+              )),
+            )}
+          </div>
+          <div className="actions">
             <button
-              onClick={handleStartGame}
-              style={{ flex: '1 1 180px', padding: '12px 16px', borderRadius: 999, border: 'none', background: '#ffd166', color: '#1c180b', fontWeight: 700, cursor: 'pointer' }}
+              className="btn"
+              disabled={selectedNumber === null || game.status !== 'active'}
+              onClick={handleConfirmSelection}
             >
-              Start New Game
+              Confirm number
             </button>
             <button
-              onClick={handleClearSavedGame}
-              style={{ flex: '1 1 180px', padding: '12px 16px', borderRadius: 999, border: '1px solid rgba(255,255,255,0.12)', background: 'transparent', color: '#fff', fontWeight: 600, cursor: 'pointer' }}
+              className="link"
+              disabled={!recentCalls.length || game.status !== 'active'}
+              onClick={handleUndo}
             >
-              Clear Saved Game
+              Undo move
+            </button>
+            <button className="link" onClick={handleClearSavedGame}>
+              Clear game
             </button>
           </div>
-          <div style={{ marginTop: 16, color: 'rgba(255,255,255,0.64)', lineHeight: 1.7 }}>
-            Browser edition limits the board to sizes {MIN_SIZE} to {MAX_SIZE} so the game remains readable and fully playable on the site.
-          </div>
-        </div>
-      </section>
-
-      {game && displayPlayer && displayMarks && (
-        <section
-          ref={boardSectionRef}
-          style={{ marginTop: 24, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20, alignItems: 'start' }}
-        >
-          <div style={{
-            background: 'rgba(11,14,22,0.92)',
-            borderRadius: 24,
-            padding: 22,
-            border: '1px solid rgba(255,255,255,0.06)'
-          }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center', marginBottom: 16, flexWrap: 'wrap' }}>
-              <div>
-                <h3 style={{ margin: 0, color: '#ffe08a' }}>
-                  {game.status === 'finished' ? `${displayPlayer.name}'s Winning Board` : `${displayPlayer.name}'s Board`}
-                </h3>
-                <div style={{ color: 'rgba(255,255,255,0.64)', marginTop: 4 }}>
-                  {game.status === 'finished'
-                    ? 'The winning board is shown below.'
-                    : 'Only the active player board is visible. Click a number to select it.'}
-                </div>
-              </div>
-              <div style={{
-                minWidth: 98,
-                textAlign: 'center',
-                padding: '10px 12px',
-                borderRadius: 16,
-                background: 'rgba(255,209,102,0.08)',
-                color: '#ffd166',
-                fontWeight: 700
-              }}>
-                {getLetterProgress(game.patterns[displayPlayerIndex])}
-              </div>
+          <div>Recent calls &middot; {recentCalls.join(', ') || 'None'}</div>
+          {game.players.map((player, i) => (
+            <div key={player.name}>
+              {player.name} &middot; {game.patterns[i]} lines
             </div>
-
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: `repeat(${game.size}, minmax(0, 1fr))`,
-              gap: 8
-            }}>
-              {displayPlayer.board.flatMap((row, rowIndex) => row.map((value, columnIndex) => {
-                const marked = displayMarks[rowIndex][columnIndex];
-                const isSelected = selectedNumber === value;
-                const isInteractive = game.status === 'active' && !marked;
-
-                return (
-                  <button
-                    key={`${displayPlayer.name}-${value}`}
-                    type="button"
-                    onClick={() => handleSelectNumber(value)}
-                    disabled={!isInteractive}
-                    style={{
-                      aspectRatio: '1 / 1',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      borderRadius: 14,
-                      background: marked
-                        ? 'linear-gradient(135deg, #ffd166, #ff8c42)'
-                        : isSelected
-                          ? 'linear-gradient(135deg, rgba(91,160,255,0.95), rgba(53,107,255,0.92))'
-                          : '#161d2b',
-                      color: marked ? '#231405' : '#f8f3e8',
-                      fontWeight: 800,
-                      fontSize: game.size >= 8 ? '0.88rem' : '1rem',
-                      border: `1px solid ${marked ? 'rgba(255,209,102,0.28)' : isSelected ? 'rgba(143,190,255,0.95)' : 'rgba(255,255,255,0.08)'}`,
-                      boxShadow: marked
-                        ? '0 10px 22px rgba(255,140,66,0.22)'
-                        : isSelected
-                          ? '0 12px 28px rgba(53,107,255,0.28)'
-                          : 'none',
-                      cursor: isInteractive ? 'pointer' : 'default',
-                      opacity: game.status === 'finished' || isInteractive || marked ? 1 : 0.5
-                    }}
-                  >
-                    {marked ? 'XX' : value}
-                  </button>
-                );
-              }))}
-            </div>
-          </div>
-
-          <div style={{ background: 'rgba(11,14,22,0.92)', borderRadius: 24, padding: 22, border: '1px solid rgba(255,255,255,0.06)' }}>
-            <h3 style={{ margin: '0 0 16px', color: '#ffe08a' }}>Turn Panel</h3>
-            <div style={{
-              padding: '16px 18px',
-              borderRadius: 16,
-              background: 'rgba(255,140,66,0.10)',
-              border: '1px solid rgba(255,140,66,0.18)'
-            }}>
-              <div style={{ color: '#fff', fontWeight: 700, fontSize: '1.05rem' }}>
-                {game.status === 'finished'
-                  ? `${game.players[game.winnerIndex].name} wins`
-                  : `${currentPlayer.name}'s turn`}
-              </div>
-              <div style={{ color: 'rgba(255,255,255,0.72)', marginTop: 8, lineHeight: 1.7 }}>
-                {game.status === 'finished'
-                  ? `Final call count: ${game.calledNumbers.length}.`
-                  : selectedNumber === null
-                    ? 'Click a number on the visible board, then press confirm.'
-                    : `Selected number: ${selectedNumber}`}
-              </div>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 16 }}>
-              <button
-                onClick={handleConfirmSelection}
-                disabled={!game || game.status !== 'active' || selectedNumber === null}
-                style={{ padding: '12px 18px', borderRadius: 999, border: 'none', background: '#ff8c42', color: '#1e1206', fontWeight: 700, cursor: !game || game.status !== 'active' || selectedNumber === null ? 'not-allowed' : 'pointer', opacity: !game || game.status !== 'active' || selectedNumber === null ? 0.45 : 1 }}
-              >
-                Confirm Selected Number
-              </button>
-              <button
-                onClick={handleUndo}
-                disabled={!game || !game.calledNumbers.length}
-                style={{ padding: '10px 16px', borderRadius: 999, border: '1px solid rgba(255,255,255,0.12)', background: 'transparent', color: '#fff', fontWeight: 600, cursor: !game || !game.calledNumbers.length ? 'not-allowed' : 'pointer', opacity: !game || !game.calledNumbers.length ? 0.45 : 1 }}
-              >
-                Undo Last Move
-              </button>
-            </div>
-            <div style={{ color: 'rgba(255,255,255,0.78)', lineHeight: 1.8 }}>
-              <div style={{ marginTop: 18 }}><strong style={{ color: '#fff4d6' }}>Selected:</strong> {selectedNumber === null ? 'None yet' : selectedNumber}</div>
-              <div><strong style={{ color: '#fff4d6' }}>Lines:</strong> {game.patterns[displayPlayerIndex]}/5</div>
-              <div><strong style={{ color: '#fff4d6' }}>Calls Made:</strong> {game.calledNumbers.length}</div>
-            </div>
-            <div style={{ marginTop: 18, display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
-              {game.players.map((player, index) => {
-                const isCurrent = game.status === 'active' && index === game.currentTurn;
-                const isWinner = game.status === 'finished' && index === game.winnerIndex;
-
-                return (
-                  <div key={player.name} style={{
-                    padding: '14px 16px',
-                    borderRadius: 16,
-                    background: isWinner ? 'rgba(255,209,102,0.18)' : isCurrent ? 'rgba(255,140,66,0.16)' : 'rgba(255,255,255,0.04)',
-                    border: `1px solid ${isWinner ? 'rgba(255,209,102,0.36)' : isCurrent ? 'rgba(255,140,66,0.32)' : 'rgba(255,255,255,0.08)'}`
-                  }}>
-                    <div style={{ color: '#fff', fontWeight: 700 }}>{player.name}</div>
-                    <div style={{ color: 'rgba(255,255,255,0.7)', marginTop: 6 }}>Progress: {getLetterProgress(game.patterns[index])}</div>
-                    <div style={{ color: 'rgba(255,255,255,0.7)', marginTop: 4 }}>Lines: {game.patterns[index]}/5</div>
-                  </div>
-                );
-              })}
-            </div>
-            <div style={{ marginTop: 18 }}>
-              <h4 style={{ margin: '0 0 12px', color: '#fff4d6' }}>Recent Calls</h4>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                {recentCalls.length ? recentCalls.map((value, index) => (
-                  <span key={`${value}-${index}`} style={{
-                    padding: '8px 12px',
-                    borderRadius: 999,
-                    background: index === 0 ? 'linear-gradient(135deg, #ffd166, #ff8c42)' : 'rgba(255,255,255,0.06)',
-                    color: index === 0 ? '#1e1206' : '#fff',
-                    fontWeight: 700
-                  }}>
-                    {value}
-                  </span>
-                )) : (
-                  <span style={{ color: 'rgba(255,255,255,0.64)' }}>No numbers have been called yet.</span>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
+          ))}
+        </>
       )}
-
-      <section style={{ marginTop: 24, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
-        <div style={{ background: 'rgba(11,14,22,0.92)', borderRadius: 22, padding: 22, border: '1px solid rgba(255,255,255,0.06)' }}>
-          <h3 style={{ margin: '0 0 16px', color: '#ffe08a' }}>High Scores</h3>
-          {highScores.length ? highScores.map((entry, index) => (
-            <div key={entry.name} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: index === highScores.length - 1 ? 'none' : '1px solid rgba(255,255,255,0.06)' }}>
-              <span>{index + 1}. {entry.name}</span>
-              <strong>{entry.wins} win{entry.wins === 1 ? '' : 's'}</strong>
-            </div>
-          )) : (
-            <div style={{ color: 'rgba(255,255,255,0.64)', lineHeight: 1.7 }}>No wins recorded yet. Finish a match to populate the leaderboard.</div>
-          )}
-        </div>
-
-        <div style={{ background: 'rgba(11,14,22,0.92)', borderRadius: 22, padding: 22, border: '1px solid rgba(255,255,255,0.06)' }}>
-          <h3 style={{ margin: '0 0 16px', color: '#ffe08a' }}>Game History</h3>
-          {history.length ? history.map((entry, index) => (
-            <div key={entry.id} style={{ padding: '12px 0', borderBottom: index === history.length - 1 ? 'none' : '1px solid rgba(255,255,255,0.06)' }}>
-              <div style={{ fontWeight: 700 }}>{entry.winner} beat {entry.loser}</div>
-              <div style={{ color: 'rgba(255,255,255,0.66)', marginTop: 4 }}>Game {entry.gameId} • {entry.size}x{entry.size} board • {entry.totalCalls} calls</div>
-            </div>
-          )) : (
-            <div style={{ color: 'rgba(255,255,255,0.64)', lineHeight: 1.7 }}>Completed matches are stored here so the project page stays interactive between visits.</div>
-          )}
-        </div>
-      </section>
-
-      <section style={{
-        marginTop: 24,
-        background: 'rgba(11,14,22,0.92)',
-        borderRadius: 22,
-        padding: 22,
-        border: '1px solid rgba(255,255,255,0.06)'
-      }}>
-        <h3 style={{ margin: '0 0 14px', color: '#ffe08a' }}>About This Project</h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16, color: 'rgba(255,255,255,0.78)', lineHeight: 1.7 }}>
-          <div>
-            <strong style={{ color: '#fff4d6' }}>Original implementation</strong>
-            <div>Windows C++ console game with save data, score tracking, and persistent history files.</div>
-            <div style={{ marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              <a
-                href="/BINGO.cpp"
-                download="BINGO.cpp"
-                style={{ display: 'inline-block', padding: '10px 16px', borderRadius: 999, background: '#ffd166', color: '#1c180b', textDecoration: 'none', fontWeight: 700 }}
-              >
-                Download Original Bingo.cpp
-              </a>
-            </div>
+      <details>
+        <summary>Scores and history</summary>
+        {highScores.length
+          ? highScores.map((s) => (
+              <div key={s.name}>
+                {s.name} &middot; {s.wins} wins
+              </div>
+            ))
+          : 'No matches yet.'}
+        {history.map((h) => (
+          <div key={h.id}>
+            {h.winner} beat {h.loser} in {h.totalCalls} calls
           </div>
-          <div>
-            <strong style={{ color: '#fff4d6' }}>Website version</strong>
-            <div>React browser recreation of the same rule set, with local save/resume, turn-only board display, and click then confirm interaction.</div>
-          </div>
-          <div>
-            <strong style={{ color: '#fff4d6' }}>Why it changed</strong>
-            <div>The checked-in WASM bundle blocks on terminal input in the browser, so the page now uses a responsive native UI instead of the frozen iframe.</div>
-          </div>
-        </div>
-      </section>
+        ))}
+      </details>
     </div>
   );
 }
-
 export default BingoGame;

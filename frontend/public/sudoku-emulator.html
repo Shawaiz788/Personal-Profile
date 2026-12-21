@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="icon" href="/favicon.svg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sudoku Game - DOS Emulator</title>
@@ -40,13 +41,14 @@
 </head>
 <body>
     <div id="container">
-        <h1 style="color:#ffd700;">Sudoku Game (x86 Assembly)</h1>
         <div id="dos"></div>
     </div>
     <script>
         Dos(document.getElementById("dos"), {
-            url: "/bundle.jsdos"
-        }).then(dos => dos.start());
+            url: "/bundle.jsdos",
+        autoStart: true,
+            theme: "dark"
+        });
     </script>
 </body>
 </html>

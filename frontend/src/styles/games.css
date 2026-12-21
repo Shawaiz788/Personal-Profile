@@ -1,0 +1,79 @@
+.puzzle,
+.game,
+.standalone {
+  max-width: 780px;
+  margin: auto;
+}
+.standalone {
+  padding: 44px 5vw;
+}
+.standalone h1 {
+  font-size: 64px;
+}
+.puzzle {
+  margin: 32px auto;
+}
+.puzzle summary {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+.puzzle iframe {
+  width: 100%;
+  aspect-ratio: 4/3;
+  border: none;
+}
+.setup {
+  display: grid;
+  gap: 20px;
+  margin: 20px 0;
+}
+.setup input {
+  display: block;
+  width: 100%;
+}
+.board {
+  display: grid;
+  max-width: 490px;
+  gap: 2px;
+}
+.board button {
+  aspect-ratio: 1;
+  border: 1px solid var(--rule);
+  background: var(--cell);
+  min-width: 0;
+  font-size: clamp(14px, 3vw, 20px);
+}
+.board button:disabled {
+  background: var(--given);
+  color: var(--given-text);
+  opacity: 1;
+}
+.board button[aria-pressed='true'],
+.digits button {
+  background: var(--ink);
+  color: var(--paper);
+}
+.sudoku,
+.digits {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+.sudoku button:nth-child(3n):not(:nth-child(9n)) {
+  border-right: 2px solid;
+}
+.sudoku button:nth-child(n + 19):nth-child(-n + 27),
+.sudoku button:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom: 2px solid;
+}
+.sudoku .wrong {
+  box-shadow: inset 0 0 0 3px var(--signal);
+  text-decoration: underline;
+}
+@media (max-width: 480px) {
+  .game {
+    padding: 32px 12px;
+  }
+  .digits button {
+    height: 46px;
+    aspect-ratio: auto;
+  }
+}
