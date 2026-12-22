@@ -1,12 +1,21 @@
 {
-  "rewrites": [
-    {
-      "source": "/api/contact",
-      "destination": "/api/contact.js"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "backend": {
+      "root": "backend",
+      "framework": "express",
+      "entrypoint": "server.js"
     },
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/$1"
+    "frontend": {
+      "root": "frontend",
+      "framework": "create-react-app",
+      "rewrites": [
+        { "source": "/((?!api/|.*\\..*).*)", "destination": "/index.html" }
+      ]
     }
+  },
+  "rewrites": [
+    { "source": "/api/contact", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
   ]
 }
